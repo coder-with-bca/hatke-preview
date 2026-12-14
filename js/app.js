@@ -197,7 +197,6 @@ function syncBusinessSettings() {
   const emailEl = document.getElementById('footerEmail');
   const tgEl = document.getElementById('footerTelegram');
   const igEl = document.getElementById('footerInstagram');
-  const ribbon = document.getElementById('promoRibbon');
 
   const brand = s.brandName || HATKE_CONFIG.brandName;
   if (headerBrand) headerBrand.textContent = brand.toLowerCase();
@@ -217,10 +216,6 @@ function syncBusinessSettings() {
   if (igEl) {
     igEl.textContent = s.instagramHandle || HATKE_CONFIG.instagramHandle;
     igEl.setAttribute('href', s.instagramLink || HATKE_CONFIG.instagramLink);
-  }
-  if (ribbon) {
-    const enabled = s.themeSettings?.festiveRibbon?.enabled !== false;
-    ribbon.hidden = !enabled;
   }
 }
 
