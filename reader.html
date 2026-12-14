@@ -36,6 +36,12 @@ iframe{flex:1;width:100%;border:0;background:var(--ne-paper)}
 body:not(.frame) iframe{display:none}
 main{width:100%;max-width:1000px;margin:0 auto;padding:0 0 calc(104px + env(safe-area-inset-bottom))}
 body.frame main{display:none}
+/* fallback frame: Google Drive viewer sits in a clean card instead of full-bleed */
+body.frame{background:#FBF7F0 !important}
+body.frame #f{width:calc(100% - 20px) !important;margin:10px auto 12px !important;flex:1 1 auto;border:1px solid rgba(11,30,69,.12) !important;border-radius:14px !important;background:#fff !important;box-shadow:0 14px 34px rgba(35,28,18,.12) !important;overflow:hidden}
+html[data-theme="dark"] body.frame{background:#090F17 !important}
+html[data-theme="dark"] body.frame #f{border-color:rgba(255,255,255,.14) !important;background:#0D1622 !important;box-shadow:0 14px 34px rgba(0,0,0,.45) !important}
+
 .pg{display:block;width:100%;background:var(--ne-paper);aspect-ratio:3/4;position:relative;overflow:hidden;border-bottom:1px solid var(--ln)}
 .pg canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
 .msg{padding:42px 20px;text-align:center;color:var(--mut);font-size:14px;line-height:1.6}
