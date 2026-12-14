@@ -368,7 +368,7 @@
   function supportActions() {
     var st = store() || {};
     var a = [{ label: "Request a WhatsApp chat", wa: true }, { label: "Request a call", call: true }];
-    a.push({ label: "Instagram DM", url: "https://ig.me/m/hatke_ebooks" });
+    a.push({ label: "Instagram DM", url: "https://ig.me/m/bookyfy.official" });
     return a;
   }
   function searchBooks(q) {
