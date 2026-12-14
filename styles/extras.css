@@ -556,9 +556,12 @@ html[data-motion='off'] *::after {
   .nav-actions {
     gap: 5px;
   }
-  .nav-actions #openBotBtn,
   .nav-actions #themeToggleBtn {
     display: none;
+  }
+  .nav-actions #openBotBtn {
+    display: inline-flex;
+    order: -1;
   }
   .nav-actions .btn {
     padding: 7px 10px;
@@ -687,4 +690,176 @@ html[data-theme='ink'] .brand-mark img {
 html[data-theme='ink'] .bot-ask-ico,
 html[data-theme='ink'] .bot-nav-ico {
   box-shadow: 0 0 0 1px rgba(246, 240, 230, 0.28);
+}
+
+/* ==========================================================================
+   PAGES — one screen per route (Home, Books, Collections, Offers, Bag,
+   Library, Saved, Settings), each with its own URL hash.
+   ========================================================================== */
+.page[hidden] {
+  display: none !important;
+}
+.page-section {
+  padding-top: 30px;
+}
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1.5px solid var(--border);
+}
+.page-title {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4.2vw, 46px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  margin: 4px 0 0;
+}
+.page-head .btn {
+  white-space: nowrap;
+}
+.page-foot {
+  margin-top: 20px;
+}
+.page-foot:empty,
+#bagPageBody:empty {
+  display: none;
+}
+/* the bag page reuses the old drawer blocks: give them page width */
+#bagPageBody .cart-item,
+#wishlistPageBody .cart-item {
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 10px;
+  background: var(--bg-elevated);
+  margin-bottom: 10px;
+}
+#bagPageBody .drawer-panel,
+#bagPageBody .panel-body {
+  padding: 0;
+}
+.page-foot .cart-summary,
+.page-foot .checkout-actions {
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--r-lg);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-offset-sm);
+  padding: 16px;
+}
+#libraryPageBody,
+#settingsPageBody,
+#wishlistPageBody {
+  max-width: 860px;
+}
+@media (max-width: 620px) {
+  .page-section {
+    padding-top: 18px;
+  }
+  .page-head {
+    margin-bottom: 14px;
+  }
+  .page-head .btn {
+    font-size: 12px;
+    padding: 7px 10px;
+  }
+}
+
+/* ---------- pages clear the fixed taskbar ---------- */
+.page {
+  padding-bottom: 84px;
+}
+@media (max-width: 560px) {
+  .page {
+    padding-bottom: 92px;
+  }
+}
+
+/* ---------- bag page: items left, summary card right on desktop ---------- */
+@media (min-width: 900px) {
+  .page[data-page="bag"] > .page-section > .container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    grid-template-areas:
+      "head head"
+      "body foot";
+    column-gap: 26px;
+    row-gap: 18px;
+    align-items: start;
+  }
+  .page[data-page="bag"] .page-head {
+    grid-area: head;
+  }
+  #bagPageBody {
+    grid-area: body;
+  }
+  #bagPageFoot {
+    grid-area: foot;
+    position: sticky;
+    top: 96px;
+    margin-top: 0;
+    padding: 16px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--r-lg);
+    background: var(--bg-elevated);
+    box-shadow: var(--shadow-offset-sm);
+  }
+  #bagPageFoot .btn-primary {
+    width: 100%;
+    margin-top: 12px;
+  }
+}
+@media (max-width: 899px) {
+  #bagPageFoot {
+    margin-top: 16px;
+    padding: 14px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--r-lg);
+    background: var(--bg-elevated);
+    box-shadow: var(--shadow-offset-sm);
+  }
+  #bagPageFoot .btn-primary {
+    width: 100%;
+    margin-top: 12px;
+  }
+}
+
+/* ---------- phone header: Ask stays at the top, Bag never clips ---------- */
+@media (max-width: 620px) {
+  .site-header .nav-inner {
+    flex-wrap: nowrap;
+  }
+  .nav-actions #openWishlistBtn {
+    display: none;
+  }
+  .nav-actions #openBotBtn {
+    padding: 6px 9px;
+    font-size: 12px;
+    gap: 5px;
+  }
+  .nav-actions #openCartBtn {
+    padding: 6px 9px;
+    font-size: 12px;
+  }
+  .nav-actions #navCartSubtotal {
+    display: none;
+  }
+  .brand-name {
+    font-size: 15px;
+  }
+  .brand-mark img {
+    width: 30px;
+    height: 30px;
+  }
+  .promo-ribbon-inner > .mono {
+    display: none;
+  }
+  .promo-ribbon-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }

@@ -14,6 +14,7 @@ import {
 } from '../services/store.js';
 import { renderBookCoverSvg } from '../utils/cover-art.js';
 import { escapeHtml, formatCategoryLabel, formatLanguageLabel, showToast } from '../utils/dom.js';
+import { navigate } from '../services/router.js';
 
 export function renderCollections() {
   const grid = document.getElementById('collectionsGrid');
@@ -46,7 +47,7 @@ export function renderCollections() {
     card.addEventListener('click', () => {
       const nextCat = state.filters.category === card.dataset.collection ? 'all' : card.dataset.collection;
       setFilter({ category: nextCat });
-      document.getElementById('catalogSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      navigate('books');
     });
   });
 }
@@ -92,7 +93,7 @@ export function renderBundleBanner({ onOpenCart }) {
 
   document.getElementById('bundleOpenCartBtn')?.addEventListener('click', () => {
     if (cartBooks.length > 0) onOpenCart();
-    else document.getElementById('catalogSection')?.scrollIntoView({ behavior: 'smooth' });
+    else navigate('books');
   });
 }
 

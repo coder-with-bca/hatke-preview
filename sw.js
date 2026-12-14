@@ -3,7 +3,7 @@
 // Cache-first for static assets, network-first for pages with cache fallback.
 // ============================================================================
 
-const VERSION = 'hatke-v1';
+const VERSION = 'hatke-v2';
 const SHELL = [
   './',
   './index.html',
@@ -28,6 +28,7 @@ const SHELL = [
   './js/services/pricing.js',
   './js/services/prefs.js',
   './js/services/qr.js',
+  './js/services/router.js',
   './js/services/supabase-client.js',
   './js/utils/cover-art.js',
   './js/utils/dom.js',

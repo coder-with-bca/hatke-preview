@@ -14,9 +14,12 @@ import {
   openBookDetailModal,
   openCartDrawer,
   openLibraryModal,
-  openSettingsModal,
-  openWishlistDrawer
+  renderCartContents,
+  renderLibraryPage,
+  renderSettingsPage,
+  renderWishlistPage
 } from './components/modals.js';
+import { currentView, initRouter, navigate } from './services/router.js';
 import { openReviewModal, renderReviews } from './components/reviews.js';
 import { formatInr, calculateOrderTotals } from './services/pricing.js';
 import { applyTheme, getCartBooks, setFilter, state, subscribe, toggleTheme } from './services/store.js';
@@ -84,57 +87,18 @@ async function init() {
   applyTheme(state.theme);
   bindBackdropClicks();
 
+  // Pages: one screen per route, with its own URL hash and back-button support.
+  initRouter();
+  window.addEventListener('hatke:view', (event) => {
+    const view = event.detail.view;
+    if (view === 'bag') renderCartContents();
+    if (view === 'library') renderLibraryPage();
+    if (view === 'settings') renderSettingsPage();
+    if (view === 'wishlist') renderWishlistPage();
+  });
+
   // Header & utility triggers
   document.getElementById('themeToggleBtn')?.addEventListener('click', toggleTheme);
-  document.getElementById('openCartBtn')?.addEventListener('click', openCartDrawer);
-  document.getElementById('openWishlistBtn')?.addEventListener('click', openWishlistDrawer);
-  document.getElementById('openLibraryBtn')?.addEventListener('click', openLibraryModal);
-
-  // Bottom taskbar triggers & active state
-  const setTaskbarActive = (key) => {
-    document.querySelectorAll('#hatkeBottomNav .hatke-bn-item').forEach((item) => {
-      const match = item.dataset.bnTarget === key || item.dataset.bnAction === key;
-      item.classList.toggle('is-active', match);
-    });
-  };
-
-  document.querySelectorAll('#hatkeBottomNav [data-bn-target]').forEach((link) => {
-    link.addEventListener('click', () => setTaskbarActive(link.dataset.bnTarget));
-  });
-  document.getElementById('tbCartBtn')?.addEventListener('click', () => {
-    setTaskbarActive('cart');
-    openCartDrawer();
-  });
-  document.getElementById('tbLibraryBtn')?.addEventListener('click', () => {
-    setTaskbarActive('library');
-    openLibraryModal();
-  });
-  document.getElementById('tbSettingsBtn')?.addEventListener('click', () => {
-    setTaskbarActive('settings');
-    openSettingsModal();
-  });
-
-  // Scroll-spy for section links on the bottom taskbar
-  const spyIds = ['top', 'collectionsSection', 'offersSection', 'catalogSection', 'reviewsSection'];
-  let spyTick = false;
-  window.addEventListener('scroll', () => {
-    if (spyTick) return;
-    spyTick = true;
-    requestAnimationFrame(() => {
-      spyTick = false;
-      const anchorY = window.scrollY + window.innerHeight * 0.35;
-      let current = 'top';
-      for (const id of spyIds) {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= anchorY) current = id;
-      }
-      setTaskbarActive(current);
-    });
-  }, { passive: true });
-  document.getElementById('navLibraryLink')?.addEventListener('click', (e) => {
-    e.preventDefault();
-    openLibraryModal();
-  });
   document.getElementById('writeReviewBtn')?.addEventListener('click', () => openReviewModal());
 
   // Ask Hatke Bot (button, nav item and any [data-open-bot] trigger)
@@ -201,17 +165,21 @@ async function init() {
       return;
     }
     renderAll();
+    if (currentView() === 'bag') renderCartContents();
+    if (currentView() === 'wishlist') renderWishlistPage();
+    if (currentView() === 'library') renderLibraryPage();
   });
 
   await loadStorefrontData();
   renderAll();
 
-  if (location.hash === '#library') {
-    openLibraryModal();
-  }
-  if (location.hash === '#settings') {
-    openSettingsModal();
-  }
+  // Render whichever page the URL asked for (router already picked it).
+  const startView = currentView();
+  if (startView === 'bag') renderCartContents();
+  if (startView === 'library') renderLibraryPage();
+  if (startView === 'settings') renderSettingsPage();
+  if (startView === 'wishlist') renderWishlistPage();
+
   if (new URLSearchParams(location.search).get('bot') === '1') {
     window.dispatchEvent(new CustomEvent('hatke:open-bot'));
   }

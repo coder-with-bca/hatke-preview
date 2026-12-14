@@ -25,6 +25,7 @@ import {
 } from '../services/supabase-client.js';
 import { renderBookCoverSvg } from '../utils/cover-art.js';
 import { getPrefs, setPref, playTap } from '../services/prefs.js';
+import { navigate } from '../services/router.js';
 import {
   bindEscapeClose,
   copyText,
@@ -211,12 +212,12 @@ export function openBookDetailModal(bookId) {
 // 2. Cart Drawer
 export function openCartDrawer() {
   renderCartContents();
-  openOverlay('cartOverlay');
+  navigate('bag');
 }
 
 export function renderCartContents() {
-  const body = document.getElementById('cartDrawerBody');
-  const foot = document.getElementById('cartDrawerFoot');
+  const body = document.getElementById('bagPageBody');
+  const foot = document.getElementById('bagPageFoot');
   if (!body || !foot) return;
 
   const cartBooks = getCartBooks();
@@ -229,7 +230,7 @@ export function renderCartContents() {
       </div>
     `;
     foot.innerHTML = '';
-    document.getElementById('cartBrowseBtn')?.addEventListener('click', closeAllOverlays);
+    document.getElementById('cartBrowseBtn')?.addEventListener('click', () => navigate('books'));
     return;
   }
 
@@ -342,7 +343,12 @@ export function renderCartContents() {
 
 // 3. Wishlist Drawer
 export function openWishlistDrawer() {
-  const body = document.getElementById('wishlistDrawerBody');
+  renderWishlistPage();
+  navigate('wishlist');
+}
+
+export function renderWishlistPage() {
+  const body = document.getElementById('wishlistPageBody');
   if (!body) return;
   const saved = getWishlistBooks();
 
@@ -381,12 +387,11 @@ export function openWishlistDrawer() {
     body.querySelectorAll('[data-unwish]').forEach((btn) => {
       btn.addEventListener('click', () => {
         toggleWishlist(btn.dataset.unwish);
-        openWishlistDrawer();
+        renderWishlistPage();
       });
     });
   }
 
-  openOverlay('wishlistOverlay');
 }
 
 // 4. UPI QR Checkout Modal
@@ -612,7 +617,12 @@ function renderCheckoutPaymentStep(container, order) {
 
 // 5. My Library Modal
 export function openLibraryModal() {
-  const body = document.getElementById('libraryModalBody');
+  renderLibraryPage();
+  navigate('library');
+}
+
+export function renderLibraryPage() {
+  const body = document.getElementById('libraryPageBody');
   if (!body) return;
 
   body.innerHTML = `
@@ -703,12 +713,16 @@ export function openLibraryModal() {
     });
   });
 
-  openOverlay('libraryOverlay');
 }
 
 // 6. Quick Settings Modal (opened from bottom taskbar)
 export function openSettingsModal() {
-  const body = document.getElementById('settingsModalBody');
+  renderSettingsPage();
+  navigate('settings');
+}
+
+export function renderSettingsPage() {
+  const body = document.getElementById('settingsPageBody');
   if (!body) return;
 
   const prefs = getPrefs();
@@ -788,7 +802,7 @@ export function openSettingsModal() {
       <div class="seg-row">
         <button type="button" class="seg-btn" id="setOpenWishBtn">Saved books</button>
         <button type="button" class="seg-btn" id="setOpenLibBtn">My Library</button>
-        <button type="button" class="seg-btn" id="setOpenBotBtn">Ask Hatke Bot</button>
+        <button type="button" class="seg-btn" id="setOpenBotBtn">Ask</button>
       </div>
       <p class="set-hint">Support: hatkeebooks@gmail.com / Telegram @hatkeebooks / Instagram @hatke_ebooks</p>
     </div>
@@ -831,9 +845,6 @@ export function openSettingsModal() {
   document.getElementById('setOpenWishBtn')?.addEventListener('click', openWishlistDrawer);
   document.getElementById('setOpenLibBtn')?.addEventListener('click', openLibraryModal);
   document.getElementById('setOpenBotBtn')?.addEventListener('click', () => {
-    closeAllOverlays();
     window.dispatchEvent(new CustomEvent('hatke:open-bot'));
   });
-
-  openOverlay('settingsOverlay');
 }

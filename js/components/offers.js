@@ -6,6 +6,7 @@
 import { calculateOrderTotals, formatInr } from '../services/pricing.js';
 import { getCartBooks, state } from '../services/store.js';
 import { escapeHtml, showToast } from '../utils/dom.js';
+import { navigate } from '../services/router.js';
 
 const OFFERS = [
   {
@@ -94,7 +95,7 @@ export function renderOffers({ onOpenCart } = {}) {
     btn.addEventListener('click', () => {
       const id = btn.dataset.offerCta;
       if (id === 'bundle') {
-        document.getElementById('catalogSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        navigate('books');
         return;
       }
       if (id === 'sample') {
@@ -107,7 +108,7 @@ export function renderOffers({ onOpenCart } = {}) {
         return;
       }
       showToast('Add a book to your bag first, then apply the code', 'warn');
-      document.getElementById('catalogSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      navigate('books');
     });
   });
 }
