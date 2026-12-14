@@ -22,7 +22,11 @@ export function renderHeroDeck({ onOpenDetail, onOpenBag, onBuyNow }) {
   const primary = featuredId ? active.find((b) => String(b.id) === String(featuredId)) : null;
   const others = active.filter((b) => b.isFeatured && (!primary || String(b.id) !== String(primary.id)));
   const picks = [...(primary ? [primary] : []), ...others];
-  if (picks.length === 0) picks.push(...active.slice(0, 3));
+  // Always offer four featured picks: fill from the rest of the shelf.
+  active.forEach((book) => {
+    if (picks.length < 4 && !picks.some((p) => String(p.id) === String(book.id))) picks.push(book);
+  });
+  if (picks.length === 0) picks.push(...active.slice(0, 4));
   const finalPicks = picks.slice(0, 4);
 
   if (finalPicks.length === 0) {
