@@ -12059,6 +12059,11 @@ html[data-theme][data-theme][data-theme] body #cartTopBar #cartCheckout:disabled
 html[data-theme="dark"][data-theme="dark"][data-theme="dark"] body #cartTopBar #cartCheckout:disabled{color:rgba(255,255,255,.45) !important;border-color:rgba(255,255,255,.2) !important}
 html[data-theme][data-theme][data-theme] body #libraryWin details{background:transparent !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;padding:0 !important;margin:0 !important}
 </style>
+<style id="ceCartGhostFix">
+/* v328: exact-specificity match for the disabled checkout fill (CE's rule carries an id in :not()). */
+html[data-theme][data-theme]:not(#ceZ) body #cartTopBar #cartCheckout:disabled{background:transparent !important;background-color:transparent !important;background-image:none !important;color:#9A9184 !important;border:1px dashed rgba(11,30,69,.22) !important;box-shadow:none !important;opacity:1 !important}
+html[data-theme="dark"][data-theme="dark"]:not(#ceZ) body #cartTopBar #cartCheckout:disabled{color:rgba(255,255,255,.45) !important;border-color:rgba(255,255,255,.2) !important;background:transparent !important}
+</style>
 </body>
 </html>
 
