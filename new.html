@@ -4490,6 +4490,16 @@ html[data-theme="dark"] html body #filterPills .category-btn,html[data-theme="da
 .book-card .book-price{font-family:var(--ce-display) !important;letter-spacing:-.02em}
 .book-card .buy-btn,.book-card .add-cart-btn,.book-card .sample-btn{border-radius:11px !important}
 </style>
+<style id="ceCardAlign">
+/* v311: equal-height cards, footer pinned to the bottom, sale chip on its own line and never clipped. */
+#bookGrid{align-items:stretch !important}
+#bookGrid .book-card,.category-book-row .book-card{height:100% !important;display:flex !important;flex-direction:column !important}
+#bookGrid .book-card .book-card-content{flex:1 1 auto !important;display:flex !important;flex-direction:column !important}
+#bookGrid .book-card .book-price-line{margin-top:auto !important}
+html body #bookGrid .book-card .ce-sale-chip{display:inline-flex !important;max-width:100% !important;white-space:normal !important;overflow-wrap:anywhere;margin:6px 0 2px !important;padding:4px 9px !important;font-size:10.5px !important;line-height:1.25 !important;border-radius:7px !important}
+#bookGrid .book-card .book-actions{margin-top:10px !important}
+#bookGrid .book-card .buy-btn{margin-top:8px !important}
+</style>
 </head>
 
 <body class="bg-slate-50 text-slate-900 antialiased">
