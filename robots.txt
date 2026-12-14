@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hatkeebooks.github.io/HE/sitemap.xml

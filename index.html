@@ -1,401 +1,45 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hatke E-books | Offbeat Student E-Books, Comics &amp; 30-Day Plans</title>
-  <meta name="description" content="Hatke E-books: Student-friendly coding zines, 30-day sprint guides, desi comics, and self-improvement playbooks in English &amp; Hindi from ₹9." />
-  <script>
-    try {
-      var urlTheme = new URLSearchParams(location.search).get('theme');
-      if (urlTheme === 'ink' || urlTheme === 'paper') {
-        localStorage.setItem('hatke-theme-v1', urlTheme);
-      }
-      var savedTheme = localStorage.getItem('hatke-theme-v1');
-      if (savedTheme !== 'ink' && savedTheme !== 'paper') {
-        var cfg = JSON.parse(localStorage.getItem('hatke-site-config-v1') || 'null');
-        savedTheme = cfg && cfg.defaultTheme === 'ink' ? 'ink' : 'paper';
-      }
-      document.documentElement.dataset.theme = savedTheme === 'ink' ? 'ink' : 'paper';
-    } catch (e) {
-      document.documentElement.dataset.theme = 'paper';
-    }
+<head><script>if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()})}).catch(function(){})}if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)})}).catch(function(){})}</script>
+<meta charset="UTF-8" />
+<meta name="google-site-verification" content="743FaD-BtFGXkc-E1JywPEG13s2vuS8ukwuX1tRU0Rk" />
+<meta name="msvalidate.01" content="24D9566BEB7CD94CE57DACA5322157E0" />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hatke E-Books | Student ebooks from ₹9: coding, comics and self-improvement</title>
+<link rel="icon" href="site/icons/favicon.ico?v=598" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="site/icons/favicon-48.png?v=598" />
+  <link rel="icon" type="image/png" sizes="96x96" href="site/icons/favicon-96.png?v=598" />
+  <link rel="icon" type="image/png" sizes="144x144" href="site/icons/favicon-144.png?v=598" />
+  <link rel="apple-touch-icon" sizes="180x180" href="site/icons/apple-touch-icon.png?v=598" />
+  <link rel="canonical" href="https://hatkeebooks.github.io/HE/new.html" />
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {"@type": "WebSite", "@id": "https://hatkeebooks.github.io/HE/#website", "name": "Hatke E-Books", "alternateName": ["Hatke E-Books", "Hatke E-Books", "Hatke Ebook"], "url": "https://hatkeebooks.github.io/HE/new.html", "description": "Original student ebooks by Akki & Aadi: coding guides, comics, 30-day plans and self-improvement in English and Hindi. 230+ books from ₹9, with a free sample PDF.", "inLanguage": "en", "publisher": {"@id": "https://hatkeebooks.github.io/HE/#org"}},
+      {"@type": "Organization", "@id": "https://hatkeebooks.github.io/HE/#org", "name": "Hatke E-Books", "url": "https://hatkeebooks.github.io/HE/new.html", "logo": "https://hatkeebooks.github.io/HE/favicon-144.png", "founder": {"@type": "Person", "name": "Akki"}, "sameAs": ["https://www.instagram.com/hatke_ebooks", "https://www.youtube.com/@hatke_ebooks"], "email": "hatkeebooks@gmail.com"}
+    ]
+  }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@600;700;800&family=Merriweather:wght@400;700&family=Nunito:wght@500;700;800&family=Playfair+Display:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" />
-  <link rel="icon" href="assets/icon-192.png" sizes="192x192" type="image/png" />
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#FAF6EE" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="Hatke" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <link rel="stylesheet" href="styles/tokens.css" />
-  <link rel="stylesheet" href="styles/base.css" />
-  <link rel="stylesheet" href="styles/storefront.css" />
-  <link rel="stylesheet" href="styles/extras.css" />
-  <link rel="stylesheet" href="styles/admin.css" />
-  <link rel="stylesheet" href="styles/parity.css" />
+<meta name="description" content="Original student ebooks by Akki &amp; Aadi: coding guides, comics, 30-day plans and self-improvement in English and Hindi. 230+ books from ₹9, with a free sample PDF." />
+<meta property="og:title" content="Hatke E-Books | Student ebooks from ₹9: coding, comics and self-improvement" />
+<meta property="og:description" content="Original student ebooks by Akki &amp; Aadi: coding guides, comics, 30-day plans and self-improvement in English and Hindi. 230+ books from ₹9, with a free sample PDF." />
+<meta property="og:site_name" content="Hatke E-Books" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://hatkeebooks.github.io/HE/new.html" />
+<meta property="og:image" content="https://hatkeebooks.github.io/HE/site/assets/share-preview-akki-aadi.jpg?v=598" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Hatke E-Books: original student ebooks by Akki &amp; Aadi, from 9 rupees" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://hatkeebooks.github.io/HE/site/assets/share-preview-akki-aadi.jpg?v=598" />
+<meta http-equiv="refresh" content="0; url=./new.html" />
+<script>try{localStorage.removeItem("ce-design-v1");}catch(e){}location.replace("new.html" + location.search + location.hash);</script>
 </head>
 <body>
-  <!-- Sticky Navigation -->
-  <header class="site-header">
-    <div class="container nav-inner">
-      <a href="#home" class="brand-link" aria-label="Hatke E-books Home">
-        <span class="brand-mark" aria-hidden="true">
-          <img src="assets/hatke-logo.png" alt="" width="40" height="40" decoding="async" />
-        </span>
-        <span class="brand-text">
-          <span class="brand-name" id="headerBrandName">hatke e-books</span>
-          <span class="brand-sub">Student Indie Press</span>
-        </span>
-      </a>
-
-      <nav class="nav-links" aria-label="Primary">
-        <a class="nav-link" href="#home" data-route-link="home">Home</a>
-        <a class="nav-link" href="#books" data-route-link="books">Books</a>
-        <a class="nav-link" href="#collections" data-route-link="collections">Collections</a>
-        <a class="nav-link" href="#offers" data-route-link="offers">Offers</a>
-        <a class="nav-link" href="#library" data-route-link="library" id="navLibraryLink">
-          Library <span class="count-pill" id="navLibCount">0</span>
-        </a>
-        <a class="nav-link" href="#settings" data-route-link="settings">Settings</a>
-      </nav>
-
-      <div class="nav-actions">
-        <button type="button" class="btn btn-sm btn-ghost bot-ask-btn" id="openBotBtn" data-open-bot aria-label="Ask Hatke Bot">
-          <img src="assets/bot-icon.png" alt="" width="18" height="18" class="bot-ask-ico" />Ask
-        </button>
-        <button type="button" class="btn btn-sm btn-ghost" id="themeToggleBtn">☾ Ink</button>
-        <a href="#saved" class="btn btn-sm" id="openSavedBtn" data-route-link="saved" aria-label="Saved books">
-          ♡ <span class="count-pill" id="navWishCount">0</span>
-        </a>
-        <a href="#bag" class="btn btn-sm btn-primary" id="openCartBtn" data-route-link="bag" aria-label="Open bag">
-          Bag <span class="count-pill" id="navCartCount">0</span>
-          <span class="mono" id="navCartSubtotal" style="font-size:12px;"></span>
-        </a>
-      </div>
-    </div>
-  </header>
-
-  <!-- Page Title Bar (visible on every page) -->
-  <div class="page-titlebar" id="pageTitleBar">
-    <div class="container page-titlebar-inner">
-      <div>
-        <h2 id="pageTitleHeading">Home</h2>
-        <p id="pageTitleDesc">Offbeat student guides, comics &amp; 30-day sprints — from ₹9.</p>
-      </div>
-    </div>
-  </div>
-
-  <main id="appMain">
-    <!-- PAGE 1: HOME (Hero + Trust Strip + Featured Book only) -->
-    <section class="page-view" id="view-home" data-page="home">
-      <div class="container">
-        <div class="hero" style="padding:14px 0 10px;">
-          <div class="hero-grid">
-            <div>
-              <span class="hero-eyebrow">STUDENT PRESS • FROM ₹9 • FREE SAMPLE INSIDE</span>
-              <h1 class="hero-title" id="heroTitleText">
-                Study guides &amp; comics that don't put you to sleep.
-              </h1>
-              <p class="hero-copy">
-                Pocket-sized coding zines, 30-day sprint trackers, and desi campus comics in English &amp; Hindi.
-                Read free sample chapters in your browser before you spend a rupee.
-              </p>
-              <div class="hero-cta-row">
-                <a href="#books" class="btn btn-primary" data-route-link="books">Explore Books →</a>
-                <a href="reader.html?book=htk-dsa-chai&mode=sample" class="btn">Try Browser Reader</a>
-                <span class="hero-sale-chip" id="heroSaleChip" hidden></span>
-              </div>
-            </div>
-
-            <aside class="hero-deck-panel" id="heroDeckPanel" aria-label="Featured Hatke pick"></aside>
-          </div>
-        </div>
-
-        <div class="home-trending" id="homeTrending"></div>
-        <div class="home-why" id="homeWhy"></div>
-        <div class="home-fan" id="homeFan"></div>
-      </div>
-    </section>
-
-    <!-- PAGE 2: BOOKS (Catalogue + Search + Filters + Sort) -->
-    <section class="page-view" id="view-books" data-page="books" hidden>
-      <div class="container">
-        <div class="catalog-head-row">
-          <span class="mono" id="catalogResultCount" style="font-size:13px;color:var(--ink-muted);">Loading...</span>
-          <div class="view-toggle" role="group" aria-label="Catalogue layout">
-            <button type="button" class="view-toggle-btn is-active" data-view-mode="grid" aria-pressed="true">Grid</button>
-            <button type="button" class="view-toggle-btn" data-view-mode="slider" aria-pressed="false">Slider</button>
-          </div>
-        </div>
-
-        <div class="catalog-toolbar">
-          <div class="toolbar-top">
-            <div class="search-box">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                <circle cx="11" cy="11" r="7" />
-                <path d="M20 20l-3.5-3.5" />
-              </svg>
-              <input id="catalogSearchInput" type="search" placeholder="Search DSA, Hindi, comics, 30-day plan... (Press /)" aria-label="Search e-books" />
-            </div>
-            <div class="toolbar-actions">
-              <button type="button" class="toolbar-ico" id="catalogWishBtn" aria-label="Open saved books" title="Saved books">
-                ♡ <span class="toolbar-ico-count" id="catalogWishCount">0</span>
-              </button>
-              <button type="button" class="toolbar-ico" id="catalogBagBtn" aria-label="Open bag" title="Bag">
-                Bag <span class="toolbar-ico-count" id="catalogBagCount">0</span>
-              </button>
-              <select id="catalogSortSelect" class="select-pill" aria-label="Sort e-books">
-                <option value="featured">Sort: Hatke Featured</option>
-                <option value="price-asc">Price: Low to High</option>
-                <option value="price-desc">Price: High to Low</option>
-                <option value="rating">Top Student Rated</option>
-              </select>
-            </div>
-          </div>
-          <div class="toolbar-pills">
-            <div class="pill-group" id="categoryPills" role="group" aria-label="Category filters"></div>
-            <div class="pill-group" id="languagePills" role="group" aria-label="Language filters"></div>
-          </div>
-        </div>
-
-        <div class="book-grid" id="bookGrid"></div>
-      </div>
-    </section>
-
-    <!-- PAGE 3: COLLECTIONS -->
-    <section class="page-view" id="view-collections" data-page="collections" hidden>
-      <div class="container" id="collectionsContainer"></div>
-    </section>
-
-    <!-- PAGE 4: OFFERS (Bundle + Offer Cards + Reviews) -->
-    <section class="page-view" id="view-offers" data-page="offers" hidden>
-      <div class="container" style="display:flex;flex-direction:column;gap:34px;">
-        <div class="bundle-banner" id="bundleBanner" style="margin-top:0;"></div>
-
-        <section>
-          <div class="section-head">
-            <div>
-              <div class="section-kicker">Student Offers</div>
-              <h2 class="section-title">Cheaper than a chai run.</h2>
-            </div>
-            <span class="tag tag-marigold">Stack a bundle + a coupon</span>
-          </div>
-          <div class="offers-grid" id="offersGrid"></div>
-        </section>
-
-        <section id="reviewsSection">
-          <div class="section-head">
-            <div>
-              <div class="section-kicker">Student Proof</div>
-              <h2 class="section-title">Verified Reader Notes</h2>
-            </div>
-            <div style="display:flex;align-items:center;gap:10px;">
-              <span class="tag tag-mint" id="reviewsCountTag">Reader Notes</span>
-              <button type="button" class="btn btn-sm" id="writeReviewBtn">Write Verified Review</button>
-            </div>
-          </div>
-          <div class="reviews-grid" id="reviewsGrid"></div>
-        </section>
-      </div>
-    </section>
-
-    <!-- PAGE 5: BAG (Full Page) -->
-    <section class="page-view" id="view-bag" data-page="bag" hidden>
-      <div class="container" id="bagPageContainer"></div>
-    </section>
-
-    <!-- PAGE 6: LIBRARY (Full Page) -->
-    <section class="page-view" id="view-library" data-page="library" hidden>
-      <div class="container" id="libraryPageContainer"></div>
-    </section>
-
-    <!-- PAGE 7: SAVED BOOKS (Full Page) -->
-    <section class="page-view" id="view-saved" data-page="saved" hidden>
-      <div class="container" id="savedPageContainer"></div>
-    </section>
-
-    <!-- PAGE 8: SETTINGS (Full Page) -->
-    <section class="page-view" id="view-settings" data-page="settings" hidden>
-      <div class="container" id="settingsPageContainer"></div>
-    </section>
-  </main>
-
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid footer-grid-brand">
-        <div>
-          <h3 id="footerBrand" style="font-size:20px;">Hatke E-books</h3>
-          <p style="font-size:13.5px;color:var(--ink-muted);margin-top:6px;max-width:44ch;">
-            Independent student-friendly e-books, comics &amp; focused playbooks — coding zines, 30-day sprint trackers and desi campus comics in English &amp; Hindi.
-          </p>
-          <p style="font-size:13px;color:var(--ink-muted);margin-top:8px;max-width:44ch;">
-            Hatke E-books publishes original guides written in-house: DSA and Python zines, Git and Linux kits,
-            30-day sprint trackers and campus comics in English and Hindi, starting at ₹9. Every book has a free
-            sample, and the full file unlocks on this site once the UPI payment is verified.
-          </p>
-          <p class="mono" style="font-size:12px;margin-top:10px;">
-            Creators: <span id="footerCreators">Hatke E-Books</span>
-          </p>
-        </div>
-
-        <div>
-          <h4 style="font-size:14px;">Contact</h4>
-          <ul class="footer-list">
-            <li>Instagram: <a class="mono" id="footerInstagram" href="https://www.instagram.com/hatke_ebooks" target="_blank" rel="noopener">@hatke_ebooks</a></li>
-            <li>YouTube: <a class="mono" id="footerYoutube" href="https://www.youtube.com/@hatkeebooks" target="_blank" rel="noopener">@hatkeebooks</a></li>
-            <li>Telegram: <a class="mono" id="footerTelegram" href="https://t.me/hatkeebooks" target="_blank" rel="noopener">@hatkeebooks</a></li>
-            <li>Email: <a class="mono" id="footerEmail" href="mailto:hatkeebooks@gmail.com">hatkeebooks@gmail.com</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 style="font-size:14px;">Digital Goods Policy</h4>
-          <p style="font-size:13px;color:var(--ink-muted);line-height:1.5;">
-            Digital purchases are delivered after manual payment confirmation. If a delivered file is corrupted
-            or unreadable, contact support for a replacement copy.
-          </p>
-        </div>
-
-        <div>
-          <h4 style="font-size:14px;">Privacy &amp; Delivery</h4>
-          <p style="font-size:13px;color:var(--ink-muted);line-height:1.5;">
-            After payment verification and approval, the book unlocks in My Library on this site through a secure
-            download link. No public download links are displayed. Reading progress, bookmarks and settings stay
-            in your browser.
-          </p>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© 2026 <span id="footerCopyrightBrand">Hatke E-books</span> • All rights reserved</span>
-        <span>
-          <button type="button" class="footer-terms-btn" id="footerTermsBtn" aria-expanded="false">Terms &amp; Conditions</button>
-        </span>
-      </div>
-      <div id="footerTermsText" hidden style="font-size:12.5px;color:var(--ink-muted);line-height:1.55;max-width:80ch;margin-top:10px;">
-        E-books unlock in My Library after UPI payment verification. Files are for personal reading only and may
-        not be resold or redistributed. Reading notes, ink annotations, bookmarks and settings are stored in your
-        browser. Contact hatkeebooks@gmail.com for file replacements or order support.
-      </div>
-    </div>
-  </footer>
-
-  <!-- Book Detail Modal -->
-  <div class="overlay-backdrop" id="bookDetailOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="bookDetailModalTitle">
-    <div class="modal-panel">
-      <div class="panel-head">
-        <h3 id="bookDetailModalTitle">E-book Details</h3>
-        <button type="button" class="btn btn-sm btn-ghost" data-close-overlay aria-label="Close">✕</button>
-      </div>
-      <div class="panel-body" id="bookDetailBody"></div>
-    </div>
-  </div>
-
-  <!-- 3-Step UPI Checkout Modal -->
-  <div class="overlay-backdrop" id="checkoutOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
-    <div class="modal-panel">
-      <div class="panel-head">
-        <h3 id="checkoutModalTitle">UPI Direct Checkout</h3>
-        <button type="button" class="btn btn-sm btn-ghost" data-close-overlay aria-label="Close">✕</button>
-      </div>
-      <div class="panel-body" id="checkoutModalBody"></div>
-    </div>
-  </div>
-
-  <!-- Verified Review Modal -->
-  <div class="overlay-backdrop" id="reviewOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle">
-    <div class="modal-panel">
-      <div class="panel-head">
-        <h3 id="reviewModalTitle">Write a Verified Review</h3>
-        <button type="button" class="btn btn-sm btn-ghost" id="closeReviewModalBtn" aria-label="Close">✕</button>
-      </div>
-      <div class="panel-body" id="reviewModalBody"></div>
-    </div>
-  </div>
-
-  <!-- Bottom Taskbar (visible on all screen sizes) -->
-  <nav class="hatke-bottom-nav" id="hatkeBottomNav" aria-label="Primary navigation">
-    <a href="#home" class="hatke-bn-item is-active" data-route-link="home">
-      <span aria-hidden="true" class="hatke-bn-ico">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
-      </span>
-      <span>Home</span>
-    </a>
-    <a href="#books" class="hatke-bn-item" data-route-link="books">
-      <span aria-hidden="true" class="hatke-bn-ico">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-      </span>
-      <span>Books</span>
-    </a>
-    <a href="#collections" class="hatke-bn-item" data-route-link="collections">
-      <span aria-hidden="true" class="hatke-bn-ico">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="13" height="17" rx="2"/><path d="M8 7h5M20 7v13a1 1 0 0 1-1 1H7"/></svg>
-      </span>
-      <span>Collections</span>
-    </a>
-    <a href="#offers" class="hatke-bn-item" data-route-link="offers">
-      <span aria-hidden="true" class="hatke-bn-ico">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8 8a2 2 0 0 0 2.828 0l7.172-7.172a2 2 0 0 0 0-2.828z"/><circle cx="7.5" cy="7.5" r="1.5" fill="currentColor" stroke="none"/></svg>
-      </span>
-      <span>Offers</span>
-    </a>
-    <a href="#bag" class="hatke-bn-item" data-route-link="bag" aria-label="Open bag">
-      <span aria-hidden="true" class="hatke-bn-ico">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
-      </span>
-      <span>Bag (<span id="tbCartCount">0</span>)</span>
-    </a>
-    <a href="#library" class="hatke-bn-item" data-route-link="library" aria-label="Open My Library">
-      <span aria-hidden="true" class="hatke-bn-ico">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-      </span>
-      <span>Library</span>
-    </a>
-    <button id="tbAskBtn" type="button" class="hatke-bn-item" aria-label="Ask">
-      <span aria-hidden="true" class="hatke-bn-ico">
-        <img src="assets/bot-icon.png" alt="" width="20" height="20" class="bot-nav-ico" />
-      </span>
-      <span>Ask</span>
-    </button>
-    <a href="#settings" class="hatke-bn-item" data-route-link="settings" aria-label="Open settings">
-      <span aria-hidden="true" class="hatke-bn-ico">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
-      </span>
-      <span>Settings</span>
-    </a>
-  </nav>
-
-  <!-- Ask Bot Floating Trigger & Panel -->
-  <button type="button" class="bot-fab" id="hatkeBotFab" aria-label="Ask">
-    <img src="assets/bot-icon.png" alt="" width="24" height="24" class="bot-fab-ico" />
-    Ask
-  </button>
-
-  <section class="bot-panel" id="hatkeBotPanel" hidden aria-label="Ask Hatke Bot chat">
-    <div class="bot-head">
-      <span class="bot-avatar" aria-hidden="true"><img src="assets/bot-icon.png" alt="" width="34" height="34" /></span>
-      <span class="bot-head-text">
-        <strong>Hatke Bot</strong>
-        <span>Books, bundles &amp; order help</span>
-      </span>
-      <button type="button" class="btn btn-sm btn-ghost" id="hatkeBotClose" aria-label="Close chat">✕</button>
-    </div>
-    <div class="bot-body" id="hatkeBotMessages" aria-live="polite"></div>
-    <div class="bot-typing" id="hatkeBotTyping" hidden>Hatke Bot is typing…</div>
-    <div class="bot-chips" id="hatkeBotChips"></div>
-    <form class="bot-form" id="hatkeBotForm">
-      <input id="hatkeBotInput" type="text" autocomplete="off" placeholder="Ask about a book, price or order…" aria-label="Your question" />
-      <button type="submit" class="btn btn-sm btn-primary">Send</button>
-    </form>
-  </section>
-
-  <script type="module" src="js/app.js"></script>
+<p>Taking you to Hatke E-Books&hellip; <a href="./new.html">Continue</a></p>
+<noscript><p><a href="./new.html">Open Hatke E-Books</a></p></noscript>
 </body>
 </html>
