@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#0B1E45">
 <title>Read | BookyFy</title>
 <script>try{var t=localStorage.getItem("crazyebook-theme-v1");if(t!=="dark"&&t!=="light"){var c=null;try{c=JSON.parse(localStorage.getItem("crazyebook-site-config-v1")||"null")}catch(e){}t=(c&&c.defaultTheme==="light")?"light":"dark"}document.documentElement.dataset.theme=t;var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.setAttribute("content",t==="dark"?"#0B1E45":"#FFFFFF")}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
 :root{--ne-base:var(--pal-dark,#0B1E45);--ne-surface:var(--pal-dark,#0B1E45);--ne-elevated:var(--pal-dark,#0B1E45);--ne-border:rgb(var(--pal-primary-rgb,27,60,140),.18);--ne-border-strong:rgb(var(--pal-primary-rgb,27,60,140),.44);--ne-border-subtle:rgba(148,163,184,.18);--ne-text:var(--pal-tint,#E9EFFA);--ne-muted:#94A3B8;--ne-ink:var(--pal-dark,#0B1E45);--ne-paper:#FFFFFF;--ne-primary:var(--pal-primary,#1B3C8C);--ne-amber:var(--pal-accent,#F26B21);--ne-r-md:12px;--ne-r-pill:9999px;--ne-sp-2:8px;--ne-sp-3:12px;--ne-sp-4:16px;--ne-shadow-sm:0 2px 8px rgb(var(--pal-dark-rgb,11,30,69),.55),0 0 10px rgb(var(--pal-primary-rgb,27,60,140),.08);--ne-shadow-md:0 8px 22px rgb(var(--pal-dark-rgb,11,30,69),.65),0 0 16px rgb(var(--pal-primary-rgb,27,60,140),.14);--ne-ring:0 0 0 2px var(--ne-base),0 0 0 4px var(--ne-primary);--ne-tap:44px;--bg:var(--ne-base);--bar:var(--ne-surface);--ink:var(--ne-text);--mut:var(--ne-muted);--ac:var(--ne-primary);--ln:var(--ne-border);--bl:var(--ne-border-strong);--pt:var(--ne-ink);--pill:var(--ne-elevated);--sp:var(--ne-border-subtle);--bt:var(--ne-text);--be:var(--ne-primary);color-scheme:dark}
 html[data-theme=light]{--bg:#FFFFFF;--bar:#ffffff;--ink:var(--pal-dark,#0B1E45);--mut:var(--pal-primary,#1B3C8C);--ac:var(--pal-primary,#1B3C8C);--ln:rgb(var(--pal-dark-rgb,11,30,69),.1);--bl:rgb(var(--pal-dark-rgb,11,30,69),.18);--pt:#ffffff;--pill:#ffffff;--sp:rgb(var(--pal-dark-rgb,11,30,69),.14);--bt:var(--pal-dark,#0B1E45);--be:var(--pal-primary,#1B3C8C);color-scheme:light}
@@ -88,7 +89,7 @@ html[data-theme="dark"]{--ac-lt:var(--pal-primary,#1B3C8C);--ac-lt-rgb:var(--pal
 <body class="frame">
 <header>
 <a class="btn" id="back" href="new.html" aria-label="Back to the store">Back</a>
-<div class="brand" aria-label="BookyFy"><div class="bt"><b>BOOKYFY <i>E-BOOKS</i></b><span>Ebooks for Students - from just ₹9</span><em>by Akki &amp; Aadi</em></div></div><span id="ttl" hidden>Your book</span>
+<div class="brand" aria-label="BookyFy"><img src="uploads/images/mark-1024.png" alt="" width="26" height="26" /><div class="bt"><b>BookyFy</b><span>Ebooks for Students - from just ₹9</span></div></div><span id="ttl" hidden>Your book</span>
 <a class="btn pri" id="dl" href="#" target="_blank" rel="noopener noreferrer">Download</a>
 </header>
 <iframe id="f" title="Book" allow="autoplay" referrerpolicy="no-referrer"></iframe>
@@ -195,5 +196,30 @@ function initSlider(divs){
   }).catch(function(){ m.innerHTML=""; useFrame(); });
 })();
 </script>
-<style id=ce-light-header>html[data-theme=light] header{background:#ffffff!important;border-bottom-color:rgb(var(--pal-dark-rgb,11,30,69),.14)!important}html[data-theme=light] #dl{background:var(--pal-primary,#1B3C8C)!important;border-color:var(--pal-primary,#1B3C8C)!important;color:#ffffff!important}html[data-theme=light] #dl:hover{background:var(--pal-dark,#0B1E45)!important;border-color:var(--pal-dark,#0B1E45)!important;color:#ffffff!important}html[data-theme=light] header .btn:not(.pri){background:#ffffff!important;color:var(--pal-dark,#0B1E45)!important;border-color:rgb(var(--pal-dark-rgb,11,30,69),.22)!important}html[data-theme=light] .brand b{color:var(--pal-dark,#0B1E45)!important}html[data-theme=light] .brand span{color:var(--pal-primary,#1B3C8C)!important}html[data-theme=light] .brand em{color:var(--pal-primary,#1B3C8C)!important}</style></body>
+<style id=ce-light-header>html[data-theme=light] header{background:#ffffff!important;border-bottom-color:rgb(var(--pal-dark-rgb,11,30,69),.14)!important}html[data-theme=light] #dl{background:var(--pal-primary,#1B3C8C)!important;border-color:var(--pal-primary,#1B3C8C)!important;color:#ffffff!important}html[data-theme=light] #dl:hover{background:var(--pal-dark,#0B1E45)!important;border-color:var(--pal-dark,#0B1E45)!important;color:#ffffff!important}html[data-theme=light] header .btn:not(.pri){background:#ffffff!important;color:var(--pal-dark,#0B1E45)!important;border-color:rgb(var(--pal-dark-rgb,11,30,69),.22)!important}html[data-theme=light] .brand b{color:var(--pal-dark,#0B1E45)!important}html[data-theme=light] .brand span{color:var(--pal-primary,#1B3C8C)!important}html[data-theme=light] .brand em{color:var(--pal-primary,#1B3C8C)!important}</style><style id="ceReaderPass">
+/* v313: reader UI pass - new type, glass header, warm paper pages. Same controls and flow. */
+html,body{font-family:"Instrument Sans",system-ui,sans-serif !important}
+header{background:rgba(255,253,248,.86) !important;backdrop-filter:blur(14px);border-bottom:1px solid rgba(11,30,69,.10) !important;box-shadow:none !important;padding:12px 16px !important}
+html[data-theme=dark] header{background:rgba(9,15,23,.82) !important;border-bottom-color:rgba(255,255,255,.10) !important}
+.brand{justify-content:flex-start !important;gap:9px !important}
+.brand img{width:26px !important;height:26px !important;border-radius:0 !important;border:0 !important;object-fit:contain !important}
+.bt{font-family:"Bricolage Grotesque","Instrument Sans",sans-serif !important}
+.bt b{font-family:"Bricolage Grotesque",sans-serif !important;font-size:17px !important;font-weight:800 !important;letter-spacing:-.02em !important;text-transform:none !important}
+.bt b i{display:none !important}
+.bt span{font-size:10.5px !important;font-weight:600 !important;letter-spacing:.01em;opacity:.7}
+.bt em{display:none !important}
+.btn{border-radius:11px !important;font-weight:700 !important;font-family:"Instrument Sans",sans-serif !important;border:1px solid rgba(11,30,69,.16) !important;background:rgba(255,255,255,.8) !important;color:#0B1E45 !important;box-shadow:none !important}
+html[data-theme=dark] .btn{background:rgba(255,255,255,.07) !important;color:#E9EFFA !important;border-color:rgba(255,255,255,.16) !important}
+.btn.pri{background:var(--pal-primary,#1B3C8C) !important;color:#fff !important;border-color:transparent !important}
+html,body{background:#FBF7F0 !important}
+html[data-theme=dark],html[data-theme=dark] body{background:#090F17 !important}
+main{padding:18px 0 calc(104px + env(safe-area-inset-bottom)) !important;background:transparent !important;border:0 !important;box-shadow:none !important}
+.pg{border-radius:12px !important;border:1px solid rgba(11,30,69,.10) !important;box-shadow:0 14px 30px rgba(35,28,18,.13) !important;margin:0 14px 16px !important;width:calc(100% - 28px) !important;overflow:hidden}
+html[data-theme=dark] .pg{border-color:rgba(255,255,255,.10) !important;box-shadow:0 14px 30px rgba(0,0,0,.5) !important}
+#sl .th{background:rgba(255,255,255,.94) !important;border:1px solid rgba(11,30,69,.14) !important;box-shadow:0 8px 20px rgba(35,28,18,.18) !important}
+#sl .trk{background:rgba(11,30,69,.12) !important}
+#sl .pl{border-radius:9px !important;font-family:"Instrument Sans",sans-serif !important;font-size:12px !important;border:1px solid rgba(11,30,69,.12) !important;background:rgba(255,255,255,.95) !important;color:#0B1E45 !important}
+.msg{font-family:"Instrument Sans",sans-serif !important;color:#5A6472 !important}
+</style>
+</body>
 </html>
