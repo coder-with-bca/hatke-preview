@@ -605,3 +605,38 @@ html[data-motion='off'] *::after {
   right: 8px !important;
   z-index: 5;
 }
+
+
+/* ---------- real Hatke logo in the header ---------- */
+.brand-mark {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  transform: none !important;
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.brand-mark img {
+  width: 42px;
+  height: 42px;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(24, 20, 18, 0.18));
+}
+html[data-theme='ink'] .brand-mark img {
+  filter: drop-shadow(0 0 6px rgba(255, 98, 66, 0.35));
+}
+.brand-link:hover .brand-mark {
+  transform: none !important;
+}
+@media (max-width: 620px) {
+  .brand-mark,
+  .brand-mark img {
+    width: 34px;
+    height: 34px;
+  }
+}

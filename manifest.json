@@ -1,0 +1,55 @@
+{
+  "name": "Hatke E-books",
+  "short_name": "Hatke",
+  "description": "Student-friendly coding zines, 30-day sprint guides, desi comics and self-improvement playbooks in English and Hindi.",
+  "lang": "en-IN",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "id": "/hatke-preview/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#FAF6EE",
+  "theme_color": "#FAF6EE",
+  "categories": ["books", "education", "shopping"],
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Browse catalog",
+      "url": "./#catalogSection"
+    },
+    {
+      "name": "Offers",
+      "url": "./#offersSection"
+    },
+    {
+      "name": "My Library",
+      "url": "./#library"
+    }
+  ]
+}

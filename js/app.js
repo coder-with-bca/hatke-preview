@@ -217,6 +217,22 @@ async function init() {
   }
 }
 
+// PWA: register the offline shell and keep the browser chrome colour in sync.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => {
+      /* offline shell is a bonus, never a blocker */
+    });
+  });
+}
+
+function syncThemeColor() {
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', document.documentElement.dataset.theme === 'ink' ? '#12100E' : '#FAF6EE');
+}
+syncThemeColor();
+new MutationObserver(syncThemeColor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
 init().catch((err) => {
   console.error('Failed to boot Hatke E-books storefront:', err);
   const grid = document.getElementById('bookGrid');
