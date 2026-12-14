@@ -129,34 +129,113 @@ function bindBookCardEvents(root, { onOpenDetail, onOpenBag, onBuyNow }) {
   });
 }
 
+const SUBJECT_ORDER = [
+  'Programming Languages',
+  'Comics',
+  'Self Improvement',
+  'AI Tools',
+  'Design and Software Tools',
+  'Computer Basics and Office',
+  'BCA & College Subjects',
+  'CUET Preparation',
+  'Video and Content',
+  'Web and App Development',
+  'Data Cloud and Cyber',
+  'Career and Placement',
+  'Online Income and Business'
+];
+
+const SUBJECT_BLURBS = {
+  'Programming Languages': 'DSA, Python and debugging zines.',
+  Comics: 'Campus humour and story zines.',
+  'Self Improvement': 'Focus, habits and anti-scroll playbooks.',
+  'AI Tools': 'AI workflows for students.',
+  'Design and Software Tools': 'Design and editing kits.',
+  'Computer Basics and Office': 'Everyday computer skills.',
+  'BCA & College Subjects': 'Semester revision and exam recall.',
+  'CUET Preparation': 'CUET practice and general test.',
+  'Video and Content': 'Editing and content creation.',
+  'Web and App Development': 'Git, Linux and build tools.',
+  'Data Cloud and Cyber': 'Data, cloud and security.',
+  'Career and Placement': 'Placements, resumes and interviews.',
+  'Online Income and Business': 'Freelance and side income.'
+};
+
+const BOOK_SUBJECT = {
+  'htk-dsa-chai': 'Programming Languages',
+  'htk-python-debug': 'Programming Languages',
+  'htk-git-linux': 'Web and App Development',
+  'htk-placement-30': 'Career and Placement',
+  'htk-exam-hindi': 'BCA & College Subjects',
+  'htk-babu-comic': 'Online Income and Business',
+  'htk-focus-en': 'Self Improvement',
+  'htk-focus-hindi': 'Self Improvement'
+};
+
+const CATEGORY_SUBJECT = {
+  coding: 'Programming Languages',
+  plans: 'Career and Placement',
+  comics: 'Online Income and Business',
+  growth: 'Self Improvement'
+};
+
+export function subjectOf(book) {
+  return BOOK_SUBJECT[book.id] || CATEGORY_SUBJECT[book.category] || formatCategoryLabel(book.category || 'Other Reads');
+}
+
+export function getSubjectGroups() {
+  const books = getActiveBooks();
+  const map = new Map();
+  books.forEach((book) => {
+    const subject = subjectOf(book);
+    if (!map.has(subject)) map.set(subject, []);
+    map.get(subject).push(book);
+  });
+
+  return Array.from(map.entries())
+    .filter(([, list]) => list.length > 0)
+    .map(([label, list]) => ({
+      id: label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+      label,
+      blurb: SUBJECT_BLURBS[label] || 'Handpicked student e-books in this shelf.',
+      books: list
+    }))
+    .sort((a, b) => {
+      const ia = SUBJECT_ORDER.indexOf(a.label);
+      const ib = SUBJECT_ORDER.indexOf(b.label);
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    });
+}
+
 export function renderCollections({ onOpenDetail, onOpenBag, onBuyNow } = {}) {
   const host = document.getElementById('collectionsContainer');
   if (!host) return;
 
-  const activeBooks = getActiveBooks();
-  const catIds = Array.from(new Set(activeBooks.map((b) => b.category).filter(Boolean)));
+  const groups = getSubjectGroups();
+  const activeGroup = activeCollectionId
+    ? groups.find((g) => g.id === activeCollectionId || g.label === activeCollectionId)
+    : null;
 
-  if (activeCollectionId && catIds.includes(activeCollectionId)) {
-    const meta = getCollectionMeta(activeCollectionId);
-    const books = activeBooks.filter((b) => b.category === activeCollectionId);
-    const totalPrice = books.reduce((s, b) => s + (Number(b.priceInr) || 0), 0);
+  if (activeGroup) {
+    const totalPrice = activeGroup.books.reduce((sum, b) => sum + (Number(b.priceInr) || 0), 0);
 
     host.innerHTML = `
       <div class="collection-detail-bar">
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
           <button type="button" class="btn btn-sm" id="backToCollectionsBtn">← All Collections</button>
           <div>
-            <span class="tag tag-marigold">${escapeHtml(meta.badge)}</span>
-            <h2 style="font-size:22px;margin-top:4px;">${escapeHtml(meta.title)}</h2>
-            <p style="font-size:13px;color:var(--ink-muted);">${escapeHtml(meta.subtitle)} · ${books.length} book${books.length === 1 ? '' : 's'}</p>
+            <h2 style="font-size:22px;">${escapeHtml(activeGroup.label)}</h2>
+            <p style="font-size:13px;color:var(--ink-muted);">
+              ${escapeHtml(activeGroup.blurb)} · ${activeGroup.books.length} book${activeGroup.books.length === 1 ? '' : 's'}
+            </p>
           </div>
         </div>
         <button type="button" class="btn btn-primary btn-sm" id="addCollectionSetBtn">
-          Add all ${books.length} to Bag (${formatInr(totalPrice)})
+          Add all ${activeGroup.books.length} to Bag (${formatInr(totalPrice)})
         </button>
       </div>
       <div class="book-grid" id="collectionBooksGrid" style="margin-top:18px;">
-        ${books.map(renderBookCard).join('')}
+        ${activeGroup.books.map(renderBookCard).join('')}
       </div>
     `;
 
@@ -168,10 +247,15 @@ export function renderCollections({ onOpenDetail, onOpenBag, onBuyNow } = {}) {
 
     document.getElementById('addCollectionSetBtn')?.addEventListener('click', () => {
       let added = 0;
-      books.forEach((b) => {
-        if (addToCart(b.id)) added++;
+      activeGroup.books.forEach((book) => {
+        if (addToCart(book.id)) added++;
       });
-      showToast(added ? `Added ${added} book${added === 1 ? '' : 's'} to your bag` : 'All books in this collection are already in your bag', 'success');
+      showToast(
+        added
+          ? `Added ${added} book${added === 1 ? '' : 's'} to your bag`
+          : 'All books in this collection are already in your bag',
+        'success'
+      );
     });
 
     const grid = document.getElementById('collectionBooksGrid');
@@ -179,53 +263,50 @@ export function renderCollections({ onOpenDetail, onOpenBag, onBuyNow } = {}) {
     return;
   }
 
-  if (catIds.length === 0) {
-    host.innerHTML = `<div class="empty-state"><h3>No collections available</h3><p style="color:var(--ink-muted);margin-top:6px;">Books added in Admin appear in their category shelves automatically.</p></div>`;
+  if (groups.length === 0) {
+    host.innerHTML = `<div class="empty-state"><h3>No collections available</h3><p style="color:var(--ink-muted);margin-top:6px;">Books added in Admin appear in their subject shelf automatically.</p></div>`;
     return;
   }
 
   host.innerHTML = `
-    <div class="collections-grid">
-      ${catIds
-        .map((catId) => {
-          const meta = getCollectionMeta(catId);
-          const books = activeBooks.filter((b) => b.category === catId);
-          const prices = books.map((b) => Number(b.priceInr) || 0);
+    <div class="subject-rows">
+      ${groups
+        .map((group) => {
+          const prices = group.books.map((b) => Number(b.priceInr) || 0);
           const minPrice = prices.length ? Math.min(...prices) : 0;
-          const fanBooks = books.slice(0, 3);
-
+          const covers = group.books.slice(0, 5);
           return `
-            <button type="button" class="collection-card" data-collection="${escapeHtml(catId)}">
-              <div style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px;">
-                <span class="collection-icon" style="background:${meta.accent};color:${meta.accent === '#FFD13B' ? '#181412' : '#FFFFFF'};">
-                  ${escapeHtml(meta.badge)}
-                </span>
-                <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
-                  <span class="tag">${books.length} ${books.length === 1 ? 'book' : 'books'}</span>
-                  <span class="tag tag-marigold">From ${minPrice <= 0 ? 'Free' : formatInr(minPrice)}</span>
-                </div>
+          <article class="subject-row">
+            <div class="subject-row-head">
+              <span class="tag tag-marigold subject-from">From ${minPrice <= 0 ? 'Free' : formatInr(minPrice)}</span>
+              <div class="subject-row-copy">
+                <h3 class="subject-row-title">${escapeHtml(group.label)}</h3>
+                <p class="subject-row-blurb">${escapeHtml(group.blurb)}</p>
               </div>
-              <div>
-                <h3 class="collection-title">${escapeHtml(meta.title)}</h3>
-                <p class="collection-sub">${escapeHtml(meta.subtitle)}</p>
-              </div>
-              <div class="collection-fan" aria-hidden="true">
-                ${fanBooks
-                  .map(
-                    (fb, idx) => `<div class="collection-fan-card fan-pos-${idx}">${renderBookCoverSvg(fb)}</div>`
-                  )
-                  .join('')}
-              </div>
-            </button>
-          `;
+              <span class="subject-row-count mono">${group.books.length} ${group.books.length === 1 ? 'book' : 'books'}</span>
+            </div>
+            <div class="subject-row-fan">
+              ${covers
+                .map(
+                  (book, i) =>
+                    `<button type="button" class="subject-cover" data-subject-book="${escapeHtml(book.id)}" style="--i:${i}; z-index:${10 - i};" aria-label="Open ${escapeHtml(book.title)}">${renderBookCoverSvg(book)}</button>`
+                )
+                .join('')}
+              <button type="button" class="btn btn-sm subject-open" data-subject-open="${escapeHtml(group.id)}">Open shelf →</button>
+            </div>
+          </article>`;
         })
         .join('')}
     </div>
   `;
 
-  host.querySelectorAll('[data-collection]').forEach((card) => {
-    card.addEventListener('click', () => {
-      activeCollectionId = card.dataset.collection;
+  host.querySelectorAll('[data-subject-book]').forEach((btn) => {
+    btn.addEventListener('click', () => onOpenDetail?.(btn.dataset.subjectBook));
+  });
+
+  host.querySelectorAll('[data-subject-open]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeCollectionId = btn.dataset.subjectOpen;
       renderCollections({ onOpenDetail, onOpenBag, onBuyNow });
       window.scrollTo({ top: 0, behavior: 'auto' });
     });

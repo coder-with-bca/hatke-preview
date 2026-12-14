@@ -5,10 +5,10 @@
 import { HATKE_CONFIG } from './config.js';
 import { openAdminPortalModal } from './components/admin-portal.js';
 import { renderBagPage, renderSavedPage } from './components/bag.js';
-import { renderBundleBanner, renderCatalog, renderCollections } from './components/catalog.js';
+import { renderBundleBanner, renderCatalog, renderCollections, setSelectedCollection } from './components/catalog.js';
 import { mountChatbot } from './components/chatbot.js';
 import { renderHeroDeck } from './components/hero.js';
-import { fillLiveHeroMetrics, renderTrendingStrip, renderWhyCards } from './components/home-extras.js';
+import { renderCollectionFan, renderSaleChip, renderTrendingStrip, renderWhyBlock } from './components/home-extras.js';
 import { renderLibraryPage } from './components/library.js';
 import {
   bindBackdropClicks,
@@ -231,6 +231,10 @@ function renderActiveRoute() {
     onBrowseBooks: () => navigateTo('books'),
     onOpenCheckout: (opts) => openCheckoutModal(opts),
     onBuyNow: (book) => openCheckoutModal({ books: [book], fromBag: false }),
+    onOpenCollection: (subjectId) => {
+      setSelectedCollection(subjectId);
+      navigateTo('collections');
+    },
     onOpenPayment: (opts) => openCheckoutModal(opts),
     onOpenReview: (opts) => openReviewModal(opts)
   };
@@ -238,8 +242,9 @@ function renderActiveRoute() {
   if (currentRoute === 'home') {
     renderHeroDeck(callbacks);
     renderTrendingStrip(callbacks);
-    renderWhyCards();
-    fillLiveHeroMetrics();
+    renderWhyBlock();
+    renderCollectionFan(callbacks);
+    renderSaleChip();
   } else if (currentRoute === 'books') {
     renderCatalog(callbacks);
   } else if (currentRoute === 'collections') {
@@ -290,7 +295,18 @@ function setupPwaInstall() {
   });
 }
 
+function setupFooterTerms() {
+  const btn = document.getElementById('footerTermsBtn');
+  const box = document.getElementById('footerTermsText');
+  if (!btn || !box) return;
+  btn.addEventListener('click', () => {
+    box.hidden = !box.hidden;
+    btn.setAttribute('aria-expanded', String(!box.hidden));
+  });
+}
+
 async function init() {
+  setupFooterTerms();
   applyTheme(state.theme, false);
   applyPrefs();
   bindBackdropClicks();

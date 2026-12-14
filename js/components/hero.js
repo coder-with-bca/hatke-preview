@@ -23,7 +23,7 @@ export function renderHeroDeck({ onOpenDetail, onOpenBag, onBuyNow }) {
   const others = active.filter((b) => b.isFeatured && (!primary || String(b.id) !== String(primary.id)));
   const picks = [...(primary ? [primary] : []), ...others];
   if (picks.length === 0) picks.push(...active.slice(0, 3));
-  const finalPicks = picks.slice(0, 3);
+  const finalPicks = picks.slice(0, 4);
 
   if (finalPicks.length === 0) {
     container.innerHTML = `<div class="empty-state"><h3>No books available yet</h3></div>`;
@@ -38,6 +38,10 @@ export function renderHeroDeck({ onOpenDetail, onOpenBag, onBuyNow }) {
   container.innerHTML = `
     <div class="deck-header">
       <span class="tag tag-marigold">HATKE FEATURED #${activeIdx + 1}</span>
+      <div class="deck-arrows">
+        <button type="button" class="deck-arrow" data-hero-nav="-1" aria-label="Previous featured e-book">‹</button>
+        <button type="button" class="deck-arrow" data-hero-nav="1" aria-label="Next featured e-book">›</button>
+      </div>
       <div class="deck-tabs" role="tablist" aria-label="Featured e-books">
         ${finalPicks
           .map(
@@ -88,6 +92,35 @@ export function renderHeroDeck({ onOpenDetail, onOpenBag, onBuyNow }) {
       </div>
     </div>
   `;
+
+  const stepTo = (dir) => {
+    const next = (activeIdx + dir + finalPicks.length) % finalPicks.length;
+    state.heroIndex = next;
+    renderHeroDeck({ onOpenDetail, onOpenBag, onBuyNow });
+  };
+
+  container.querySelectorAll('[data-hero-nav]').forEach((btn) => {
+    btn.addEventListener('click', () => stepTo(Number(btn.dataset.heroNav)));
+  });
+
+  let touchX = null;
+  container.addEventListener(
+    'touchstart',
+    (event) => {
+      touchX = event.touches[0]?.clientX ?? null;
+    },
+    { passive: true }
+  );
+  container.addEventListener(
+    'touchend',
+    (event) => {
+      if (touchX === null) return;
+      const dx = (event.changedTouches[0]?.clientX ?? touchX) - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 40) stepTo(dx < 0 ? 1 : -1);
+    },
+    { passive: true }
+  );
 
   container.querySelectorAll('[data-hero-tab]').forEach((btn) => {
     btn.addEventListener('click', () => {
