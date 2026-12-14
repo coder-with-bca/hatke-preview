@@ -4454,13 +4454,13 @@ html[data-theme="dark"][data-glass="clear"][data-glass="clear"][data-glass="clea
 <div id="ceSeries" aria-label="One book from every collection">
   <div class="cs-stage">
     <div class="cs-set" id="csFan">
-      <button type="button" class="cs-card" data-cs-cat="Programming language" style="transform:translateX(calc(-50% - 145%)) rotate(-15deg);z-index:1;bottom:2%"><img src="uploads/images/cover-placeholder.webp" alt="Python 30-day plan cover" loading="lazy" width="480" height="742"></button>
-      <button type="button" class="cs-card" data-cs-cat="Programming Comic's" style="transform:translateX(calc(-50% - 96.7%)) rotate(-10deg);z-index:2;bottom:5%"><img src="uploads/images/cover-placeholder.webp" alt="Python with Bolt cover" loading="lazy"></button>
-      <button type="button" class="cs-card" data-cs-cat="Self Improvement" style="transform:translateX(calc(-50% - 48.3%)) rotate(-5deg);z-index:3;bottom:8%"><img src="uploads/images/cover-placeholder.webp" alt="Being Alone, Connecting with Yourself cover" loading="lazy" width="480" height="640"></button>
-      <button type="button" class="cs-card cs-mid" data-cs-cat="AI Tools" style="transform:translateX(-50%) scale(1.1);z-index:4;bottom:10%"><img src="uploads/images/cover-placeholder.webp" alt="ChatGPT for Students: 30-Day Plan cover" loading="lazy"></button>
-      <button type="button" class="cs-card" data-cs-cat="Design and Software Tools" style="transform:translateX(calc(-50% + 48.3%)) rotate(5deg);z-index:3;bottom:8%"><img src="uploads/images/cover-placeholder.webp" alt="Canva Made Easy: 30-Day Plan cover" loading="lazy"></button>
-      <button type="button" class="cs-card" data-cs-cat="Computer Basics and Office" style="transform:translateX(calc(-50% + 96.7%)) rotate(10deg);z-index:2;bottom:5%"><img src="uploads/images/cover-placeholder.webp" alt="MS Excel: Zero to Advanced cover" loading="lazy"></button>
-      <button type="button" class="cs-card" data-cs-cat="BCA &amp; College Subjects" style="transform:translateX(calc(-50% + 145%)) rotate(15deg);z-index:1;bottom:2%"><img src="uploads/images/cover-placeholder.webp" alt="BCA Viva and Practical Q&amp;A cover" loading="lazy"></button>
+      <button type="button" class="cs-card" data-cs-cat="Programming language" style="transform:translateX(calc(-50% - 145%)) rotate(-15deg);z-index:1;bottom:2%"><img src="uploads/images/cover-placeholder.webp" alt="Python 30-day plan cover" loading="eager" width="480" height="742"></button>
+      <button type="button" class="cs-card" data-cs-cat="Programming Comic's" style="transform:translateX(calc(-50% - 96.7%)) rotate(-10deg);z-index:2;bottom:5%"><img src="uploads/images/cover-placeholder.webp" alt="Python with Bolt cover" loading="eager"></button>
+      <button type="button" class="cs-card" data-cs-cat="Self Improvement" style="transform:translateX(calc(-50% - 48.3%)) rotate(-5deg);z-index:3;bottom:8%"><img src="uploads/images/cover-placeholder.webp" alt="Being Alone, Connecting with Yourself cover" loading="eager" width="480" height="640"></button>
+      <button type="button" class="cs-card cs-mid" data-cs-cat="AI Tools" style="transform:translateX(-50%) scale(1.1);z-index:4;bottom:10%"><img src="uploads/images/cover-placeholder.webp" alt="ChatGPT for Students: 30-Day Plan cover" loading="eager"></button>
+      <button type="button" class="cs-card" data-cs-cat="Design and Software Tools" style="transform:translateX(calc(-50% + 48.3%)) rotate(5deg);z-index:3;bottom:8%"><img src="uploads/images/cover-placeholder.webp" alt="Canva Made Easy: 30-Day Plan cover" loading="eager"></button>
+      <button type="button" class="cs-card" data-cs-cat="Computer Basics and Office" style="transform:translateX(calc(-50% + 96.7%)) rotate(10deg);z-index:2;bottom:5%"><img src="uploads/images/cover-placeholder.webp" alt="MS Excel: Zero to Advanced cover" loading="eager"></button>
+      <button type="button" class="cs-card" data-cs-cat="BCA &amp; College Subjects" style="transform:translateX(calc(-50% + 145%)) rotate(15deg);z-index:1;bottom:2%"><img src="uploads/images/cover-placeholder.webp" alt="BCA Viva and Practical Q&amp;A cover" loading="eager"></button>
     </div>
   </div>
   <div class="cs-copy">
@@ -4517,7 +4517,7 @@ html[data-theme="dark"][data-glass="clear"][data-glass="clear"][data-glass="clea
       var tr = off===0 ? 'translateX(-50%) scale(1.1)' : 'translateX(calc(-50% '+(tx<0?'- ':'+ ')+Math.abs(tx).toFixed(1)+'%)) rotate('+ang.toFixed(1)+'deg)';
       var img=(typeof coverUrl==='function'?coverUrl(String(p.book.coverImage||'')):String(p.book.coverImage||''));
       var inner = img
-        ? '<img src="'+esc(img)+'" alt="'+esc(p.book.title)+' cover" loading="lazy">'
+        ? '<img src="'+esc(img)+'" alt="'+esc(p.book.title)+' cover" loading="eager">'
         : '<div class="'+esc(p.book.coverClass||'bg-slate-950 text-white')+'" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:8px;text-align:center;font-size:10px;font-weight:800">'+esc(p.book.title)+'</div>';
       html+='<button type="button" class="cs-card'+(off===0?' cs-mid':'')+'" data-cs-cat="'+esc(p.cat)+'" data-cs-book="'+esc(p.book.id)+'" style="transform:'+tr+';z-index:'+z+';bottom:'+bottom+'%">'+inner+'</button>';
     });
@@ -4583,7 +4583,7 @@ html[data-theme="dark"][data-glass="clear"][data-glass="clear"][data-glass="clea
         <div class="promo-track" id="promoTrack">
           <div class="promo-slide active" role="group" aria-roledescription="slide" aria-label="Free samples">
             <div class="deep-promo-card promo-poster-card">
-              <img src="uploads/images/promo-sample.webp" width="1080" height="1350" loading="lazy" alt="Poster: Read the book before you buy - free sample PDF with every book">
+              <img src="uploads/images/promo-sample.webp" width="1080" height="1350" loading="eager" alt="Poster: Read the book before you buy - free sample PDF with every book">
               <div class="promo-poster-text">
                 <p class="deep-promo-kicker">Try before you buy</p>
                 <h2 class="deep-promo-title">Free sample of every book</h2>
@@ -4596,7 +4596,7 @@ html[data-theme="dark"][data-glass="clear"][data-glass="clear"][data-glass="clea
           </div>
           <div class="promo-slide" role="group" aria-roledescription="slide" aria-label="Hindi and English editions">
             <div class="deep-promo-card promo-poster-card">
-              <img src="uploads/images/promo-bilingual.webp" width="1080" height="1350" loading="lazy" alt="Poster: Hindi and English editions of the same book, side by side">
+              <img src="uploads/images/promo-bilingual.webp" width="1080" height="1350" loading="eager" alt="Poster: Hindi and English editions of the same book, side by side">
               <div class="promo-poster-text">
                 <p class="deep-promo-kicker">Your language, your book</p>
                 <h2 class="deep-promo-title">Hindi + English editions</h2>
@@ -4610,7 +4610,7 @@ html[data-theme="dark"][data-glass="clear"][data-glass="clear"][data-glass="clea
           <div class="promo-slide" role="group" aria-roledescription="slide" aria-label="Ask assistant help">
             <div class="deep-promo-card promo-ask-card promo-bot-card">
               <div class="promo-bot">
-                <img class="promo-bot-img" src="uploads/images/chatbot-avatar-hatke.png" width="96" height="96" loading="lazy" alt="Hatke Bot, the store's AI assistant">
+                <img class="promo-bot-img" src="uploads/images/chatbot-avatar-hatke.png" width="96" height="96" loading="eager" alt="Hatke Bot, the store's AI assistant">
                 <p class="deep-promo-kicker">Meet Hatke Bot, our AI helper</p>
                 <h2 class="deep-promo-title">Questions? Just tap Ask</h2>
                 <ul class="promo-bot-list">
@@ -6073,6 +6073,7 @@ html[data-theme="dark"][data-glass="clear"][data-glass="clear"][data-glass="clea
       applySiteConfig();
       renderCart();
       await loadPublicReviews();
+      STORE.reviews = []; /* Hatke shows no inherited reviews */
       await loadBookPairs();
       if (adminAuthenticated) await loadPrivateLinks();
       const savedPurchaseId = localStorage.getItem("crazyebook-latest-purchase");
@@ -6505,7 +6506,7 @@ html[data-theme="dark"][data-glass="clear"][data-glass="clear"][data-glass="clea
           <div class="book-card-cover relative mx-auto w-full max-w-[210px] pt-2">
             <div class="cover-shadow relative aspect-[2/3] overflow-hidden rounded-xl" ${editionSiblings(book).length ? `data-edition-cover="${escapeHtml(book.id)}"` : ''}>
               ${editionSiblings(book).length ? editionCoverInner(book) : imageUrl
-                ? `<img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(book.title)} cover" loading="lazy" decoding="async" class="h-full w-full object-cover" />`
+                ? `<img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(book.title)} cover" loading="eager" decoding="async" class="h-full w-full object-cover" />`
                 : `<div class="${escapeHtml(book.coverClass || 'bg-slate-950 text-white')} flex h-full flex-col justify-between p-5"><div class="text-[10px] font-black uppercase tracking-[0.25em] opacity-70">${escapeHtml(book.category)}</div><div><div class="text-3xl font-black tracking-tight">${escapeHtml(book.coverLabel || 'BOOK')}</div><div class="mt-2 max-w-[150px] text-xs font-semibold opacity-75">${escapeHtml(editionSiblings(book).length && book.editionTitle ? book.editionTitle : book.title)}</div></div></div>`}
             </div>
             ${publicBookTag(book) ? `<span class="absolute -right-1 top-0 rounded-full bg-white px-2.5 py-1 text-[10px] font-black text-slate-700 shadow-md ring-1 ring-slate-200">${escapeHtml(publicBookTag(book))}</span>` : ''}
@@ -6618,12 +6619,20 @@ html[data-theme="dark"][data-glass="clear"][data-glass="clear"][data-glass="clea
     /* =========================================================
        BUY / SAMPLE
        ========================================================= */
+    const HATKE_PAIRS = [
+      { main: "1", bolt: "7", discount: 9 },
+      { main: "2", bolt: "8", discount: 6 },
+      { main: "3", bolt: "5", discount: 5 }
+    ];
     async function loadBookPairs() {
+      bookPairs = HATKE_PAIRS.slice(); /* Hatke's own combos: DSA + Python guide, 30-day plan + exam recall, comic + focus playbook */
       try {
         const { data, error } = await supabase.from("book_pairs").select("main_book_key,bolt_book_key,pair_discount").eq("active", true);
-        if (error || !Array.isArray(data)) { bookPairs = []; return; }
-        bookPairs = data.map(p => ({ main: String(p.main_book_key), bolt: String(p.bolt_book_key), discount: Number(p.pair_discount) })).filter(p => p.discount > 0);
-      } catch { bookPairs = []; }
+        if (error || !Array.isArray(data)) return;
+        const remote = data.map(p => ({ main: String(p.main_book_key), bolt: String(p.bolt_book_key), discount: Number(p.pair_discount) })).filter(p => p.discount > 0);
+        const ids = new Set(STORE.books.map(b => String(b.id)));
+        bookPairs = bookPairs.concat(remote.filter(p => ids.has(p.main) && ids.has(p.bolt)));
+      } catch {}
     }
     function bookById(key) { return STORE.books.find(b => String(b.id) === String(key)); }
     function pairSavingFor(keys) { return checkoutBundle || discountMode === 'coupon' ? 0 : pairSavingRaw(keys); }
@@ -7489,7 +7498,7 @@ html[data-theme="dark"][data-glass="clear"][data-glass="clear"][data-glass="clea
     }
     function editionCoverImg(b, cls) {
       const u = coverUrl(safeHrefOrBlank(b.coverImage));
-      return u ? `<img src="${escapeHtml(u)}" alt="${escapeHtml(b.title)} cover" loading="lazy" class="${cls}" />` : `<div class="${cls} ${escapeHtml(b.coverClass || 'bg-slate-950 text-white')} flex items-center justify-center p-2 text-center text-xs font-black">${escapeHtml(b.coverLabel || 'BOOK')}</div>`;
+      return u ? `<img src="${escapeHtml(u)}" alt="${escapeHtml(b.title)} cover" loading="eager" class="${cls}" />` : `<div class="${cls} ${escapeHtml(b.coverClass || 'bg-slate-950 text-white')} flex items-center justify-center p-2 text-center text-xs font-black">${escapeHtml(b.coverLabel || 'BOOK')}</div>`;
     }
     function editionCoverInner(book) {
       const sel = editionSelectedBooks(book);
@@ -7628,7 +7637,7 @@ html[data-theme="dark"][data-glass="clear"][data-glass="clear"][data-glass="clea
       if (!rel.length) { slot.innerHTML = ""; return; }
       slot.innerHTML = '<p class="mb-2 text-[10px] font-black uppercase tracking-widest text-slate-400">You may also like</p><div class="grid grid-cols-2 gap-2">' + rel.map(b => {
         const cover = coverUrl(safeHrefOrBlank(b.coverImage));
-        return `<button type="button" data-related-open="${escapeHtml(b.id)}" class="flex items-center gap-2 rounded-xl border border-slate-200 p-2 text-left">${cover ? `<img src="${escapeHtml(cover)}" alt="" loading="lazy" class="h-14 w-10 shrink-0 rounded-md object-cover">` : '<div class="h-14 w-10 shrink-0 rounded-md bg-slate-100"></div>'}<span class="min-w-0"><span class="line-clamp-2 text-xs font-bold">${escapeHtml(b.title)}</span><span class="mt-0.5 block text-xs font-black text-slate-700">${money(b.price)}</span></span></button>`;
+        return `<button type="button" data-related-open="${escapeHtml(b.id)}" class="flex items-center gap-2 rounded-xl border border-slate-200 p-2 text-left">${cover ? `<img src="${escapeHtml(cover)}" alt="" loading="eager" class="h-14 w-10 shrink-0 rounded-md object-cover">` : '<div class="h-14 w-10 shrink-0 rounded-md bg-slate-100"></div>'}<span class="min-w-0"><span class="line-clamp-2 text-xs font-bold">${escapeHtml(b.title)}</span><span class="mt-0.5 block text-xs font-black text-slate-700">${money(b.price)}</span></span></button>`;
       }).join("") + '</div>';
       slot.querySelectorAll("[data-related-open]").forEach(btn => btn.addEventListener("click", () => openBookDetails(btn.dataset.relatedOpen)));
     }
@@ -7640,7 +7649,7 @@ html[data-theme="dark"][data-glass="clear"][data-glass="clear"][data-glass="clea
       row.innerHTML = books.map(b => {
         const picked = bundlePicks.some(id => String(id) === String(b.id));
         const cover = coverUrl(safeHrefOrBlank(b.coverImage));
-        return `<button type="button" data-bundle-pick="${escapeHtml(b.id)}" aria-pressed="${picked}" class="relative w-24 shrink-0 rounded-xl border p-1.5 text-left ${picked ? "border-amber-400" : "border-slate-200"}">${cover ? `<img src="${escapeHtml(cover)}" alt="" loading="lazy" class="h-28 w-full rounded-lg object-cover">` : `<div class="h-28 w-full rounded-lg bg-slate-100"></div>`}<span class="mt-1 line-clamp-2 block text-[10px] font-bold leading-3">${escapeHtml(b.title)}</span><span class="mt-0.5 block text-[10px] font-black">${money(b.price)}</span>${picked ? '<span class="absolute right-1 top-1 grid h-5 w-5 place-items-center rounded-full bg-amber-400 text-[10px] font-black text-slate-950">✓</span>' : ""}</button>`;
+        return `<button type="button" data-bundle-pick="${escapeHtml(b.id)}" aria-pressed="${picked}" class="relative w-24 shrink-0 rounded-xl border p-1.5 text-left ${picked ? "border-amber-400" : "border-slate-200"}">${cover ? `<img src="${escapeHtml(cover)}" alt="" loading="eager" class="h-28 w-full rounded-lg object-cover">` : `<div class="h-28 w-full rounded-lg bg-slate-100"></div>`}<span class="mt-1 line-clamp-2 block text-[10px] font-bold leading-3">${escapeHtml(b.title)}</span><span class="mt-0.5 block text-[10px] font-black">${money(b.price)}</span>${picked ? '<span class="absolute right-1 top-1 grid h-5 w-5 place-items-center rounded-full bg-amber-400 text-[10px] font-black text-slate-950">✓</span>' : ""}</button>`;
       }).join("");
       row.querySelectorAll("[data-bundle-pick]").forEach(btn => btn.addEventListener("click", () => {
         const id = btn.dataset.bundlePick;
@@ -9591,7 +9600,7 @@ html[data-theme="dark"][data-glass="clear"][data-glass="clear"][data-glass="clea
         byId2("ceColSg").innerHTML = l.map(function (b) {
           var c = colCover(b);
           return '<button type="button" class="bk" data-colbook="' + escapeHtml(b.id) + '">'
-            + (c ? '<img loading="lazy" decoding="async" alt="' + escapeHtml(b.title) + ' cover" src="' + escapeHtml(c) + '">' : '')
+            + (c ? '<img loading="eager" decoding="async" alt="' + escapeHtml(b.title) + ' cover" src="' + escapeHtml(c) + '">' : '')
             + '<b>' + escapeHtml(editionSiblings(b).length && b.editionTitle ? b.editionTitle : b.title) + '</b><small>' + escapeHtml(money(b.price)) + '</small></button>';
         }).join("") || '<div class="ce-col-empty">No books found</div>';
       }
@@ -10487,7 +10496,7 @@ win.addEventListener('click',function(){setTimeout(refresh,120);});
     var sg=$('ceColSg'); if(!sg) return;
     sg.innerHTML=list(k,q).map(function(b){
       var c=coverUrl(String(b.coverImage||''));
-      return '<button type="button" class="bk" data-colbook="'+escapeHtml(b.id)+'">'+(c?'<img loading="lazy" decoding="async" alt="'+escapeHtml(b.title)+' cover" src="'+escapeHtml(c)+'">':'')+'<b>'+escapeHtml(editionSiblings(b).length&&b.editionTitle?b.editionTitle:b.title)+'</b><small>'+escapeHtml(money(b.price))+'</small></button>';
+      return '<button type="button" class="bk" data-colbook="'+escapeHtml(b.id)+'">'+(c?'<img loading="eager" decoding="async" alt="'+escapeHtml(b.title)+' cover" src="'+escapeHtml(c)+'">':'')+'<b>'+escapeHtml(editionSiblings(b).length&&b.editionTitle?b.editionTitle:b.title)+'</b><small>'+escapeHtml(money(b.price))+'</small></button>';
     }).join('')||'<div class="ce-col-empty">No books found</div>';
   }
   window.ceOpenCollection=function(k){
@@ -11013,7 +11022,7 @@ win.addEventListener('click',function(){setTimeout(refresh,120);});
   function keyOf(it){ return String(it.book_key||it.book_title||''); }
   function ready(it){ return it.payment_status==='Paid'&&['Approved','Paid','Delivered'].indexOf(it.order_status)>=0&&String(it.delivery_url||'').indexOf('https://')===0; }
   function card(it){
-    var k=keyOf(it),favs=jget(FAV,{}),cover=(typeof coverUrl==='function'?coverUrl(safeHrefOrBlank(it.cover_image)):''),img=cover?'<img src="'+esc(cover)+'" alt="" loading="lazy">':cePh(it.title||it.name||'');
+    var k=keyOf(it),favs=jget(FAV,{}),cover=(typeof coverUrl==='function'?coverUrl(safeHrefOrBlank(it.cover_image)):''),img=cover?'<img src="'+esc(cover)+'" alt="" loading="eager">':cePh(it.title||it.name||'');
     var d=''; try{ d=new Date(it.created_at).toLocaleDateString(); }catch(e){}
     if(ready(it)){
       return '<article class="ce-lc" data-k="'+esc(k)+'">'+img+'<button type="button" class="ce-heart'+(favs[k]?' on':'')+'" data-fav="'+esc(k)+'" aria-label="Favourite" aria-pressed="'+(favs[k]?'true':'false')+'">'+HEART+'</button><h3>'+esc(it.book_title)+'</h3><small>'+esc(d)+'</small><div class="ce-lb"><a class="ce-dl ce-open" href="'+esc(window.ceReaderUrl(it.delivery_url,it.book_title))+'" target="_blank" rel="noopener noreferrer">Open</a><a class="ce-dl ce-dn" href="'+esc(dlUrl(it.delivery_url))+'" target="_blank" rel="noopener noreferrer">Download</a></div></article>';
@@ -11095,7 +11104,7 @@ win.addEventListener('click',function(){setTimeout(refresh,120);});
     var books=read().map(byKey).filter(Boolean);
     if(!books.length){box.innerHTML='<p class="ce-wish-empty">No saved books yet. Tap Save on any book to keep it here.</p>';return;}
     box.innerHTML=books.map(function(b){var c=coverUrl(safeHrefOrBlank(b.coverImage));
-      return '<div class="ce-wish-row"><img src="'+escapeHtml(c||"")+'" alt="'+escapeHtml(b.title)+' cover" loading="lazy"><div class="ce-wish-info"><div class="ce-wish-title">'+escapeHtml(b.title)+'</div><div class="ce-wish-price">'+money(b.price)+'</div><div class="ce-wish-actions"><button type="button" data-wv="'+escapeHtml(bk(b))+'">View</button><button type="button" data-wr="'+escapeHtml(bk(b))+'">Remove</button></div></div></div>';}).join("");
+      return '<div class="ce-wish-row"><img src="'+escapeHtml(c||"")+'" alt="'+escapeHtml(b.title)+' cover" loading="eager"><div class="ce-wish-info"><div class="ce-wish-title">'+escapeHtml(b.title)+'</div><div class="ce-wish-price">'+money(b.price)+'</div><div class="ce-wish-actions"><button type="button" data-wv="'+escapeHtml(bk(b))+'">View</button><button type="button" data-wr="'+escapeHtml(bk(b))+'">Remove</button></div></div></div>';}).join("");
   }
   function bar(){
     var b=document.getElementById("ceSearchWishBtn"); if(!b)return;
