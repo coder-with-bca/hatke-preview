@@ -11693,18 +11693,20 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 </script>
 <script id="ceBentoRender">
 (function(){
-  var PICK=[{id:"htk-dsa-chai",tag:"Bestseller",sub:"30 days of DSA, one chai break at a time. English + Hindi editions."},
-            {id:"htk-placement-30",tag:"Placement",sub:"Interview prep in 30 days."},
-            {id:"htk-babu-comic",tag:"Comic",sub:"Campus life, honestly."},
-            {id:"htk-focus-en",tag:"Focus",sub:"Beat the scroll."},
-            {id:"htk-git-linux",tag:"Tools",sub:"Git and Linux, no fluff."}];
+  var PICK=[{slug:"htk-dsa-chai",tag:"Bestseller",sub:"Thirty days of DSA, one chai break at a time. Hindi and English editions."},
+            {slug:"htk-placement-30",tag:"Placement",sub:"Interview prep in 30 days."},
+            {slug:"htk-babu-comic",tag:"Comic",sub:"Campus life, honestly."},
+            {slug:"htk-focus-en",tag:"Focus",sub:"Beat the scroll."},
+            {slug:"htk-git-linux",tag:"Tools",sub:"Git and Linux, no fluff."}];
   function esc(t){ return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
   function money(n){ return "\u20B9" + Number(n||0); }
   function render(){
     var root=document.getElementById("ceBento"); if(!root) return;
     if(typeof STORE==="undefined" || !STORE || !Array.isArray(STORE.books) || !STORE.books.length) return;
-    var byId={}; STORE.books.forEach(function(b){ if(b&&b.id) byId[String(b.id)]=b; });
-    var picks=[]; PICK.forEach(function(p){ if(byId[p.id]) picks.push({b:byId[p.id],tag:p.tag,sub:p.sub}); });
+    var picks=[]; PICK.forEach(function(p){
+      var hit=STORE.books.filter(function(b){ return b && String(b.coverImage||"").indexOf(p.slug)>=0; })[0];
+      if(hit) picks.push({b:hit,tag:p.tag,sub:p.sub});
+    });
     if(!picks.length) return;
     var main=picks[0], rest=picks.slice(1,5);
     var cv=(typeof coverUrl==="function")?coverUrl:(function(x){return x;});
