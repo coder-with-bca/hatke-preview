@@ -597,8 +597,8 @@ html[data-motion='off'] *::after {
 /* ---------- book card chips: language tag and heart must not collide ---------- */
 .book-card .book-lang-float {
   top: auto !important;
-  left: 8px !important;
-  right: auto !important;
+  left: auto !important;
+  right: 8px !important;
   bottom: 8px !important;
   z-index: 4;
   box-shadow: 0 1px 0 rgba(24, 20, 18, 0.25);
