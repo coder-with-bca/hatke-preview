@@ -9469,6 +9469,9 @@ html[data-theme="dark"]{--ac-lt:var(--pal-primary,#1B3C8C);--ac-lt-rgb:var(--pal
           if (!el) return;
           var show = visible.indexOf(id) !== -1;
           el.classList.toggle("hidden", !show);
+          /* some managed sections ship with the [hidden] attribute in the markup, which
+             outranks the .hidden class toggle; drop it whenever the window is shown */
+          if (show && el.hasAttribute("hidden")) el.removeAttribute("hidden");
           el.classList.remove("ce-win-in-l");
           el.classList.remove("ce-win-in-r");
           /* v67 (Akki): instant window switch - entrance animation removed entirely,
