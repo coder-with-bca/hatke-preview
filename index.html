@@ -20206,6 +20206,17 @@ html[data-theme] body #heroSection > div{background:transparent !important;backg
 html[data-theme] body #heroSection .absolute{display:none !important}
 html[data-theme] body #heroSection a[href="#books"]{background:#D61A2D !important;background-image:none !important;color:#FFF7E9 !important;border:2.5px solid #181412 !important;box-shadow:3px 3px 0 #181412 !important;border-radius:999px !important;filter:none !important}
 
+/* fix: undo double-body prefixes + kill page backdrop grid */
+html[data-theme] body::before,html[data-theme] body::after{display:none !important;content:none !important;background:none !important}
+html[data-theme] body{background:#F7EFE1 !important;background-image:none !important}
+html[data-theme="dark"] body{background:#12100E !important;background-image:none !important}
+html[data-theme] body > :is(#ceSnow,#ceGrid,.ce-bg,#ceStars,.ce-stars){display:none !important}
+html[data-theme] body #heroSection a[href="#books"],html[data-theme] body #heroSection a[href="#books"].bg-amber-400{background:#D61A2D !important;background-image:none !important;color:#FFF7E9 !important;border:2.5px solid #181412 !important;box-shadow:3px 3px 0 #181412 !important}
+html[data-theme] body .ce-bottom-nav{background:#FFFFFF !important;background-image:none !important}
+html[data-theme] body .ce-bn-item{background:transparent !important;color:#181412 !important}
+html[data-theme] body .ce-bn-item[aria-current="page"],html[data-theme] body .ce-bn-item.is-active{color:#D61A2D !important}
+html[data-theme] body .ce-bn-glow{background:rgba(214,26,45,.14) !important}
+
 </style>
 </body>
 </html>
