@@ -863,3 +863,9 @@ html[data-theme='ink'] .bot-nav-ico {
     text-overflow: ellipsis;
   }
 }
+
+/* ---------- book cards: language already sits in the meta line, so the
+   floating chip on the cover only collided with the cover price ---------- */
+.book-card .book-lang-float {
+  display: none !important;
+}
