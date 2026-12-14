@@ -4387,6 +4387,8 @@ html[data-theme="dark"]{--ac-lt:var(--pal-primary,#1B3C8C);--ac-lt-rgb:var(--pal
 .ce-pal-dots i{width:10px;height:10px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
 .ce-pal-name{font-size:11px;line-height:1.15;font-weight:800;white-space:normal}
 .ce-pal-opt[aria-pressed="true"] .ce-pal-name{text-decoration:underline;text-underline-offset:2px}
+.ce-ps-tri{display:inline-flex;gap:3px;flex:none}
+.ce-ps-tri .ce-ps-dot{width:13px;height:13px;border-width:1px;border-color:rgba(0,0,0,.15)}
 </style>
 </head>
 
@@ -10384,9 +10386,11 @@ var BTN={default:'border-radius:7px',pill:'border-radius:999px',square:'border-r
 var CARD={default:'box-shadow:0 3px 8px rgba(0,0,0,.4)',flat:'box-shadow:none',outlined:'box-shadow:none;border:2px solid var(--pal-primary,#1B3C8C)',soft:'border-radius:10px',sharp:'border-radius:1px',glow:'box-shadow:0 0 8px var(--pal-primary,#1B3C8C)',double:'border:3px double var(--pal-primary,#1B3C8C)'};
 var PAT={cross:'background:repeating-linear-gradient(45deg,var(--pal-primary,#1B3C8C) 0 1px,transparent 1px 6px),repeating-linear-gradient(-45deg,var(--pal-primary,#1B3C8C) 0 1px,transparent 1px 6px)',waves:'background:radial-gradient(circle at 50% 0,transparent 4px,var(--pal-primary,#1B3C8C) 5px,transparent 6px) 0 0/10px 8px',hex:'background:linear-gradient(60deg,var(--pal-primary,#1B3C8C) 1px,transparent 1px) 0 0/9px 9px,linear-gradient(120deg,var(--pal-primary,#1B3C8C) 1px,transparent 1px) 0 0/9px 9px',stars:'background:radial-gradient(var(--pal-primary,#1B3C8C) 1.5px,transparent 2px) 0 0/8px 8px,radial-gradient(var(--pal-primary,#1B3C8C) .8px,transparent 1.2px) 4px 4px/8px 8px',noise:'background:repeating-conic-gradient(var(--pal-primary,#1B3C8C) 0 8deg,transparent 8deg 30deg) 0 0/6px 6px',circles:'background:radial-gradient(circle,transparent 3px,var(--pal-primary,#1B3C8C) 3.5px,transparent 4.5px) 0 0/10px 10px',zigzag:'background:linear-gradient(135deg,var(--pal-primary,#1B3C8C) 25%,transparent 25%) 0 0/8px 8px,linear-gradient(225deg,var(--pal-primary,#1B3C8C) 25%,transparent 25%) 0 0/8px 8px',default:'',dots:'background:radial-gradient(var(--pal-primary,#1B3C8C) 1.5px,transparent 2px) 0 0/7px 7px',grid:'background:linear-gradient(var(--pal-primary,#1B3C8C) 1px,transparent 1px) 0 0/7px 7px,linear-gradient(90deg,var(--pal-primary,#1B3C8C) 1px,transparent 1px) 0 0/7px 7px',lines:'background:repeating-linear-gradient(45deg,var(--pal-primary,#1B3C8C) 0 1px,transparent 1px 6px)'};
 function lbl(b){return (b.textContent||'').replace(/\s+/g,' ').trim();}
+var PALC={royal:['#1B3C8C','#0B1E45','#F26B21'],navy:['#143B6B','#071A33','#F26B21'],mono:['#1F1F1F','#0A0A0A','#6B7280'],greenyellow:['#138808','#10240A','#E0B400'],goldgreen:['#A67C00','#1F2A12','#138808'],greenwhite:['#0F7A3D','#0B3D22','#17A34A'],bluegoldred:['#1B3C8C','#0B1E45','#C79A2E'],maroongold:['#7B1E2B','#3A0E16','#C9A227'],bluegold:['#1B3C8C','#0B1E45','#C9A227'],yellowblue:['#1B3C8C','#10265A','#E0B400'],redblackgold:['#B3261E','#111111','#C9A227'],purplegold:['#5B2A86','#2A1140','#C9A227'],orangeblack:['#D9541A','#1A1A1A','#F26B21'],blueredwhite:['#1B3C8C','#0B1E45','#C62828'],pinkblue:['#C2185B','#2A1033','#1B3C8C'],redwhiteblue:['#C62828','#111111','#1B3C8C'],navygold:['#0F2A55','#071A33','#C9A227'],skyorange:['#0E7BC4','#0B2A44','#F26B21']};
 function deco(kind,key){
   if(kind==='bgt')return '<span class="ce-ps-dot" style="background:'+(BG[key]||'#FFFFFF')+'"></span>';
   if(kind==='acc')return '<span class="ce-ps-dot" style="background:'+(ACC[key]||'var(--pal-primary,#1B3C8C)')+'"></span>';
+  if(kind==='pal'){var pp=PALC[key]||PALC.royal;return '<span class="ce-ps-tri">'+pp.map(function(c){return '<span class="ce-ps-dot" style="background:'+c+'"></span>';}).join('')+'</span>';}
   if(kind==='uit')return '<span class="ce-ps-prev" style="'+(UIP[key]||'')+'"></span>';
   if(kind==='cor')return '<span class="ce-ps-prev" style="background:var(--pal-primary,#1B3C8C);'+(COR[key]||'')+'"></span>';
   if(kind==='btn')return '<span class="ce-ps-prev" style="background:var(--pal-primary,#1B3C8C);height:16px;'+(BTN[key]||'')+'"></span>';
