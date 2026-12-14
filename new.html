@@ -4537,6 +4537,43 @@ html[data-theme="dark"] #bookDetailsModal .ce-details-actions{background:rgba(13
   #bookDetailsModal #detailsBuy{flex:1}
 }
 </style>
+<style id="ceHomePass">
+/* v313 home pass: section rhythm, kickers, fan, bundle, promo carousel, combos. Same content, same flow. */
+#booksIntro > div > p:first-child,#collections .reveal > div > p:first-child,
+.cs-kicker,.ce-oe-kick,.deep-promo-kicker{font-family:var(--ce-body) !important;font-size:10.5px !important;letter-spacing:.22em !important;text-transform:uppercase !important;font-weight:800 !important;color:var(--pal-primary,#1B3C8C) !important;opacity:1 !important}
+#booksIntro > div > p:first-child::before,#collections .reveal > div > p:first-child::before,.cs-kicker::before,.ce-oe-kick::before{content:"";display:inline-block;width:16px;height:1px;background:currentColor;opacity:.6;vertical-align:middle;margin-right:8px}
+#books h2,#collections h2{font-family:var(--ce-display) !important;font-size:clamp(26px,4.2vw,40px) !important;letter-spacing:-.032em !important;line-height:1.02 !important;font-weight:800 !important}
+#collections p.mt-2{font-family:var(--ce-body) !important;font-size:13.5px !important;line-height:1.55 !important;opacity:.72 !important}
+/* collection fan */
+#ceSeries .cs-title{font-family:var(--ce-display) !important;font-size:clamp(24px,3.8vw,34px) !important;letter-spacing:-.032em !important;line-height:1.04 !important}
+#ceSeries .cs-sub{font-family:var(--ce-body) !important;font-size:13.5px !important;line-height:1.6 !important;opacity:.72 !important}
+#ceSeries .cs-cta{border:0 !important;border-radius:11px !important;background:var(--pal-dark,#0B1E45) !important;color:#fff !important;font-family:var(--ce-body) !important;font-weight:800 !important;font-size:13px !important;padding:12px 20px !important;box-shadow:0 12px 24px rgba(11,30,69,.20) !important}
+#ceSeries .cs-card{border-radius:10px !important;overflow:hidden;box-shadow:0 16px 32px rgba(35,28,18,.20) !important;outline:1px solid rgba(11,30,69,.10);outline-offset:-1px}
+#ceSeries .cs-card img{border-radius:10px !important}
+/* bundle */
+#bundleSection > div{border-radius:20px !important;border:1px solid rgba(11,30,69,.12) !important;background:#FFFDF8 !important;box-shadow:0 12px 28px rgba(35,28,18,.07) !important}
+#bundleSection h2{font-family:var(--ce-display) !important;font-size:19px !important;letter-spacing:-.025em !important}
+#bundleSection #bundleCheckout{border-radius:11px !important;background:var(--pal-primary,#1B3C8C) !important;color:#fff !important;font-family:var(--ce-body) !important;letter-spacing:.01em}
+/* promo carousel */
+#deepOffer .deep-promo-card{border-radius:22px !important;border:1px solid rgba(11,30,69,.10) !important;overflow:hidden !important;box-shadow:0 20px 44px rgba(35,28,18,.12) !important}
+#deepOffer .deep-promo-title{font-family:var(--ce-display) !important;font-size:clamp(22px,3.4vw,30px) !important;letter-spacing:-.032em !important;line-height:1.04 !important}
+#deepOffer .deep-promo-text{font-family:var(--ce-body) !important;font-size:13.5px !important;line-height:1.55 !important}
+#deepOffer .deep-promo-btn{border-radius:11px !important;background:var(--pal-dark,#0B1E45) !important;color:#fff !important;border:0 !important;font-family:var(--ce-body) !important;font-weight:800 !important;padding:11px 18px !important}
+#deepOffer .promo-dot{width:18px !important;height:4px !important;border-radius:6px !important;background:rgba(11,30,69,.18) !important;border:0 !important}
+#deepOffer .promo-dot[aria-current="true"]{width:26px !important;background:var(--pal-primary,#1B3C8C) !important}
+/* combos */
+#ceOffersExtra .ce-oe-card{border-radius:20px !important;border:1px solid rgba(11,30,69,.10) !important;background:#FFFDF8 !important;box-shadow:0 12px 28px rgba(35,28,18,.07) !important}
+#ceOffersExtra .ce-oe-h{font-family:var(--ce-display) !important;font-size:clamp(20px,3vw,26px) !important;letter-spacing:-.03em !important}
+#ceOffersExtra .ce-oe-p{font-family:var(--ce-body) !important;font-size:13.5px !important;line-height:1.55 !important}
+#ceOffersExtra .ce-oe-more{border-radius:11px !important;font-weight:800 !important}
+/* chrome */
+#siteFooter{border-top:1px solid rgba(255,255,255,.10) !important}
+.ce-bottom-nav{border-radius:16px !important;backdrop-filter:blur(14px) saturate(1.1) !important;-webkit-backdrop-filter:blur(14px) !important}
+/* dark */
+html[data-theme="dark"] #bundleSection > div,html[data-theme="dark"] #ceOffersExtra .ce-oe-card{background:#0D1622 !important;border-color:rgba(255,255,255,.12) !important}
+html[data-theme="dark"] #deepOffer .promo-dot{background:rgba(255,255,255,.22) !important}
+html[data-theme="dark"] #deepOffer .promo-dot[aria-current="true"]{background:#fff !important}
+</style>
 </head>
 
 <body class="bg-slate-50 text-slate-900 antialiased">
