@@ -869,3 +869,18 @@ html[data-theme='ink'] .bot-nav-ico {
 .book-card .book-lang-float {
   display: none !important;
 }
+
+/* ---------- footer lives on Home only, like Crazy E-Book ---------- */
+html:not([data-view="home"]) .site-footer {
+  display: none !important;
+}
+
+/* ---------- clear the fixed taskbar on every page ---------- */
+.page {
+  padding-bottom: 110px;
+}
+@media (max-width: 560px) {
+  .page {
+    padding-bottom: 118px;
+  }
+}
