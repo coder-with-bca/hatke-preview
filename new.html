@@ -11907,6 +11907,28 @@ html body #heroSection .hero-intro > a.ce-cta[href="#books"]:focus-visible{
 html body #heroSection .hero-intro > a.ce-cta[href="#books"]::after,
 html body #heroSection .hero-intro > a.ce-cta[href="#books"]::before{display:none !important;content:none !important;background:none !important}
 </style>
+<style id="ceDeskPass">
+/* v315: desktop composition + no CE gradient CTAs. UX unchanged. */
+html body a#csCta.ce-cta,html body a#csCta.ce-cta:hover,html body a#csCta.ce-cta:focus-visible{
+ background-image:linear-gradient(0deg,var(--pal-dark,#0B1E45),var(--pal-dark,#0B1E45)) !important;background-color:var(--pal-dark,#0B1E45) !important;
+ color:#fff !important;border:0 !important;border-radius:12px !important;box-shadow:0 12px 26px rgba(11,30,69,.22) !important;animation:none !important}
+html body a#csCta.ce-cta::after,html body a#csCta.ce-cta::before{display:none !important;content:none !important;background:none !important}
+html body #ceAskNav.ce-bn-item.ce-bn-ask{background-image:linear-gradient(0deg,var(--pal-primary,#1B3C8C),var(--pal-primary,#1B3C8C)) !important;background-color:var(--pal-primary,#1B3C8C) !important;color:#fff !important;box-shadow:0 8px 18px rgba(11,30,69,.22) !important;animation:none !important}
+html body #ceAskNav.ce-bn-item.ce-bn-ask::after{display:none !important}
+@media (min-width:1024px){
+ #heroSection .hero-intro{max-width:640px}
+ .ce-bento{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:20px !important;margin-top:28px !important;align-items:start !important}
+ .ce-bento-main{grid-column:span 2 !important;grid-template-columns:minmax(0,.86fr) minmax(0,1fr) !important;gap:16px !important;align-items:center !important}
+ .ce-bento-shot{aspect-ratio:4/5 !important}
+ .ce-bento-main .ce-bento-shot{aspect-ratio:4/5 !important;border-radius:16px !important}
+ .ce-bento-tag{display:inline-flex !important;width:auto !important;align-self:flex-start}
+ .ce-bento-name{font-size:12.5px !important}
+ .ce-bento-main .ce-bento-name{font-size:17px !important}
+ .ce-bento-main .ce-bento-price{font-size:18px !important}
+ .ce-bento-buy{padding:6px 11px !important;font-size:11px !important}
+ .ce-bento-main .ce-bento-buy{padding:9px 14px !important;font-size:12.5px !important}
+}
+</style>
 </body>
 </html>
 
