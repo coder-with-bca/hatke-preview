@@ -4500,6 +4500,42 @@ html body #bookGrid .book-card .ce-sale-chip{display:inline-flex !important;max-
 #bookGrid .book-card .book-actions{margin-top:10px !important}
 #bookGrid .book-card .buy-btn{margin-top:8px !important}
 </style>
+<style id="ceDetailPass">
+/* v312: book detail - soft card, large cover, trust chips, sticky action bar. Same content and buttons. */
+#bookDetailsModal .ce-detail-panel{border:1px solid rgba(11,30,69,.10) !important;border-radius:24px !important;box-shadow:0 34px 80px rgba(12,20,32,.30) !important;background:#FFFDF8 !important;max-width:780px !important}
+html[data-theme="dark"] #bookDetailsModal .ce-detail-panel{background:#0D1622 !important;border-color:rgba(255,255,255,.12) !important}
+#bookDetailsModal .ce-detail-top{background:transparent !important;color:#0B1E45 !important;border-bottom:1px solid rgba(11,30,69,.09) !important;padding:14px 22px !important;font-size:9.5px !important;letter-spacing:.2em !important;font-weight:800 !important}
+html[data-theme="dark"] #bookDetailsModal .ce-detail-top{color:#E7EDF6 !important;border-color:rgba(255,255,255,.10) !important}
+#bookDetailsModal #closeBookDetails{width:36px !important;height:36px !important;border:1px solid rgba(11,30,69,.14) !important;background:#fff !important;border-radius:999px !important;color:#0B1E45 !important}
+#bookDetailsModal .ce-detail-scroll{padding:22px !important}
+#bookDetailsModal .ce-detail-hero{grid-template-columns:186px minmax(0,1fr) !important;gap:24px !important;align-items:start !important}
+#bookDetailsModal .ce-detail-cover{padding:0 !important;border:0 !important;background:transparent !important;border-radius:14px !important;box-shadow:0 18px 34px rgba(35,28,18,.20) !important;overflow:hidden}
+#bookDetailsModal #detailsCover{border-radius:12px !important}
+#bookDetailsModal #detailsCategory{font-family:var(--ce-body) !important;font-size:10px !important;letter-spacing:.2em !important;text-transform:uppercase;font-weight:800 !important;opacity:.55}
+#bookDetailsModal #bookDetailsTitle{font-family:var(--ce-display) !important;font-size:27px !important;line-height:1.14 !important;letter-spacing:-.025em !important;margin-top:6px !important}
+#bookDetailsModal #detailsPrice{font-family:var(--ce-display) !important;font-size:27px !important;letter-spacing:-.02em !important;margin-top:10px !important}
+#bookDetailsModal .ce-detail-format{display:inline-flex !important;margin-top:10px;padding:5px 10px !important;border-radius:999px !important;background:rgb(var(--ac-rgb,27,60,140),.10) !important;color:var(--pal-primary,#1B3C8C) !important;font-size:9.5px !important;font-weight:900 !important;letter-spacing:.16em !important}
+.ce-trust{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.ce-trust span{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;border:1px solid rgba(11,30,69,.12);background:rgba(255,255,255,.75);font-size:11px;font-weight:700;color:#3B4353}
+html[data-theme="dark"] .ce-trust span{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#CFD8E5}
+#bookDetailsModal .ce-details-actions{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 22px;background:rgba(255,253,248,.94) !important;backdrop-filter:blur(12px);border-top:1px solid rgba(11,30,69,.09) !important}
+html[data-theme="dark"] #bookDetailsModal .ce-details-actions{background:rgba(13,22,34,.94) !important;border-color:rgba(255,255,255,.10) !important}
+#bookDetailsModal .ce-detail-total{font-size:9.5px !important;letter-spacing:.18em !important;font-weight:900 !important;opacity:.6}
+#bookDetailsModal #detailsBarPrice{font-family:var(--ce-display) !important;font-size:22px !important;opacity:1}
+#bookDetailsModal .ce-detail-buttons{gap:8px !important}
+#bookDetailsModal #detailsCart{border-radius:12px !important;border:1px solid rgba(11,30,69,.18) !important;background:#fff !important;color:#0B1E45 !important;font-weight:800 !important;padding:11px 14px !important}
+#bookDetailsModal #detailsBuy{border-radius:12px !important;background:var(--pal-primary,#1B3C8C) !important;color:#fff !important;font-weight:800 !important;padding:11px 18px !important;box-shadow:0 10px 22px rgb(var(--pal-dark-rgb,11,30,69),.22) !important}
+@media (max-width:640px){
+  #bookDetailsModal .ce-detail-hero{grid-template-columns:128px minmax(0,1fr) !important;gap:16px !important}
+  #bookDetailsModal #bookDetailsTitle{font-size:21px !important}
+  #bookDetailsModal #detailsPrice{font-size:22px !important}
+  #bookDetailsModal .ce-detail-scroll{padding:16px !important}
+  #bookDetailsModal .ce-details-actions{padding:10px 14px !important;gap:10px !important}
+  #bookDetailsModal .ce-detail-total{display:none !important}
+  #bookDetailsModal .ce-detail-buttons{width:100%;display:flex}
+  #bookDetailsModal #detailsBuy{flex:1}
+}
+</style>
 </head>
 
 <body class="bg-slate-50 text-slate-900 antialiased">
@@ -11793,6 +11829,19 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
   window.ceRenderCollectionFan=function(){ if(orig) try{orig();}catch(e){} render(); };
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",render); else render();
   var tries=0, t=setInterval(function(){ tries++; render(); if(tries>20 || (document.getElementById("ceBento")||{}).childElementCount) clearInterval(t); },700);
+})();
+</script>
+<script id="ceDetailChips">
+(function(){
+  function add(){
+    var h=document.querySelector('#bookDetailsModal .ce-detail-heading'); if(!h||h.querySelector('.ce-trust')) return;
+    var d=document.createElement('div'); d.className='ce-trust';
+    d.innerHTML='<span>Instant PDF delivery</span><span>Pay by UPI</span><span>Free sample first</span>';
+    var anchor=document.querySelector('#detailsPrice'); if(anchor&&anchor.parentNode) anchor.parentNode.insertBefore(d, anchor.nextSibling); else h.appendChild(d);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',add); else add();
+  var orig=window.openBookDetails;
+  if(typeof orig==='function'){ window.openBookDetails=function(){ var r=orig.apply(this,arguments); add(); return r; }; }
 })();
 </script>
 </body>
