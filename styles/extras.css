@@ -884,3 +884,17 @@ html:not([data-view="home"]) .site-footer {
     padding-bottom: 118px;
   }
 }
+
+/* ---------- settings page: two columns on desktop so it fits above the taskbar ---------- */
+@media (min-width: 900px) {
+  #settingsPageBody {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 18px;
+    align-items: start;
+    max-width: none;
+  }
+  #settingsPageBody > * {
+    margin: 0 !important;
+  }
+}
