@@ -4504,7 +4504,7 @@ html body #bookGrid .book-card .ce-sale-chip{display:inline-flex !important;max-
 /* v312: book detail - soft card, large cover, trust chips, sticky action bar. Same content and buttons. */
 #bookDetailsModal .ce-detail-panel{border:1px solid rgba(11,30,69,.10) !important;border-radius:24px !important;box-shadow:0 34px 80px rgba(12,20,32,.30) !important;background:#FFFDF8 !important;max-width:780px !important}
 html[data-theme="dark"] #bookDetailsModal .ce-detail-panel{background:#0D1622 !important;border-color:rgba(255,255,255,.12) !important}
-#bookDetailsModal .ce-detail-top{background:transparent !important;color:#0B1E45 !important;border-bottom:1px solid rgba(11,30,69,.09) !important;padding:14px 22px !important;font-size:9.5px !important;letter-spacing:.2em !important;font-weight:800 !important}
+#bookDetailsModal .ce-detail-top,#bookDetailsModal .ce-detail-top[class]{background:transparent !important;color:#0B1E45 !important;border-bottom:1px solid rgba(11,30,69,.09) !important;padding:14px 22px !important;font-size:9.5px !important;letter-spacing:.2em !important;font-weight:800 !important}
 html[data-theme="dark"] #bookDetailsModal .ce-detail-top{color:#E7EDF6 !important;border-color:rgba(255,255,255,.10) !important}
 #bookDetailsModal #closeBookDetails{width:36px !important;height:36px !important;border:1px solid rgba(11,30,69,.14) !important;background:#fff !important;border-radius:999px !important;color:#0B1E45 !important}
 #bookDetailsModal .ce-detail-scroll{padding:22px !important}
@@ -11836,8 +11836,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
   function add(){
     var h=document.querySelector('#bookDetailsModal .ce-detail-heading'); if(!h||h.querySelector('.ce-trust')) return;
     var d=document.createElement('div'); d.className='ce-trust';
-    d.innerHTML='<span>Instant PDF delivery</span><span>Pay by UPI</span><span>Free sample first</span>';
-    var anchor=document.querySelector('#detailsPrice'); if(anchor&&anchor.parentNode) anchor.parentNode.insertBefore(d, anchor.nextSibling); else h.appendChild(d);
+    d.innerHTML='<span>Instant PDF</span><span>UPI</span><span>Free sample</span>';
+    var anchor=document.querySelector('#bookDetailsModal .ce-detail-format'); if(anchor&&anchor.parentNode) anchor.parentNode.insertBefore(d, anchor.nextSibling); else h.appendChild(d);
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',add); else add();
   var orig=window.openBookDetails;
