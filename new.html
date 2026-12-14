@@ -11931,6 +11931,21 @@ html body #ceAskNav.ce-bn-item.ce-bn-ask::after{display:none !important}
  .ce-bento-main .ce-bento-buy{padding:9px 14px !important;font-size:12.5px !important}
 }
 </style>
+<style id="ceDeskFix2">
+/* v316: featured tile scale, free badge placement, footer lockup contrast, nav safe space */
+.ce-footer-lockup{align-items:center !important;gap:10px !important}
+.ce-footer-word{color:var(--pal-dark,#0B1E45) !important}
+html[data-theme="dark"] .ce-footer-word{color:#F5EFE4 !important}
+.ce-dt-grid .ce-dt-card{position:relative !important}
+.ce-dt-grid .ce-dt-card .ce-fs-badge{top:10px !important;right:10px !important;left:auto !important;bottom:auto !important}
+@media (min-width:1024px){
+ .ce-bento-main{grid-template-columns:minmax(0,190px) minmax(0,1fr) !important;align-items:start !important;gap:20px !important}
+ .ce-bento-main .ce-bento-shot{aspect-ratio:4/5 !important;width:100% !important}
+ .ce-bento-main .ce-bento-sub{display:block !important}
+ .ce-bento-main .ce-bento-row{margin-top:14px !important}
+ #ceSeries{padding-bottom:84px !important}
+}
+</style>
 </body>
 </html>
 
