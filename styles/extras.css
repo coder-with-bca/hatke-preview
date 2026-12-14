@@ -898,3 +898,13 @@ html:not([data-view="home"]) .site-footer {
     margin: 0 !important;
   }
 }
+
+/* ---------- footer clears the fixed taskbar on Home ---------- */
+.site-footer {
+  padding-bottom: 104px;
+}
+@media (max-width: 560px) {
+  .site-footer {
+    padding-bottom: 112px;
+  }
+}
