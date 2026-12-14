@@ -1,0 +1,591 @@
+/* ==========================================================================
+   HATKE E-BOOKS — STOREFRONT EXTRAS
+   Offers shelf, Ask Hatke Bot, settings controls, reader-facing tweaks.
+   Built only from the paper / ink / vermilion / marigold palette.
+   ========================================================================== */
+
+/* ---------- accent presets (Settings → Colour) ---------- */
+html[data-accent='marigold'] {
+  --accent: #FFD13B;
+  --accent-hover: #F0BE1F;
+  --accent-ink: #181412;
+  --accent-soft: rgba(255, 209, 59, 0.28);
+}
+html[data-accent='ink'] {
+  --accent: #181412;
+  --accent-hover: #3A342E;
+  --accent-ink: #FFFDF9;
+  --accent-soft: rgba(24, 20, 18, 0.10);
+}
+html[data-theme='ink'][data-accent='ink'] {
+  --accent: #F6F0E6;
+  --accent-hover: #FFFDF9;
+  --accent-ink: #12100E;
+  --accent-soft: rgba(246, 240, 230, 0.14);
+}
+html[data-theme='ink'][data-accent='marigold'] {
+  --accent: #FFD859;
+  --accent-ink: #12100E;
+  --accent-soft: rgba(255, 216, 89, 0.20);
+}
+
+/* ---------- text size (Settings → Text size) ---------- */
+html[data-fontscale] :is(.book-body, .offer-card, .modal-panel, .drawer-panel, .reviews-grid, .section, .site-footer) {
+  zoom: var(--font-scale, 1);
+}
+
+/* ---------- motion off ---------- */
+html[data-motion='off'] *,
+html[data-motion='off'] *::before,
+html[data-motion='off'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* ==========================================================================
+   OFFERS SHELF
+   ========================================================================== */
+.offers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(248px, 1fr));
+  gap: 16px;
+}
+.offer-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--r-lg);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-offset-sm);
+}
+.offer-marigold {
+  background: var(--marigold);
+  color: var(--marigold-ink);
+}
+.offer-marigold .offer-copy,
+.offer-marigold .offer-meta {
+  color: #3A342E;
+}
+.offer-accent {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.offer-accent .offer-copy,
+.offer-accent .offer-meta {
+  color: color-mix(in srgb, var(--accent-ink) 82%, transparent);
+}
+.offer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.offer-meta {
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+.offer-title {
+  font-family: var(--font-display);
+  font-size: 21px;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.offer-copy {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  margin: 0;
+}
+.offer-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 6px;
+}
+.offer-progress {
+  display: flex;
+  flex-direction: column;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.offer-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1.5px dashed currentColor;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.offer-code span {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.7;
+}
+.offer-code:active {
+  transform: translateY(1px);
+}
+
+/* ==========================================================================
+   ASK HATKE BOT
+   ========================================================================== */
+.bot-fab {
+  position: fixed;
+  right: 18px;
+  bottom: 92px;
+  z-index: 70;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: var(--shadow-offset-sm);
+  cursor: pointer;
+}
+.bot-fab:hover {
+  background: var(--accent-hover);
+}
+.bot-fab.is-open {
+  display: none;
+}
+.bot-fab svg {
+  width: 18px;
+  height: 18px;
+}
+@media (min-width: 900px) {
+  .bot-fab {
+    bottom: 104px;
+  }
+}
+
+.bot-panel {
+  position: fixed;
+  right: 18px;
+  bottom: 88px;
+  z-index: 71;
+  width: min(380px, calc(100vw - 24px));
+  max-height: min(72vh, 620px);
+  display: flex;
+  flex-direction: column;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--r-xl);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-offset);
+  overflow: hidden;
+}
+.bot-panel[hidden] {
+  display: none;
+}
+.bot-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1.5px solid var(--border-strong);
+  background: var(--bg-muted);
+}
+.bot-avatar {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
+}
+.bot-head-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  min-width: 0;
+}
+.bot-head-text strong {
+  font-size: 14px;
+}
+.bot-head-text span {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+.bot-head .btn {
+  margin-left: auto;
+}
+.bot-body {
+  flex: 1;
+  min-height: 180px;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--bg);
+}
+.bot-msg {
+  max-width: 92%;
+  padding: 9px 12px;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--ink);
+}
+.bot-msg-bot {
+  align-self: flex-start;
+  border-bottom-left-radius: 5px;
+}
+.bot-msg-user {
+  align-self: flex-end;
+  border-bottom-right-radius: 5px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--border-strong);
+  font-weight: 600;
+}
+.bot-note {
+  margin: 7px 0;
+  padding: 7px 9px;
+  border-radius: 9px;
+  background: var(--bg-muted);
+  border: 1px dashed var(--border);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+.bot-books {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 0 4px;
+}
+.bot-book-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 9px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-elevated);
+}
+.bot-book-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.bot-book-meta {
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+.bot-typing {
+  padding: 0 14px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  background: var(--bg);
+}
+.bot-chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 8px 12px 0;
+  background: var(--bg);
+  scrollbar-width: none;
+}
+.bot-chips::-webkit-scrollbar {
+  display: none;
+}
+.bot-chip {
+  flex: 0 0 auto;
+  padding: 6px 11px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--r-pill);
+  background: var(--bg-elevated);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.bot-chip:hover {
+  background: var(--marigold);
+  color: var(--marigold-ink);
+}
+.bot-form {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  background: var(--bg);
+}
+.bot-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--r-pill);
+  background: var(--bg-elevated);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+}
+.bot-form input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+@media (max-width: 560px) {
+  .bot-panel {
+    left: 10px;
+    right: 10px;
+    bottom: 76px;
+    width: auto;
+    max-height: 74vh;
+  }
+  .bot-fab {
+    right: 12px;
+    bottom: 84px;
+    padding: 10px 14px;
+  }
+}
+
+/* ==========================================================================
+   SETTINGS CONTROLS
+   ========================================================================== */
+.set-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--bg-elevated);
+}
+.set-block + .set-block {
+  margin-top: 10px;
+}
+.set-block-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.set-block-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
+}
+.set-block-value {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+.seg-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.seg-btn {
+  padding: 8px 13px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--r-pill);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.seg-btn.is-on {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: var(--shadow-offset-sm);
+}
+.swatch-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px 7px 8px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--r-pill);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.swatch.is-on {
+  box-shadow: var(--shadow-offset-sm);
+}
+.swatch i {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  display: inline-block;
+}
+.set-range {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.set-hint {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   BOOK DETAIL — related shelf
+   ========================================================================== */
+.related-row {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.related-card {
+  flex: 0 0 104px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--r-md);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-offset-sm);
+  text-align: left;
+  cursor: pointer;
+}
+.related-card:hover {
+  transform: translateY(-2px);
+}
+.related-title {
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.related-price {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   TASKBAR — eight slots still fit a 360px phone
+   ========================================================================== */
+@media (max-width: 560px) {
+  .hatke-bottom-nav {
+    padding: 6px 2px calc(7px + env(safe-area-inset-bottom, 0px));
+  }
+  .hatke-bn-item {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 5px 1px;
+    gap: 3px;
+    font-size: 9.5px;
+    letter-spacing: -0.01em;
+  }
+  .hatke-bn-item > span:last-child {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  .hatke-bn-ico svg {
+    width: 17px;
+    height: 17px;
+  }
+}
+
+
+/* ---------- collection badge chips: keep "30-DAY" on one line ---------- */
+.collection-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 46px;
+  padding: 4px 8px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+/* ---------- phone header: keep Bag on screen ---------- */
+@media (max-width: 620px) {
+  .site-header .nav-inner {
+    gap: 8px;
+  }
+  .brand-sub {
+    display: none;
+  }
+  .brand-name {
+    font-size: 17px;
+  }
+  .nav-actions {
+    gap: 5px;
+  }
+  .nav-actions #openBotBtn,
+  .nav-actions #themeToggleBtn {
+    display: none;
+  }
+  .nav-actions .btn {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+  .promo-ribbon-text span:nth-child(3),
+  .promo-ribbon-text span:nth-child(4) {
+    display: none;
+  }
+}
+
+/* ---------- taskbar: eight labels on a 360px phone ---------- */
+@media (max-width: 560px) {
+  .hatke-bn-item {
+    font-size: 8.5px;
+    gap: 2px;
+  }
+  .hatke-bn-item > span:last-child {
+    overflow: visible;
+    text-overflow: clip;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* ---------- bot panel clears the floating taskbar ---------- */
+@media (min-width: 900px) {
+  .bot-panel {
+    bottom: 104px;
+  }
+}
