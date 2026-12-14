@@ -10874,7 +10874,7 @@ win.addEventListener('click',function(){setTimeout(refresh,120);});
         var step=Math.max(1,Math.floor(list.length/20)),pick=[];
         for(var k=0;k<list.length&&pick.length<20;k+=step) pick.push(list[k]);
         if(pick.length<6){ mq.style.display='none'; return; }
-        var html=''; for(var r=0;r<2;r++) pick.forEach(function(b){ var u=typeof coverUrl==='function'?coverUrl(String(b.coverImage)):String(b.coverImage); html+='<div class="ce-ph ce-ph-trend" data-book="'+String(b.id).replace(/"/g,'')+'" role="button" aria-label="'+String(b.title||'').replace(/[&<>"]/g,'')+'"><span class="ce-ph-t">'+String(b.title||'').replace(/[&<>"]/g,'')+'</span></div>'; });
+        var html=''; for(var r=0;r<2;r++) pick.forEach(function(b){ var u=typeof coverUrl==='function'?coverUrl(String(b.coverImage)):String(b.coverImage); var id=String(b.id).replace(/"/g,''); var tt=String(b.title||'').replace(/[&<>"]/g,''); html+= u ? '<div class="ce-ph ce-ph-trend" data-book="'+id+'" role="button" aria-label="'+tt+'"><img src="'+u+'" alt="'+tt+' cover" data-book="'+id+'" loading="eager"></div>' : '<div class="ce-ph ce-ph-trend" data-book="'+id+'" role="button" aria-label="'+tt+'"><span class="ce-ph-t">'+tt+'</span></div>'; });
         track.style.opacity='0'; track.style.transition='opacity .5s ease';
         track.innerHTML=html;
         var imgs=[].slice.call(track.querySelectorAll('img')),ld=0,shown=false;
