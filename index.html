@@ -20313,6 +20313,37 @@ html[data-theme] body .ce-bn-glow{background:rgba(214,26,45,.14) !important}
   sweep(); [400,1200,2500,5000].forEach(function(t){ setTimeout(sweep,t); });
 })();
 
+/* covers, badges, bag icon */
+(function(){
+  var G=['linear-gradient(155deg,#D61A2D 0%,#A80E1B 60%,#181412 100%)','linear-gradient(155deg,#F5B921 0%,#D61A2D 100%)','linear-gradient(155deg,#A80E1B 0%,#F5B921 140%)','linear-gradient(155deg,#FFD13B 0%,#A80E1B 100%)'];
+  function isDark(){ return document.documentElement.getAttribute('data-theme')==='dark'; }
+  function go(){
+    var dark=isDark();
+    document.querySelectorAll('.cover-shadow > div, .book-card-cover .bg-slate-950, .ce-cover, .hero-scene-card, #ceSeries .cs-set > *, .cs-card, .ce-detail-cover > div, #detailsCover').forEach(function(el,i){
+      el.style.setProperty('background-image', G[i%G.length], 'important');
+      el.style.setProperty('background-color','transparent','important');
+      el.style.setProperty('color','#FFF7E9','important');
+      el.style.setProperty('border-radius','12px','important');
+    });
+    document.querySelectorAll('[class*="tag"],[class*="chip"],[class*="badge"],.ce-oe-kick,.ce-refer-box span,.ce-bn-item span').forEach(function(el){
+      el.style.setProperty('color', dark?'#F7EFE1':'#181412','important');
+    });
+    var cartBtn=document.getElementById('openCartBtn');
+    if(cartBtn){
+      var svg=cartBtn.querySelector('svg');
+      if(svg && !svg.dataset.hatke){
+        svg.dataset.hatke='1';
+        svg.setAttribute('viewBox','0 0 24 24');
+        svg.innerHTML='<path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/>';
+        svg.style.setProperty('stroke','currentColor','important');
+        svg.style.setProperty('fill','none','important');
+        svg.style.setProperty('stroke-width','1.9','important');
+      }
+    }
+  }
+  go(); [500,1500,3500,6000].forEach(function(t){ setTimeout(go,t); });
+})();
+
 </script>
 </body>
 </html>
