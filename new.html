@@ -11909,10 +11909,10 @@ html body #heroSection .hero-intro > a.ce-cta[href="#books"]::before{display:non
 </style>
 <style id="ceDeskPass">
 /* v315: desktop composition + no CE gradient CTAs. UX unchanged. */
-html body #csCta.cs-cta[class],html body #csCta.cs-cta[class]:hover,html body #csCta.cs-cta[class]:focus-visible{
+html[data-theme] #ceSeries button#csCta.cs-cta[class],html[data-theme] #ceSeries button#csCta.cs-cta[class]:hover,html[data-theme] #ceSeries button#csCta.cs-cta[class]:focus-visible,html body #csCta.cs-cta[class],html body #csCta.cs-cta[class]:hover,html body #csCta.cs-cta[class]:focus-visible{
  background-image:linear-gradient(0deg,var(--pal-dark,#0B1E45),var(--pal-dark,#0B1E45)) !important;background-color:var(--pal-dark,#0B1E45) !important;
  color:#fff !important;border:0 !important;border-radius:12px !important;box-shadow:0 12px 26px rgba(11,30,69,.22) !important;animation:none !important}
-html body #csCta.cs-cta[class]::after,html body #csCta.cs-cta[class]::before{display:none !important;content:none !important;background:none !important}
+html[data-theme] #ceSeries button#csCta.cs-cta[class]::after,html[data-theme] #ceSeries button#csCta.cs-cta[class]::before,html body #csCta.cs-cta[class]::after,html body #csCta.cs-cta[class]::before{display:none !important;content:none !important;background:none !important}
 html body #ceAskNav.ce-bn-item.ce-bn-ask{background-image:linear-gradient(0deg,var(--pal-primary,#1B3C8C),var(--pal-primary,#1B3C8C)) !important;background-color:var(--pal-primary,#1B3C8C) !important;color:#fff !important;box-shadow:0 8px 18px rgba(11,30,69,.22) !important;animation:none !important}
 html body #ceAskNav.ce-bn-item.ce-bn-ask::after{display:none !important}
 @media (min-width:1024px){
