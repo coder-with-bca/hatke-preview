@@ -5950,8 +5950,8 @@ html[data-theme="dark"] .ce-brand-dark{display:block}
 
     const DEFAULT_STORE = {
       brandName: "BookyFy",
-      telegramLink: "https://t.me/bookyfy",
-      purchaseTelegramLink: "https://t.me/bookyfy",
+      telegramLink: "https://t.me/bookyfyofficial",
+      purchaseTelegramLink: "https://t.me/bookyfyofficial",
       instagramLink: "https://www.instagram.com/bookyfy.official",
       botUsername: "@CrazyEbookPurchaseBot",
       creators: "Akki & Aadi",
@@ -6132,7 +6132,7 @@ html[data-theme="dark"] .ce-brand-dark{display:block}
       merged.brandName = "BookyFy"; /* BookyFy name overrides the shared backend value */
       merged.supportEmail = "hatkeebooks@gmail.com"; /* BookyFy contact overrides the shared backend */
       merged.instagramLink = "https://www.instagram.com/bookyfy.official";
-      merged.telegramLink = "https://t.me/bookyfy";
+      merged.telegramLink = "https://t.me/bookyfyofficial";
       merged.books = clone(HATKE_BOOKS); /* BookyFy's own catalogue: CE's design, BookyFy's books */
       return merged;
     }
@@ -9418,6 +9418,7 @@ html[data-theme="dark"] .ce-brand-dark{display:block}
       if (!b) return;
       var applied = null;
       function paint() {
+        if (b.querySelector("img")) return; /* BookyFy logo image lives here now */
         var t = (b.textContent || "BookyFy").trim();
         if (t === applied && b.querySelector(".ce-b-gold")) return;
         applied = t;
