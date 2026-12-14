@@ -7,6 +7,10 @@
   <meta name="description" content="Hatke E-books: Student-friendly coding zines, 30-day sprint guides, desi comics, and self-improvement playbooks in English &amp; Hindi from ₹9." />
   <script>
     try {
+      var urlTheme = new URLSearchParams(location.search).get('theme');
+      if (urlTheme === 'ink' || urlTheme === 'paper') {
+        localStorage.setItem('hatke-theme-v1', urlTheme);
+      }
       var savedTheme = localStorage.getItem('hatke-theme-v1');
       document.documentElement.dataset.theme = savedTheme === 'ink' ? 'ink' : 'paper';
     } catch (e) {

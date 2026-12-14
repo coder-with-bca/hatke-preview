@@ -27,6 +27,7 @@ export function renderBookCoverSvg(book) {
 
   const catLabel = escapeHtml(formatCategoryLabel(book.category).toUpperCase());
   const langLabel = escapeHtml(formatLanguageLabel(book.language).toUpperCase());
+  void langLabel;
 
   return `
     <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(book.title)} cover art">
@@ -35,8 +36,6 @@ export function renderBookCoverSvg(book) {
       <circle cx="248" cy="76" r="54" fill="${pal.secondary}" opacity="0.22" />
       <rect x="34" y="24" width="118" height="24" rx="12" fill="${pal.primary}" />
       <text x="93" y="40" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#FFFFFF">${catLabel}</text>
-      <rect x="218" y="24" width="60" height="24" rx="12" fill="#FFFFFF" stroke="${pal.ink}" stroke-width="1.5" />
-      <text x="248" y="40" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="${pal.ink}">${langLabel}</text>
 
       <g transform="translate(34, 86)">
         ${displayLines
@@ -52,8 +51,8 @@ export function renderBookCoverSvg(book) {
       <text x="48" y="310" font-family="monospace" font-size="11" font-weight="700" fill="${pal.primary}">HATKE STUDENT PRESS</text>
       <text x="48" y="330" font-family="sans-serif" font-size="13" font-weight="700" fill="${pal.ink}">${book.pageCount || 32} Pages • Instant Reader</text>
 
-      <rect x="34" y="362" width="104" height="22" rx="6" fill="#FFD13B" stroke="${pal.ink}" stroke-width="1.5" />
-      <text x="86" y="377" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="800" fill="#181412">DEMO COVER</text>
+      <rect x="34" y="362" width="112" height="22" rx="6" fill="#FFD13B" stroke="${pal.ink}" stroke-width="1.5" />
+      <text x="90" y="377" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="800" fill="#181412">HATKE E-BOOK</text>
       <text x="274" y="378" text-anchor="end" font-family="monospace" font-size="16" font-weight="800" fill="${pal.ink}">₹${book.priceInr}</text>
     </svg>
   `;
