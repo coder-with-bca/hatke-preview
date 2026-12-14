@@ -11894,6 +11894,19 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
   if(typeof orig==='function'){ window.openBookDetails=function(){ var r=orig.apply(this,arguments); add(); return r; }; }
 })();
 </script>
+<style id="ceHeroCtaFix">
+/* v314: hero Browse books - solid palette button, no CE gradient, no shine, no pulse ring */
+html body #heroSection .hero-intro > a.ce-cta[href="#books"],
+html body #heroSection .hero-intro > a.ce-cta[href="#books"]:hover,
+html body #heroSection .hero-intro > a.ce-cta[href="#books"]:focus-visible{
+ background-image:linear-gradient(0deg,var(--pal-dark,#0B1E45),var(--pal-dark,#0B1E45)) !important;
+ background-color:var(--pal-dark,#0B1E45) !important;color:#fff !important;border:0 !important;
+ border-radius:12px !important;box-shadow:0 14px 28px rgba(11,30,69,.22) !important;
+ font-family:var(--ce-body) !important;font-weight:800 !important;letter-spacing:.01em !important;
+ animation:none !important;outline:0 !important}
+html body #heroSection .hero-intro > a.ce-cta[href="#books"]::after,
+html body #heroSection .hero-intro > a.ce-cta[href="#books"]::before{display:none !important;content:none !important;background:none !important}
+</style>
 </body>
 </html>
 
