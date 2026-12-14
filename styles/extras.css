@@ -640,3 +640,51 @@ html[data-theme='ink'] .brand-mark img {
     height: 34px;
   }
 }
+
+
+/* ---------- Ask Hatke bot icon (logo family) ---------- */
+.bot-fab-ico {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: block;
+  flex: 0 0 auto;
+}
+.bot-fab {
+  padding-left: 10px;
+  gap: 9px;
+}
+.bot-ask-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.bot-ask-ico {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  display: block;
+}
+.bot-nav-ico {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  display: block;
+}
+.bot-avatar {
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  width: 34px;
+  height: 34px;
+  overflow: hidden;
+}
+.bot-avatar img {
+  width: 34px;
+  height: 34px;
+  display: block;
+}
+html[data-theme='ink'] .bot-ask-ico,
+html[data-theme='ink'] .bot-nav-ico {
+  box-shadow: 0 0 0 1px rgba(246, 240, 230, 0.28);
+}
