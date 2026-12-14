@@ -7,3 +7,5 @@ Bookify storefront. Static site published with GitHub Pages.
 - `admin.html` is the owner's admin entry.
 
 Brand assets live in `uploads/images/` and `site/icons/`.
+
+Colour palettes: 15 options under Settings > Appearance > Color palette, applied through CSS variables and remembered in localStorage (`ce-palette-v1`); default is Royal Blue / Orange / White.
