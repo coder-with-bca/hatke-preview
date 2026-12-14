@@ -72,7 +72,7 @@ html,body,.cecb-panel,.cecb-msgs,.cecb-chips,.ce-bn-item,.ce-bottom-nav{touch-ac
   <meta property="og:description" content="Original student ebooks by Akki &amp; Aadi: coding guides, comics, 30-day plans and self-improvement in English and Hindi. 230+ books from ₹9, with a free sample PDF." />
   <meta property="og:site_name" content="BookyFy" />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://hatkeebooks.github.io/HE/site/assets/share-preview-akki-aadi.jpg?v=601" />
+  <meta property="og:image" content="https://hatkeebooks.github.io/HEB/site/assets/share-preview-akki-aadi.jpg?v=601" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -80,9 +80,9 @@ html,body,.cecb-panel,.cecb-msgs,.cecb-chips,.ce-bn-item,.ce-bottom-nav{touch-ac
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="BookyFy | Student ebooks from ₹9: coding, comics and self-improvement" />
   <meta name="twitter:description" content="Original student ebooks by Akki &amp; Aadi: coding guides, comics, 30-day plans and self-improvement in English and Hindi. 230+ books from ₹9, with a free sample PDF." />
-  <meta name="twitter:image" content="https://hatkeebooks.github.io/HE/site/assets/share-preview-akki-aadi.jpg?v=601" />
-  <meta property="og:url" content="https://hatkeebooks.github.io/HE/new.html" />
-  <link rel="canonical" href="https://hatkeebooks.github.io/HE/new.html" />
+  <meta name="twitter:image" content="https://hatkeebooks.github.io/HEB/site/assets/share-preview-akki-aadi.jpg?v=601" />
+  <meta property="og:url" content="https://hatkeebooks.github.io/HEB/new.html" />
+  <link rel="canonical" href="https://hatkeebooks.github.io/HEB/new.html" />
   <meta name="theme-color" content="#0B1E45" />
   <meta name="application-name" content="BookyFy" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -561,8 +561,8 @@ html,body,.cecb-panel,.cecb-msgs,.cecb-chips,.ce-bn-item,.ce-bottom-nav{touch-ac
   {
     "@context": "https://schema.org",
     "@graph": [
-      {"@type": "WebSite", "@id": "https://hatkeebooks.github.io/HE/#website", "name": "BookyFy", "alternateName": ["BookyFy", "BookyFy", "BookyFy"], "url": "https://hatkeebooks.github.io/HE/new.html", "description": "Original student ebooks by Akki & Aadi: coding guides, comics, 30-day plans and self-improvement in English and Hindi. 230+ books from ₹9, with a free sample PDF.", "inLanguage": "en", "publisher": {"@id": "https://hatkeebooks.github.io/HE/#org"}},
-      {"@type": "Organization", "@id": "https://hatkeebooks.github.io/HE/#org", "name": "BookyFy", "url": "https://hatkeebooks.github.io/HE/new.html", "logo": "https://hatkeebooks.github.io/HE/favicon-144.png", "founder": [{"@type": "Person", "name": "Akki"}, {"@type": "Person", "name": "Aadi"}], "sameAs": ["https://www.instagram.com/hatke_ebooks"], "email": "hatkeebooks@gmail.com"}
+      {"@type": "WebSite", "@id": "https://hatkeebooks.github.io/HEB/#website", "name": "BookyFy", "alternateName": ["BookyFy", "BookyFy", "BookyFy"], "url": "https://hatkeebooks.github.io/HEB/new.html", "description": "Original student ebooks by Akki & Aadi: coding guides, comics, 30-day plans and self-improvement in English and Hindi. 230+ books from ₹9, with a free sample PDF.", "inLanguage": "en", "publisher": {"@id": "https://hatkeebooks.github.io/HEB/#org"}},
+      {"@type": "Organization", "@id": "https://hatkeebooks.github.io/HEB/#org", "name": "BookyFy", "url": "https://hatkeebooks.github.io/HEB/new.html", "logo": "https://hatkeebooks.github.io/HEB/favicon-144.png", "founder": [{"@type": "Person", "name": "Akki"}, {"@type": "Person", "name": "Aadi"}], "sameAs": ["https://www.instagram.com/hatke_ebooks"], "email": "hatkeebooks@gmail.com"}
     ]
   }
   </script>
@@ -8672,7 +8672,7 @@ html[data-theme="dark"]{--ac-lt:var(--pal-primary,#1B3C8C);--ac-lt-rgb:var(--pal
     }
     async function recordWebsiteVisit() {
       try {
-        if (!supabaseReady || !supabase || location.origin !== 'https://hatkeebooks.github.io/HE') return;
+        if (!supabaseReady || !supabase || location.origin !== 'https://hatkeebooks.github.io/HEB') return;
         if (adminAuthenticated) return; /* v123: admin browsers never count as visitors */
         try { if (localStorage.getItem('ce-admin-device') === '1') return; } catch (e) {}
         await supabase.functions.invoke('record-site-visit', { body: { session_id: getVisitSession(), device: visitDevice() } });
@@ -8702,7 +8702,7 @@ html[data-theme="dark"]{--ac-lt:var(--pal-primary,#1B3C8C);--ac-lt-rgb:var(--pal
     const BUYER_ALERT_KEY = 'crazyebook-buyer-alert-v1';
     async function notifyBuyerVisit() {
       try {
-        if (!supabaseReady || !supabase || location.origin !== 'https://hatkeebooks.github.io/HE') return;
+        if (!supabaseReady || !supabase || location.origin !== 'https://hatkeebooks.github.io/HEB') return;
         const today = visitDayIST();
         let marked = null;
         try { marked = JSON.parse(localStorage.getItem(BUYER_ALERT_KEY) || 'null'); } catch {}
@@ -11099,7 +11099,7 @@ win.addEventListener('click',function(){setTimeout(refresh,120);});
     try{
       var list=(window.STORE&&STORE.books)||[];
       if(typeof STORE==="undefined"||!STORE.books||!STORE.books.length||typeof catalogueReady==="undefined"||!catalogueReady){ if(++tries<45) setTimeout(build,1000); return; }
-      var base="https://hatkeebooks.github.io/HE/";
+      var base="https://hatkeebooks.github.io/HEB/";
       var items=[],pos=0;
       STORE.books.forEach(function(b){
         if(b.status==="inactive"||b.free||!(Number(b.price)>0)) return;
@@ -11206,9 +11206,9 @@ win.addEventListener('click',function(){setTimeout(refresh,120);});
 
 
 
-<div id="ceReferModal" role="dialog" aria-modal="true" aria-labelledby="ceReferTitle"><div class="rm-card"><div class="rm-head"><h2 id="ceReferTitle">Refer a friend</h2><div class="ce-xwrap"><button id="ceReferClose" type="button" class="ce-xbtn" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button></div></div><p>Share the store with a friend who would like these ebooks.</p><div class="rm-link" id="ceReferUrl">https://hatkeebooks.github.io/HE/</div><div class="rm-row"><button type="button" class="rm-share" id="ceReferShare">Share</button><button type="button" class="rm-copy" id="ceReferCopy">Copy link</button></div></div></div>
+<div id="ceReferModal" role="dialog" aria-modal="true" aria-labelledby="ceReferTitle"><div class="rm-card"><div class="rm-head"><h2 id="ceReferTitle">Refer a friend</h2><div class="ce-xwrap"><button id="ceReferClose" type="button" class="ce-xbtn" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button></div></div><p>Share the store with a friend who would like these ebooks.</p><div class="rm-link" id="ceReferUrl">https://hatkeebooks.github.io/HEB/</div><div class="rm-row"><button type="button" class="rm-share" id="ceReferShare">Share</button><button type="button" class="rm-copy" id="ceReferCopy">Copy link</button></div></div></div>
 <div id="ceShareFb" role="dialog" aria-modal="true" aria-labelledby="ceShareFbT"><div class="rm-card"><div class="rm-head"><h2 id="ceShareFbT">Share</h2><div class="ce-xwrap"><button id="ceShareFbClose" type="button" class="ce-xbtn" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button></div></div><p>Pick where to send this link.</p><p id="ceShareFbWhy" style="margin-top:4px;font-size:11px;opacity:.7"></p><div class="rm-link" id="ceShareFbUrl"></div><div class="rm-row"><a id="ceShareWa" target="_blank" rel="noopener">WhatsApp</a><a id="ceShareTg" target="_blank" rel="noopener">Telegram</a><button type="button" id="ceShareCp">Copy link</button></div></div></div>
-<script id="ce-share-store">(function(){var URL_="https://hatkeebooks.github.io/HE/";var TXT="BookyFy has original ebooks for students from just Rs 9, with a free sample before you buy. Take a look:";
+<script id="ce-share-store">(function(){var URL_="https://hatkeebooks.github.io/HEB/";var TXT="BookyFy has original ebooks for students from just Rs 9, with a free sample before you buy. Take a look:";
 var m=document.getElementById('ceReferModal'),sh=document.getElementById('ceReferShare'),cp=document.getElementById('ceReferCopy');
 function note(btn,msg){if(!btn)return;var o=btn.getAttribute('data-o')||btn.textContent;btn.setAttribute('data-o',o);btn.textContent=msg;setTimeout(function(){btn.textContent=o;},2000);}
 function copy(btn){var t=TXT+" "+URL_;function fb(){try{var ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0;top:0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();note(btn,'Link copied');}catch(e){note(btn,'Copy failed');}}
