@@ -102,8 +102,8 @@ html,body,.cecb-panel,.cecb-msgs,.cecb-chips,.ce-bn-item,.ce-bottom-nav{touch-ac
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Nunito:wght@400;700;800&family=Quicksand:wght@500;700&family=Merriweather:wght@400;700;900&family=Caveat:wght@600;700&family=Baloo+2:wght@700;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Nunito:wght@400;700;800&family=Quicksand:wght@500;700&family=Merriweather:wght@400;700;900&family=Caveat:wght@600;700&family=Baloo+2:wght@700;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet" /></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Nunito:wght@400;700;800&family=Quicksand:wght@500;700&family=Merriweather:wght@400;700;900&family=Caveat:wght@600;700&family=Baloo+2:wght@700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=Noto+Color+Emoji&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Nunito:wght@400;700;800&family=Quicksand:wght@500;700&family=Merriweather:wght@400;700;900&family=Caveat:wght@600;700&family=Baloo+2:wght@700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=Noto+Color+Emoji&display=swap" rel="stylesheet" /></noscript>
   <title>BookyFy | Student ebooks from ₹9: coding, comics and self-improvement</title>
 
   <!-- Tailwind CSS CDN -->
@@ -4469,6 +4469,25 @@ html[data-theme="dark"] .book-card .book-category{color:#9FB0C6 !important}
     -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0,#000 24px,#000 calc(100% - 24px),rgba(0,0,0,0) 100%) !important;
     mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0,#000 24px,#000 calc(100% - 24px),rgba(0,0,0,0) 100%) !important;}
 }
+</style>
+<style id="ceOverhaul1">
+/* v310 overhaul 1: new type pairing, new page ground, new chip and card shapes. UX untouched. */
+:root{--ce-display:"Bricolage Grotesque","Poppins",system-ui,sans-serif;--ce-body:"Instrument Sans","Poppins",system-ui,sans-serif;--ce-ease:cubic-bezier(.22,.68,0,1)}
+body{font-family:var(--ce-body) !important}
+h1,h2,h3,h4,.ce-win-title,.book-card-content h3,.cs-title,.ce-promise{font-family:var(--ce-display) !important;letter-spacing:-.022em !important}
+/* new ground: warm wash + two soft palette glows, no graph paper, no doodles */
+html[data-pattern] body,body{background-image:radial-gradient(58% 42% at 10% -6%,rgb(var(--ac-rgb,27,60,140),.13),rgba(0,0,0,0) 70%),radial-gradient(52% 38% at 96% 4%,rgb(var(--pal-accent-rgb,242,107,33),.11),rgba(0,0,0,0) 70%) !important;background-size:auto !important;background-repeat:no-repeat !important;background-attachment:fixed !important;background-color:#FBF7F0 !important}
+html[data-theme="dark"] body{background-image:radial-gradient(58% 42% at 10% -6%,rgb(var(--ac-rgb,27,60,140),.34),rgba(0,0,0,0) 70%),radial-gradient(52% 38% at 96% 4%,rgb(var(--pal-accent-rgb,242,107,33),.20),rgba(0,0,0,0) 70%) !important;background-color:#090F17 !important}
+#ceSnow,#ceSparkCv{display:none !important}
+/* chips: squared tabs, filled when active */
+html body #filterPills .category-btn,html body #filterPills > *{border-radius:11px !important;border:1px solid rgba(11,30,69,.14) !important;background:rgba(255,255,255,.72) !important;box-shadow:none !important;font-weight:800 !important;letter-spacing:.01em;transition:background .18s var(--ce-ease),color .18s var(--ce-ease),transform .18s var(--ce-ease)}
+html body #filterPills .category-btn:hover{transform:translateY(-1px);background:#fff !important}
+html body #filterPills .category-btn[aria-pressed="true"]{background:var(--pal-primary,#1B3C8C) !important;color:#fff !important;border-color:transparent !important}
+html[data-theme="dark"] html body #filterPills .category-btn,html[data-theme="dark"] #filterPills > *{background:rgba(255,255,255,.07) !important;border-color:rgba(255,255,255,.16) !important}
+/* covers: flat shelf frame instead of a floating rounded thumb */
+.book-card .cover-shadow{border-radius:14px !important;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 12px 26px rgba(35,28,18,.15) !important;outline:1px solid rgba(11,30,69,.10);outline-offset:-1px}
+.book-card .book-price{font-family:var(--ce-display) !important;letter-spacing:-.02em}
+.book-card .buy-btn,.book-card .add-cart-btn,.book-card .sample-btn{border-radius:11px !important}
 </style>
 </head>
 
