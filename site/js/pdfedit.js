@@ -1,4 +1,4 @@
-/* Bookify page markup: tick, pen, highlight, text, erase, undo.
+/* BookyFy page markup: tick, pen, highlight, text, erase, undo.
    Marks are saved on this device only (localStorage). Nothing is uploaded and the book file is never changed. */
 (function () {
   "use strict";

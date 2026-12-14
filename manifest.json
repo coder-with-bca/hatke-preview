@@ -1,6 +1,6 @@
 {
-  "name": "Bookify",
-  "short_name": "Bookify",
+  "name": "BookyFy",
+  "short_name": "BookyFy",
   "description": "Student ebooks from Rs 9 to Rs 49, by Akki & Aadi.",
   "start_url": "./index.html",
   "scope": "./",

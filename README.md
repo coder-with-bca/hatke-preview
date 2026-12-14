@@ -1,6 +1,6 @@
-# Bookify — storefront
+# BookyFy — storefront
 
-Bookify storefront. Static site published with GitHub Pages.
+BookyFy storefront. Static site published with GitHub Pages.
 
 - `index.html` redirects to `new.html`, the storefront (books, offers, cart, library, settings).
 - `reader.html` opens a purchased book, `sample.html` opens a free sample.
