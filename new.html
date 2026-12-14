@@ -4462,6 +4462,14 @@ html[data-theme="dark"] .book-card .cover-shadow{box-shadow:0 10px 24px rgba(0,0
 html[data-theme="dark"] .book-card .book-category{color:#9FB0C6 !important}
 @media (prefers-reduced-motion:reduce){html:not([data-anim="off"]) .book-card:hover{transform:none}}
 </style>
+<style id="ceChipFade">
+/* v303: filter chips scroll on phone with the same soft fade on BOTH edges. */
+@media (max-width:1023px){
+  html body #filterPills{padding-left:20px !important;padding-right:20px !important;scroll-padding:0 20px !important;
+    -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0,#000 24px,#000 calc(100% - 24px),rgba(0,0,0,0) 100%) !important;
+    mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0,#000 24px,#000 calc(100% - 24px),rgba(0,0,0,0) 100%) !important;}
+}
+</style>
 </head>
 
 <body class="bg-slate-50 text-slate-900 antialiased">
@@ -4845,7 +4853,7 @@ html[data-theme="dark"] .book-card .book-category{color:#9FB0C6 !important}
           <label for="searchInput" class="sr-only">Search books</label>
           <input id="searchInput"
                  type="search"
-                 placeholder="Search titles or subjects..."
+                 placeholder="Search books"
                  class="ce-search w-full rounded-2xl px-4 py-3 pl-11 text-sm outline-none" />
           <svg class="absolute left-4 top-3.5 h-5 w-5 opacity-50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="11" cy="11" r="7"></circle>
