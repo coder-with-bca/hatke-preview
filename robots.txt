@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hatkeebooks.github.io/HEB/sitemap.xml
+Sitemap: https://bookyfy.github.io/HEB/sitemap.xml
