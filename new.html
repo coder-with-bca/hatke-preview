@@ -12089,6 +12089,19 @@ html[data-theme="dark"] .ce-win-title::after{background:var(--pal-primary,#1B3C8
 /* v331: library empty state spans the full column. */
 html[data-theme][data-theme] body #libraryItems, html[data-theme][data-theme] body #libraryItems > *, html[data-theme][data-theme] body #libraryItems p, html[data-theme][data-theme] body #libraryItems div{width:100% !important;max-width:none !important;display:block !important;box-sizing:border-box !important}
 </style>
+<style id="ceSweep2">
+/* Bestseller chip: content-sized pill, cream + hairline + palette primary text */
+.ce-bento-tag,.ce-bento-main .ce-bento-tag,.ce-bento-main .ce-bento-info > .ce-bento-tag{
+  display:inline-flex !important;align-items:center;width:-moz-fit-content !important;width:fit-content !important;
+  max-width:-moz-max-content !important;max-width:max-content !important;justify-self:start !important;align-self:flex-start !important;
+  padding:4px 11px !important;border-radius:999px !important;
+  background:#FDFBF6 !important;border:1px solid rgba(27,60,140,.22) !important;box-shadow:none !important;
+  color:var(--pal-primary,#1B3C8C) !important;font-size:10.5px !important;font-weight:800 !important;
+  letter-spacing:.07em !important;text-transform:uppercase !important;line-height:1.5 !important;white-space:nowrap !important;
+}
+/* Fan band: never clip a cover */
+#ceSeries .cs-stage{overflow:visible !important}
+</style>
 </body>
 </html>
 
