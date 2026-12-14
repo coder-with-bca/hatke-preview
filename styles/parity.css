@@ -26,13 +26,10 @@
     border-right: 0;
     border-bottom: 0;
   }
-  #tbAskBtn { display: none !important; }
+  /* Ask lives in the taskbar on phones: no floating bubble over content */
+  #tbAskBtn { display: inline-flex !important; }
   .nav-actions .bot-ask-btn { display: none !important; }
-  .bot-fab {
-    display: inline-flex;
-    right: 12px;
-    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
-  }
+  .bot-fab { display: none !important; }
 }
 
 /* Ask sits at the right end of the desktop pill, right after Settings */
