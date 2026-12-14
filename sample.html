@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="var(--pal-dark,#0B1E45)">
-<title>Free sample | Hatke E-Books</title>
+<title>Free sample | Bookify</title>
 <script>try{var t=localStorage.getItem("crazyebook-theme-v1");if(t!=="dark"&&t!=="light"){var c=null;try{c=JSON.parse(localStorage.getItem("crazyebook-site-config-v1")||"null")}catch(e){}t=(c&&c.defaultTheme==="light")?"light":"dark"}document.documentElement.dataset.theme=t;var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute("content",t==="light"?"#FFFFFF":"#0B1E45")}catch(e){}</script>
 
 <style>
@@ -106,7 +106,7 @@ html[data-theme="dark"]{--ac-lt:var(--pal-primary,#1B3C8C);--ac-lt-rgb:var(--pal
   <a class="btn" id="back" href="new.html" aria-label="Back to the store">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back
   </a>
-  <div class="t"><span id="ttl">Free sample</span><small>Hatke E-Books</small></div>
+  <div class="t"><span id="ttl">Free sample</span><small>Bookify</small></div>
   <a class="btn pri" id="buy" href="new.html">Get full book</a>
 </header>
 <main id="m"><div class="msg" id="st"><div class="spin"></div>Loading sample</div></main>
@@ -121,7 +121,7 @@ html[data-theme="dark"]{--ac-lt:var(--pal-primary,#1B3C8C);--ac-lt-rgb:var(--pal
   var title = (q.get("n") || "").slice(0, 120);
   var m = document.getElementById("m"), st = document.getElementById("st");
   try { if (window.CEEdit) CEEdit.init({ root: m, key: "s:" + (id || rel) }); } catch (e) {}
-  if (title) { document.getElementById("ttl").textContent = title; document.title = title + " sample | Hatke E-Books"; }
+  if (title) { document.getElementById("ttl").textContent = title; document.title = title + " sample | Bookify"; }
   var back = document.getElementById("back");
   back.addEventListener("click", function (e) { if (history.length > 1 && document.referrer && document.referrer.indexOf(location.origin) === 0) { e.preventDefault(); history.back(); } else if (window.opener) { e.preventDefault(); window.close(); } });
   var driveView = id ? "https://drive.google.com/file/d/" + id + "/view" : "";

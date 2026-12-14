@@ -1,6 +1,6 @@
-# Hatke E-Books — storefront
+# Bookify — storefront
 
-Hatke E-Books storefront. Static site published with GitHub Pages.
+Bookify storefront. Static site published with GitHub Pages.
 
 - `index.html` redirects to `new.html`, the storefront (books, offers, cart, library, settings).
 - `reader.html` opens a purchased book, `sample.html` opens a free sample.

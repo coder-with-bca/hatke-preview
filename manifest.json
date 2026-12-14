@@ -1,6 +1,6 @@
 {
-  "name": "Hatke E-Books",
-  "short_name": "Hatke E-Books",
+  "name": "Bookify",
+  "short_name": "Bookify",
   "description": "Student ebooks from Rs 9 to Rs 49, by Akki & Aadi.",
   "start_url": "./index.html",
   "scope": "./",

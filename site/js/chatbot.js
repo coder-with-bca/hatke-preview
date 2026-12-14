@@ -1,5 +1,5 @@
 /* =========================================================
-   HATKE E-BOOKS - CUSTOM CHATBOT (v3, 2026-11-10)
+   BOOKIFY - CUSTOM CHATBOT (v3, 2026-11-10)
    Floating "Ask" assistant -> full dark chat screen with
    orange quick-topic chips (Tia-style reference from owner).
    Rule-based bot: answers come from the live site store
@@ -16,7 +16,7 @@
   "use strict";
 
   var CONFIG = {
-    botName: "Hatke Bot",
+    botName: "Bookify Bot",
     buttonLabel: "Ask",
     avatarUrl: "uploads/images/chatbot-avatar-pop.webp",
     avatarEmoji: "CE",
@@ -556,11 +556,11 @@
     if (/thank|shukriya|dhanyavad|thanks|thx/.test(q))
       return reply("No problem! Tell me if you need anything else. Want to see a free sample?", topicActions());
     if (/(kaun ho|who are you|tum kya|what are you|kya ho tum)/.test(q))
-      return reply("I am " + CONFIG.botName + ", the Hatke E-Books helper. I help with books, prices, offers and using the site. Shall I suggest a book?", topicActions());
+      return reply("I am " + CONFIG.botName + ", the Bookify helper. I help with books, prices, offers and using the site. Shall I suggest a book?", topicActions());
 
     if (/(refund|wapas|money back|return|cancel|replace|replacement|badal)/.test(q)) return reply(policyText(), [{ label: "Free samples", say: "Show free sample" }].concat(supportActions().slice(0, 1)));
     if (/(link|pdf|file|book|order|library).*(nahi khul|nahi raha khul|khul nahi|not open|error|kharab|corrupt|nahi aa|nahi mil|nahi dikh|download nahi|problem|issue)|(nahi|not|cant|cannot).*(khul|open|download|mil|dikh)|\b(khul)\b.*\bnahi\b/.test(q)) return reply(linkProblem(), supportActions());
-    if (/(refer|dost|friend|invite|dosto)/.test(q)) return reply("Refer offer: send a friend to Hatke E-Books. You and your friend both get \u20B910 off a book. To claim it, send a request below and the team will talk to you on WhatsApp and apply the offer. Do not forget to tell us your friend's name.", supportActions().slice(0, 1).concat(topicActions().slice(2)));
+    if (/(refer|dost|friend|invite|dosto)/.test(q)) return reply("Refer offer: send a friend to Bookify. You and your friend both get \u20B910 off a book. To claim it, send a request below and the team will talk to you on WhatsApp and apply the offer. Do not forget to tell us your friend's name.", supportActions().slice(0, 1).concat(topicActions().slice(2)));
     if (/(offer|discount|coupon|code|deal|sale|combo|bundle)/.test(q) && !/bca/.test(q)) return reply(offersText(), topicActions().slice(0, 2));
     if (/(payment|pay|upi|qr|kaise kharid|kharid kaise|order kaise|how to buy|purchase)/.test(q) && !/nahi|failed|fail|deducted|kat/.test(q)) return reply(howToBuy(), topicActions().slice(0, 2));
     if (/(payment|pay).*(nahi|failed|fail|deducted|kat|pending|atka)/.test(q)) return reply("If the order shows Pending after payment, wait for approval. We check and approve it. If the money was deducted and the order does not show, send a request and keep your payment screenshot ready.", supportActions());

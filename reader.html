@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0B1E45">
-<title>Read | Hatke E-Books</title>
+<title>Read | Bookify</title>
 <script>try{var t=localStorage.getItem("crazyebook-theme-v1");if(t!=="dark"&&t!=="light"){var c=null;try{c=JSON.parse(localStorage.getItem("crazyebook-site-config-v1")||"null")}catch(e){}t=(c&&c.defaultTheme==="light")?"light":"dark"}document.documentElement.dataset.theme=t;var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.setAttribute("content",t==="dark"?"#0B1E45":"#FFFFFF")}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <style>
 :root{--ne-base:var(--pal-dark,#0B1E45);--ne-surface:var(--pal-dark,#0B1E45);--ne-elevated:var(--pal-dark,#0B1E45);--ne-border:rgb(var(--pal-primary-rgb,27,60,140),.18);--ne-border-strong:rgb(var(--pal-primary-rgb,27,60,140),.44);--ne-border-subtle:rgba(148,163,184,.18);--ne-text:var(--pal-tint,#E9EFFA);--ne-muted:#94A3B8;--ne-ink:var(--pal-dark,#0B1E45);--ne-paper:#FFFFFF;--ne-primary:var(--pal-primary,#1B3C8C);--ne-amber:var(--pal-accent,#F26B21);--ne-r-md:12px;--ne-r-pill:9999px;--ne-sp-2:8px;--ne-sp-3:12px;--ne-sp-4:16px;--ne-shadow-sm:0 2px 8px rgb(var(--pal-dark-rgb,11,30,69),.55),0 0 10px rgb(var(--pal-primary-rgb,27,60,140),.08);--ne-shadow-md:0 8px 22px rgb(var(--pal-dark-rgb,11,30,69),.65),0 0 16px rgb(var(--pal-primary-rgb,27,60,140),.14);--ne-ring:0 0 0 2px var(--ne-base),0 0 0 4px var(--ne-primary);--ne-tap:44px;--bg:var(--ne-base);--bar:var(--ne-surface);--ink:var(--ne-text);--mut:var(--ne-muted);--ac:var(--ne-primary);--ln:var(--ne-border);--bl:var(--ne-border-strong);--pt:var(--ne-ink);--pill:var(--ne-elevated);--sp:var(--ne-border-subtle);--bt:var(--ne-text);--be:var(--ne-primary);color-scheme:dark}
@@ -88,7 +88,7 @@ html[data-theme="dark"]{--ac-lt:var(--pal-primary,#1B3C8C);--ac-lt-rgb:var(--pal
 <body class="frame">
 <header>
 <a class="btn" id="back" href="new.html" aria-label="Back to the store">Back</a>
-<div class="brand" aria-label="Hatke E-Books"><img src="uploads/images/logo-hatke.png" alt="" width="34" height="34"><div class="bt"><b>HATKE <i>E-BOOKS</i></b><span>Ebooks for Students - from just ₹9</span><em>by Akki &amp; Aadi</em></div></div><span id="ttl" hidden>Your book</span>
+<div class="brand" aria-label="Bookify"><div class="bt"><b>BOOKIFY <i>E-BOOKS</i></b><span>Ebooks for Students - from just ₹9</span><em>by Akki &amp; Aadi</em></div></div><span id="ttl" hidden>Your book</span>
 <a class="btn pri" id="dl" href="#" target="_blank" rel="noopener noreferrer">Download</a>
 </header>
 <iframe id="f" title="Book" allow="autoplay" referrerpolicy="no-referrer"></iframe>
@@ -141,7 +141,7 @@ function initSlider(divs){
   var q=new URLSearchParams(location.search);
   var id=(q.get("id")||"").replace(/[^A-Za-z0-9_-]/g,"");
   var title=(q.get("n")||"").slice(0,120);
-  if(title){document.getElementById("ttl").textContent=title;document.title=title+" | Hatke E-Books";}
+  if(title){document.getElementById("ttl").textContent=title;document.title=title+" | Bookify";}
   function applyTheme(){var t=localStorage.getItem("crazyebook-theme-v1");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;var mt=document.querySelector("meta[name=theme-color]");if(mt)mt.setAttribute("content",t==="dark"?"var(--pal-dark,#0B1E45)":"#fdecea");}}
   window.addEventListener("storage",function(e){if(e.key==="crazyebook-theme-v1")applyTheme();});
   var f=document.getElementById("f"),dl=document.getElementById("dl"),m=document.getElementById("m");
