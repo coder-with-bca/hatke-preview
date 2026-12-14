@@ -11939,7 +11939,12 @@ html[data-theme="dark"] .ce-footer-word{color:#F5EFE4 !important}
 .ce-dt-grid .ce-dt-card{position:relative !important}
 .ce-dt-grid .ce-dt-card .ce-fs-badge{top:10px !important;right:10px !important;left:auto !important;bottom:auto !important}
 @media (min-width:1024px){
- .ce-bento-main{grid-template-columns:minmax(0,190px) minmax(0,1fr) !important;align-items:start !important;gap:20px !important}
+ .ce-bento-main{grid-template-columns:minmax(0,190px) minmax(0,1fr) !important;align-items:start !important;gap:6px 20px !important}
+ .ce-bento-main > .ce-bento-shot{grid-column:1 !important;grid-row:1 / span 4 !important}
+ .ce-bento-main > .ce-bento-tag{grid-column:2 !important;grid-row:1 !important;justify-self:start !important}
+ .ce-bento-main > .ce-bento-name{grid-column:2 !important;grid-row:2 !important}
+ .ce-bento-main > .ce-bento-sub{grid-column:2 !important;grid-row:3 !important}
+ .ce-bento-main > .ce-bento-row{grid-column:2 !important;grid-row:4 !important}
  .ce-bento-main .ce-bento-shot{aspect-ratio:4/5 !important;width:100% !important}
  .ce-bento-main .ce-bento-sub{display:block !important}
  .ce-bento-main .ce-bento-row{margin-top:14px !important}
