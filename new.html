@@ -6509,6 +6509,9 @@ html[data-theme="dark"]{--ac-lt:var(--pal-primary,#1B3C8C);--ac-lt-rgb:var(--pal
       var s0 = String(u || "").trim();
       if (!s0) return "";
       if (/^uploads\//.test(s0)) return s0;
+      /* cards pass the cover through safeUrl(), which makes it absolute; keep the local art */
+      var mm = s0.match(/(?:^|\/)uploads\/[^\s"'?#]+/);
+      if (mm) return mm[0].replace(/^\//, "");
       return ""; /* legacy external covers stay off; renderer draws the placeholder */
       const s = String(u || "");
       const m = s.match(/^https:\/\/(?:coder-with-bca|crazyebookofficial|crazyebooksofficial)\.github\.io\/crazy-ebooks?\/(covers\/[^/?#]+)\.jpe?g$/i);
