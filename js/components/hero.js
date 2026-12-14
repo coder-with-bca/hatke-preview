@@ -104,23 +104,15 @@ export function renderHeroDeck({ onOpenDetail, onOpenBag, onBuyNow }) {
   });
 
   let touchX = null;
-  container.addEventListener(
-    'touchstart',
-    (event) => {
-      touchX = event.touches[0]?.clientX ?? null;
-    },
-    { passive: true }
-  );
-  container.addEventListener(
-    'touchend',
-    (event) => {
-      if (touchX === null) return;
-      const dx = (event.changedTouches[0]?.clientX ?? touchX) - touchX;
-      touchX = null;
-      if (Math.abs(dx) > 40) stepTo(dx < 0 ? 1 : -1);
-    },
-    { passive: true }
-  );
+  container.ontouchstart = (event) => {
+    touchX = event.touches[0]?.clientX ?? null;
+  };
+  container.ontouchend = (event) => {
+    if (touchX === null) return;
+    const dx = (event.changedTouches[0]?.clientX ?? touchX) - touchX;
+    touchX = null;
+    if (Math.abs(dx) > 40) stepTo(dx < 0 ? 1 : -1);
+  };
 
   container.querySelectorAll('[data-hero-tab]').forEach((btn) => {
     btn.addEventListener('click', () => {
