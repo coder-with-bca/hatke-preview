@@ -12,8 +12,9 @@ export function escapeHtml(value) {
 }
 
 export function formatLanguageLabel(lang) {
-  if (lang === 'hi') return 'Hindi';
-  if (lang === 'bilingual') return 'HI + EN';
+  const l = String(lang || '').toLowerCase();
+  if (l === 'hi' || l === 'hindi') return 'Hindi';
+  if (l === 'bilingual' || l === 'hi + en') return 'HI + EN';
   return 'English';
 }
 
@@ -24,7 +25,7 @@ export function formatCategoryLabel(category) {
     comics: 'Indie Comics',
     growth: 'Focus & Mind'
   };
-  return map[category] || 'E-Book';
+  return map[category] || category || 'E-Book';
 }
 
 export function showToast(message, variant = 'default') {
@@ -47,8 +48,15 @@ export function showToast(message, variant = 'default') {
 
 export function copyText(text, successMessage = 'Copied!') {
   if (navigator.clipboard?.writeText) {
-    return navigator.clipboard.writeText(text).then(() => showToast(successMessage, 'success'));
+    return navigator.clipboard
+      .writeText(text)
+      .then(() => showToast(successMessage, 'success'))
+      .catch(() => fallbackCopy(text, successMessage));
   }
+  return fallbackCopy(text, successMessage);
+}
+
+function fallbackCopy(text, successMessage) {
   const area = document.createElement('textarea');
   area.value = text;
   area.style.position = 'fixed';

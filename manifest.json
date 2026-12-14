@@ -3,9 +3,9 @@
   "short_name": "Hatke",
   "description": "Student-friendly coding zines, 30-day sprint guides, desi comics and self-improvement playbooks in English and Hindi.",
   "lang": "en-IN",
-  "start_url": "./?source=pwa",
+  "start_url": "./index.html#home",
   "scope": "./",
-  "id": "/hatke-preview/",
+  "id": "./",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait-primary",
@@ -40,16 +40,20 @@
   ],
   "shortcuts": [
     {
-      "name": "Browse catalog",
-      "url": "./#catalogSection"
+      "name": "Browse Books",
+      "url": "./index.html#books"
+    },
+    {
+      "name": "Collections",
+      "url": "./index.html#collections"
     },
     {
       "name": "Offers",
-      "url": "./#offersSection"
+      "url": "./index.html#offers"
     },
     {
       "name": "My Library",
-      "url": "./#library"
+      "url": "./index.html#library"
     }
   ]
 }

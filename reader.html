@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex" />
-  <title>Read Sample | Hatke E-books</title>
+  <title>Reader | Hatke E-books</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@600;700&family=Merriweather:wght@400;700&family=Nunito:wght@500;700;800&family=Playfair+Display:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Poppins:wght@400;600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="manifest" href="manifest.json" />
@@ -20,7 +20,7 @@
 <body class="reader-page">
   <header class="reader-header">
     <div class="reader-bar">
-      <a class="btn btn-sm" href="index.html">← Store</a>
+      <a class="btn btn-sm" id="readerBackBtn" href="index.html">← Store</a>
       <div class="reader-book-meta">
         <div class="reader-book-title" id="readerTitle">Loading e-book...</div>
         <div class="reader-book-sub" id="readerSub">Hatke Browser Reader</div>
@@ -49,18 +49,31 @@
       <div class="reader-tool-group">
         <button type="button" class="btn btn-sm" id="inkPenBtn" data-ink-tool="pen" aria-pressed="false">Pen</button>
         <button type="button" class="btn btn-sm" id="inkHighlightBtn" data-ink-tool="highlight" aria-pressed="false">Highlighter</button>
+        <div class="reader-ink-colors" id="readerInkColors" aria-label="Ink colour"></div>
         <button type="button" class="btn btn-sm btn-ghost" id="inkClearBtn">Clear ink</button>
+      </div>
+      <div class="reader-tool-group">
+        <button type="button" class="btn btn-sm" id="readerDownloadBtn">Download</button>
+        <button type="button" class="btn btn-sm btn-marigold" id="addBookmarkBtn">+ Bookmark</button>
+        <button type="button" class="btn btn-sm" id="toggleBookmarksBtn">Bookmarks (<span id="bookmarkCount">0</span>)</button>
       </div>
     </div>
   </header>
+
+  <aside class="reader-bookmarks-drawer" id="readerBookmarksPanel" hidden aria-label="Bookmarked pages">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+      <strong>Saved Bookmarks</strong>
+      <button type="button" class="btn btn-sm btn-ghost" id="closeBookmarksBtn" aria-label="Close bookmarks">✕</button>
+    </div>
+    <div id="readerBookmarksList"></div>
+  </aside>
 
   <main class="reader-main" id="readerMain">
     <div class="empty-state">Loading preview pages...</div>
   </main>
 
   <div class="reader-bookmark-bar">
-    <span id="readerBookmarkStatus">Local Reading Notes Ready</span>
-    <button type="button" class="btn btn-sm btn-marigold" id="saveBookmarkBtn">Save Spot</button>
+    <span id="readerProgressStatus" class="mono">Page 1 of 1</span>
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>

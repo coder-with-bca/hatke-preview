@@ -72,15 +72,17 @@ body.reader-page[data-reader-mode='night'] {
 .reader-main {
   flex: 1;
   width: 100%;
-  max-width: 880px;
+  max-width: calc(880px * var(--reader-zoom, 1));
   margin: 22px auto 80px;
   padding: 0 16px;
   display: flex;
   flex-direction: column;
   gap: 20px;
+  --reader-zoom: 1;
 }
 
 .reader-sheet {
+  position: relative;
   background: var(--reader-paper);
   color: var(--reader-ink);
   border: 1.5px solid var(--border-strong);
@@ -103,12 +105,12 @@ body.reader-page[data-reader-mode='night'] {
 
 .reader-sheet h2 {
   color: var(--reader-ink);
-  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  font-size: calc(clamp(1.35rem, 2.5vw, 1.85rem) * var(--reader-zoom, 1));
   margin-bottom: 14px;
 }
 
 .reader-sheet p {
-  font-size: var(--reader-font-size, 16px);
+  font-size: calc(var(--reader-font-size, 16px) * var(--reader-zoom, 1));
   line-height: 1.72;
   margin-bottom: 14px;
 }
@@ -135,13 +137,18 @@ body.reader-page[data-reader-mode='night'] {
   overflow-x: auto;
 }
 
+.reader-pdf-page {
+  position: relative;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--border-strong);
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
 .reader-pdf-canvas {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: var(--r-md);
-  border: 1.5px solid var(--border-strong);
-  background: #FFFFFF;
 }
 
 .reader-end-card {
@@ -157,31 +164,27 @@ body.reader-page[data-reader-mode='night'] {
 }
 
 .reader-bookmark-bar {
-  position: fixed;
-  bottom: 16px;
-  left: 50%;
-  transform: translateX(-50%);
+  position: sticky;
+  bottom: 0;
   z-index: 30;
+  width: 100%;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
-  padding: 8px 14px;
-  border-radius: var(--r-pill);
-  border: 1.5px solid var(--border-strong);
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+  border-top: 1.5px solid var(--border-strong);
   background: var(--bg-elevated);
-  box-shadow: var(--shadow-offset-sm);
   font-size: 12.5px;
   font-weight: 700;
 }
 
-
-/* ---------- reader tools: page slider, zoom, pen & highlighter ---------- */
 .reader-tools {
   max-width: 1120px;
   margin: 10px auto 0;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
   justify-content: space-between;
 }
@@ -191,10 +194,11 @@ body.reader-page[data-reader-mode='night'] {
   display: flex;
   align-items: center;
   gap: 6px;
+  flex-wrap: wrap;
 }
 
 .reader-slider {
-  width: min(240px, 40vw);
+  width: min(210px, 38vw);
   accent-color: var(--accent);
 }
 
@@ -212,8 +216,27 @@ body.reader-page[data-reader-mode='night'] {
   box-shadow: var(--shadow-offset-sm);
 }
 
-.reader-sheet {
-  position: relative;
+.reader-ink-colors {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 6px;
+}
+
+.reader-color-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.12s ease;
+}
+
+.reader-color-dot[aria-pressed='true'] {
+  transform: scale(1.18);
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 
 .reader-ink-layer {
@@ -226,17 +249,37 @@ body.reader-page[data-reader-mode='night'] {
   touch-action: pan-y;
 }
 
-.reader-sheet.ink-active .reader-ink-layer {
+.reader-sheet.ink-active .reader-ink-layer,
+.reader-pdf-page.ink-active .reader-ink-layer {
   pointer-events: auto;
   cursor: crosshair;
   touch-action: none;
 }
 
-.reader-main {
-  --reader-zoom: 1;
+.reader-bookmarks-drawer {
+  position: fixed;
+  right: 16px;
+  top: 120px;
+  z-index: 40;
+  width: min(320px, calc(100vw - 32px));
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 14px;
+  border-radius: var(--r-lg);
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-offset);
 }
 
-.reader-pdf-canvas {
-  width: calc(100% * var(--reader-zoom, 1));
-  max-width: 100%;
+.reader-bookmarks-drawer[hidden] {
+  display: none;
+}
+
+.reader-bm-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--border);
 }

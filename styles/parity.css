@@ -1,0 +1,172 @@
+/* ==========================================================================
+   CE PARITY — navigation & Ask placement
+   Desktop (>=1024px): navigation lives in the bottom pill only; the header
+   keeps brand + Bag; Ask sits inside the pill beside Settings.
+   Phone (<1024px): bar glued to the bottom edge; Ask floats above the bar's
+   right edge; header carries no Ask.
+   ========================================================================== */
+
+@media (min-width: 1024px) {
+  .nav-links { display: none !important; }
+  .nav-actions .bot-ask-btn { display: none !important; }
+  .bot-fab { display: none !important; }
+}
+
+@media (max-width: 1023px) {
+  .hatke-bottom-nav {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    transform: none;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+  }
+  #tbAskBtn { display: none !important; }
+  .nav-actions .bot-ask-btn { display: none !important; }
+  .bot-fab {
+    display: inline-flex;
+    right: 12px;
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Ask sits at the right end of the desktop pill, right after Settings */
+@media (min-width: 1024px) {
+  .hatke-bottom-nav .hatke-bn-item { order: 1; }
+  #tbAskBtn { order: 2; }
+}
+
+/* Footer belongs to the home view only, like the reference storefront */
+html[data-ce-view]:not([data-ce-view='home']) .site-footer { display: none; }
+
+/* ---------- Home: trending rail ---------- */
+.home-trending { margin: 20px 0 4px; }
+.trending-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.trending-rail {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 2px 10px;
+  scroll-snap-type: x proximity;
+}
+.trending-card {
+  flex: 0 0 172px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-offset-sm);
+}
+.trending-cover { padding: 0; background: none; border: 0; cursor: pointer; display: block; }
+.trending-title { font-weight: 800; font-size: 13px; line-height: 1.3; }
+.trending-meta { font-size: 11px; color: var(--ink-muted); }
+.trending-buy { width: 100%; margin-top: auto; }
+@media (max-width: 640px) { .trending-card { flex: 0 0 150px; } }
+
+/* ---------- Home: why cards ---------- */
+.home-why {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0 8px;
+}
+@media (max-width: 900px) { .home-why { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.why-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-offset-sm);
+}
+.why-card h4 { font-size: 14px; margin: 0; }
+.why-card p { font-size: 12.5px; color: var(--ink-muted); line-height: 1.45; margin: 0; }
+.why-card .btn { align-self: flex-start; margin-top: 2px; }
+
+/* ---------- Catalogue head, toolbar icons, view toggle ---------- */
+.catalog-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.view-toggle {
+  display: inline-flex;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--r-pill);
+  overflow: hidden;
+  background: var(--bg-elevated);
+}
+.view-toggle-btn {
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.view-toggle-btn.is-active { background: var(--accent); color: var(--accent-ink); }
+.toolbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.toolbar-ico {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--r-pill);
+  background: var(--bg-elevated);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.toolbar-ico:hover { background: var(--bg-tint, var(--bg-muted)); }
+.toolbar-ico-count { font-family: var(--font-mono); font-size: 11px; }
+.filter-count { font-family: var(--font-mono); font-size: 11px; margin-left: 5px; opacity: 0.7; }
+
+/* ---------- Book cards: savings line + Buy Now ---------- */
+.book-saving { font-size: 11.5px; font-weight: 800; }
+.book-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.book-actions .btn-buy-now { flex: 1 1 100%; }
+
+/* ---------- Slider (list) view ---------- */
+.book-grid.is-slider { display: flex; flex-direction: column; gap: 12px; }
+.book-grid.is-slider .book-card { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 14px; align-items: start; }
+.book-grid.is-slider .book-body { padding-top: 4px; }
+@media (max-width: 640px) {
+  .book-grid.is-slider .book-card { grid-template-columns: 110px minmax(0, 1fr); gap: 10px; }
+}
+
+/* ---------- Library tabs ---------- */
+.library-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+
+/* ---------- Offers: expiry + usage line ---------- */
+.offer-meta2 { font-size: 11.5px; color: var(--ink-muted); margin: 0; }
+
+/* Coupon meta line keeps contrast on tinted offer cards */
+.offer-marigold .offer-meta2,
+.offer-accent .offer-meta2 { color: inherit; opacity: 0.85; }

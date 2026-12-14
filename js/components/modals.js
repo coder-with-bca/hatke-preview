@@ -1,31 +1,25 @@
 // ============================================================================
-// HATKE E-BOOKS — MODALS & DRAWERS
-// Book Detail, Cart Drawer, Wishlist Drawer, UPI Checkout Modal & My Library.
+// HATKE E-BOOKS — BOOK DETAIL MODAL & 3-STEP UPI CHECKOUT
 // ============================================================================
 
-import { HATKE_CONFIG, isPlaceholderValue } from '../config.js';
+import { HATKE_CONFIG } from '../config.js';
 import { calculateOrderTotals, formatInr } from '../services/pricing.js';
 import { buildUpiUri, renderQrSvg } from '../services/qr.js';
 import {
   addToCart,
-  applyTheme,
   clearCart,
+  getActiveBooks,
   getBookById,
+  getBookRatingStats,
   getCartBooks,
-  getWishlistBooks,
-  removeFromCart,
+  readJson,
   state,
-  toggleWishlist
+  STORAGE_KEYS,
+  toggleWishlist,
+  writeJson
 } from '../services/store.js';
-import {
-  approveOrderInLocalSandbox,
-  createOrder,
-  refreshOrderStatus,
-  validateCouponRemote
-} from '../services/supabase-client.js';
+import { createOrder, markCustomerPaidLocal } from '../services/supabase-client.js';
 import { renderBookCoverSvg } from '../utils/cover-art.js';
-import { getPrefs, setPref, playTap } from '../services/prefs.js';
-import { navigate } from '../services/router.js';
 import {
   bindEscapeClose,
   copyText,
@@ -37,6 +31,11 @@ import {
 
 let activeOverlayId = null;
 let releaseEscape = null;
+let onNavigateRoute = null;
+
+export function setModalNavigator(fn) {
+  onNavigateRoute = fn;
+}
 
 function openOverlay(overlayId) {
   closeAllOverlays();
@@ -72,7 +71,9 @@ export function bindBackdropClicks() {
   });
 }
 
-// 1. Book Detail Modal
+// ----------------------------------------------------------------------------
+// 1. Book Detail View
+// ----------------------------------------------------------------------------
 export function openBookDetailModal(bookId) {
   const book = getBookById(bookId);
   const body = document.getElementById('bookDetailBody');
@@ -80,15 +81,33 @@ export function openBookDetailModal(bookId) {
   if (!book || !body) return;
 
   if (titleEl) titleEl.textContent = book.title;
+  const activeBooks = getActiveBooks();
   const siblings = book.editionGroup
-    ? state.books.filter((b) => b.editionGroup === book.editionGroup && b.id !== book.id)
+    ? activeBooks.filter((b) => b.editionGroup === book.editionGroup && String(b.id) !== String(book.id))
     : [];
-  const inCart = state.cartIds.includes(book.id);
-  const saved = state.wishlistIds.includes(book.id);
-  const bookReviews = state.reviews.filter((r) => r.bookId === book.id);
-  const related = state.books
-    .filter((b) => b.id !== book.id && b.editionGroup !== book.editionGroup && (b.category === book.category || (b.tags || []).some((t) => (book.tags || []).includes(t))))
+  const inCart = state.cartIds.some((id) => String(id) === String(book.id));
+  const saved = state.wishlistIds.some((id) => String(id) === String(book.id));
+  const bookReviews = (state.reviews || []).filter(
+    (r) => String(r.bookId) === String(book.id) && r.isVisible !== false
+  );
+  const stats = getBookRatingStats(book.id);
+  const isFree = Boolean(book.free) || Number(book.priceInr) <= 0;
+  const discountPct =
+    !isFree && Number(book.mrpInr) > Number(book.priceInr)
+      ? Math.round(((book.mrpInr - book.priceInr) / book.mrpInr) * 100)
+      : 0;
+
+  // "Readers also picked" related shelf using the same category first
+  const related = activeBooks
+    .filter(
+      (b) =>
+        String(b.id) !== String(book.id) &&
+        (!book.editionGroup || b.editionGroup !== book.editionGroup) &&
+        b.category === book.category
+    )
     .slice(0, 6);
+
+  const subjects = book.subjects?.length ? book.subjects : book.tags || [];
 
   body.innerHTML = `
     <div class="book-detail-grid">
@@ -97,12 +116,14 @@ export function openBookDetailModal(bookId) {
       </div>
       <div style="display:flex;flex-direction:column;gap:10px;">
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <span class="tag tag-cobalt">${escapeHtml(formatLanguageLabel(book.language))}</span>
+          <span class="tag tag-accent-soft">${escapeHtml(formatLanguageLabel(book.language))}</span>
           <span class="tag">${escapeHtml(formatCategoryLabel(book.category))}</span>
           <span class="tag">${book.pageCount || 32} Pages</span>
+          <span class="tag tag-mint">★ ${stats.rating} (${stats.reviewCount})</span>
         </div>
-        <p style="font-size:15px;font-weight:700;">${escapeHtml(book.subtitle)}</p>
-        <p style="font-size:14px;color:var(--ink-muted);">${escapeHtml(book.description)}</p>
+
+        ${book.subtitle && book.subtitle !== book.description ? `<p style="font-size:15px;font-weight:700;">${escapeHtml(book.subtitle)}</p>` : ''}
+        <p style="font-size:14px;color:var(--ink-muted);line-height:1.6;">${escapeHtml(book.description || book.subtitle)}</p>
 
         ${
           siblings.length > 0
@@ -111,7 +132,7 @@ export function openBookDetailModal(bookId) {
                 ${siblings
                   .map(
                     (sib) => `<button type="button" class="btn btn-sm" data-switch-edition="${escapeHtml(sib.id)}">
-                      Switch to ${escapeHtml(formatLanguageLabel(sib.language))}
+                      ${escapeHtml(formatLanguageLabel(sib.language))} (${formatInr(sib.priceInr)})
                     </button>`
                   )
                   .join('')}
@@ -119,21 +140,29 @@ export function openBookDetailModal(bookId) {
             : ''
         }
 
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          ${(book.tags || []).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('')}
-        </div>
+        ${
+          subjects.length > 0
+            ? `<div style="display:flex;gap:6px;flex-wrap:wrap;">
+                ${subjects.map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('')}
+              </div>`
+            : ''
+        }
 
-        <div style="display:flex;align-items:baseline;gap:10px;margin-top:4px;">
-          <span class="price-now" style="font-size:24px;">${formatInr(book.priceInr)}</span>
-          <span class="price-mrp">${formatInr(book.mrpInr)}</span>
+        <div style="display:flex;align-items:baseline;gap:10px;margin-top:4px;flex-wrap:wrap;">
+          <span class="price-now" style="font-size:24px;">${isFree ? 'Free' : formatInr(book.priceInr)}</span>
+          ${!isFree && Number(book.mrpInr) > Number(book.priceInr) ? `<span class="price-mrp">${formatInr(book.mrpInr)}</span>` : ''}
+          ${discountPct > 0 ? `<span class="tag tag-marigold">${discountPct}% OFF</span>` : ''}
         </div>
 
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
-          <button type="button" class="btn btn-primary" id="detailAddCartBtn">
+          <button type="button" class="btn btn-primary" id="detailBuyNowBtn">
+            ${isFree ? 'Get Free Book →' : 'Buy Now →'}
+          </button>
+          <button type="button" class="btn" id="detailAddCartBtn">
             ${inCart ? 'Go to Bag ✓' : 'Add to Bag'}
           </button>
           <a class="btn" href="reader.html?book=${encodeURIComponent(book.id)}&mode=sample">
-            Read Free Sample
+            Sample Chapter
           </a>
           <button type="button" class="btn btn-ghost" id="detailWishBtn">
             ${saved ? 'Saved ♥' : 'Save ♡'}
@@ -145,14 +174,14 @@ export function openBookDetailModal(bookId) {
     ${
       related.length > 0
         ? `<div style="margin-top:10px;padding-top:12px;border-top:1px dashed var(--border);">
-            <div class="field-label" style="margin-bottom:8px;">Readers also picked</div>
+            <div class="field-label" style="margin-bottom:8px;">Readers also picked in ${escapeHtml(formatCategoryLabel(book.category))}</div>
             <div class="related-row">
               ${related
                 .map(
                   (rel) => `<button type="button" class="related-card" data-related="${escapeHtml(rel.id)}">
                     <div style="border-radius:6px;overflow:hidden;border:1px solid var(--border-strong);">${renderBookCoverSvg(rel)}</div>
                     <span class="related-title">${escapeHtml(rel.title)}</span>
-                    <span class="related-price">${formatInr(rel.priceInr)}</span>
+                    <span class="related-price">${rel.free || Number(rel.priceInr) <= 0 ? 'Free' : formatInr(rel.priceInr)}</span>
                   </button>`
                 )
                 .join('')}
@@ -164,14 +193,14 @@ export function openBookDetailModal(bookId) {
     ${
       bookReviews.length > 0
         ? `<div style="margin-top:8px;padding-top:14px;border-top:1px dashed var(--border);">
-            <h4 style="font-size:15px;margin-bottom:8px;">Student Feedback (${bookReviews.length})</h4>
+            <h4 style="font-size:15px;margin-bottom:8px;">Reader Reviews (${bookReviews.length})</h4>
             ${bookReviews
               .map(
                 (r) => `
               <div style="padding:10px 12px;border-radius:var(--r-sm);border:1px solid var(--border);background:var(--bg-elevated);margin-bottom:8px;">
                 <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
                   <span>${escapeHtml(r.reviewerName)}</span>
-                  <span style="color:var(--accent);">${'★'.repeat(r.rating)}</span>
+                  <span style="color:var(--accent);">${'★'.repeat(r.rating || 5)}</span>
                 </div>
                 <p style="font-size:13px;color:var(--ink-muted);margin-top:4px;">${escapeHtml(r.comment)}</p>
               </div>`
@@ -190,9 +219,14 @@ export function openBookDetailModal(bookId) {
     btn.addEventListener('click', () => openBookDetailModal(btn.dataset.related));
   });
 
+  document.getElementById('detailBuyNowBtn')?.addEventListener('click', () => {
+    openCheckoutModal({ books: [book], fromBag: false });
+  });
+
   document.getElementById('detailAddCartBtn')?.addEventListener('click', () => {
-    if (state.cartIds.includes(book.id)) {
-      openCartDrawer();
+    if (state.cartIds.some((id) => String(id) === String(book.id))) {
+      closeAllOverlays();
+      onNavigateRoute?.('bag');
       return;
     }
     addToCart(book.id);
@@ -202,649 +236,302 @@ export function openBookDetailModal(bookId) {
 
   document.getElementById('detailWishBtn')?.addEventListener('click', () => {
     const nowSaved = toggleWishlist(book.id);
-    showToast(nowSaved ? 'Saved to Wishlist' : 'Removed from Wishlist');
+    showToast(nowSaved ? 'Saved to Saved Books' : 'Removed from Saved Books');
     openBookDetailModal(book.id);
   });
 
   openOverlay('bookDetailOverlay');
 }
 
-// 2. Cart Drawer
-export function openCartDrawer() {
-  renderCartContents();
-  navigate('bag');
+// ----------------------------------------------------------------------------
+// 2. 3-Step UPI Checkout Flow
+// ----------------------------------------------------------------------------
+function buildOrderHandoffText(order) {
+  const itemNames = (order.items || []).map((i) => i.bookTitle).join(', ');
+  return `Hi ${state.settings.brandName || 'Hatke E-books'}, I placed order ${order.purchaseCode} for: ${itemNames} (Total: ${formatInr(order.totalInr)}). Attached payment screenshot.`;
 }
 
-export function renderCartContents() {
-  const body = document.getElementById('bagPageBody');
-  const foot = document.getElementById('bagPageFoot');
-  if (!body || !foot) return;
+function buildHandoffLinks(order) {
+  const msg = buildOrderHandoffText(order);
+  const enc = encodeURIComponent(msg);
+  const tgBase = state.settings.telegramLink || HATKE_CONFIG.telegramLink || 'https://t.me/hatkeebooks';
+  const igBase = state.settings.instagramLink || HATKE_CONFIG.instagramLink || 'https://www.instagram.com/hatke_ebooks';
+  const email = state.settings.supportEmail || HATKE_CONFIG.supportEmail || 'hatkeebooks@gmail.com';
 
-  const cartBooks = getCartBooks();
-  if (cartBooks.length === 0) {
-    body.innerHTML = `
-      <div class="empty-state">
-        <h3>Your bag is empty</h3>
-        <p style="color:var(--ink-muted);margin:8px 0 14px;">Pick 3 e-books to automatically trigger the 25% Hatke Bundle discount.</p>
-        <button type="button" class="btn btn-primary" id="cartBrowseBtn">Browse E-books</button>
-      </div>
-    `;
-    foot.innerHTML = '';
-    document.getElementById('cartBrowseBtn')?.addEventListener('click', () => navigate('books'));
-    return;
-  }
+  const tgUrl = `${tgBase}${tgBase.includes('?') ? '&' : '?'}text=${enc}`;
+  const mailUrl = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(`Payment Proof - Order ${order.purchaseCode}`)}&body=${enc}`;
+  const igUrl = igBase;
 
-  const totals = calculateOrderTotals(cartBooks, state.couponCode, state.couponValidation);
-  const suggestions = state.books.filter((b) => !state.cartIds.includes(b.id)).slice(0, 2);
-
-  body.innerHTML = `
-    ${
-      totals.booksNeededForBundle > 0
-        ? `<div style="padding:10px 12px;border-radius:var(--r-md);background:var(--marigold);color:#181412;border:1.5px solid var(--border-strong);font-size:13px;font-weight:700;">
-            Add ${totals.booksNeededForBundle} more book${totals.booksNeededForBundle > 1 ? 's' : ''} to unlock 25% Pick-3 Bundle savings!
-          </div>`
-        : `<div style="padding:10px 12px;border-radius:var(--r-md);background:var(--mint-soft);color:var(--mint);border:1.5px solid var(--mint);font-size:13px;font-weight:700;">
-            Pick-3 Bundle active! Saving ${formatInr(totals.bundleDiscountInr)} automatically.
-          </div>`
-    }
-
-    <div style="display:flex;flex-direction:column;gap:10px;">
-      ${cartBooks
-        .map(
-          (book) => `
-        <div class="cart-item">
-          <div class="cart-thumb">${renderBookCoverSvg(book)}</div>
-          <div style="min-width:0;">
-            <div style="font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(book.title)}</div>
-            <div style="font-size:12px;color:var(--ink-muted);">${escapeHtml(formatLanguageLabel(book.language))} • ${formatInr(book.priceInr)}</div>
-          </div>
-          <button type="button" class="btn btn-ghost btn-sm" data-remove-cart="${escapeHtml(book.id)}" aria-label="Remove ${escapeHtml(book.title)}">✕</button>
-        </div>`
-        )
-        .join('')}
-    </div>
-
-    <div style="padding-top:8px;border-top:1px dashed var(--border);">
-      <label class="field-label" for="cartCouponInput">Coupon Code (Try HATKE20 or CHAI10)</label>
-      <div style="display:flex;gap:8px;margin-top:5px;">
-        <input id="cartCouponInput" class="input-control" type="text" placeholder="Enter coupon code" value="${escapeHtml(state.couponCode)}" />
-        <button type="button" class="btn" id="applyCouponBtn">Apply</button>
-      </div>
-      ${
-        totals.couponStatus?.reason
-          ? `<p style="font-size:12px;color:var(--danger);margin-top:5px;">${escapeHtml(totals.couponStatus.reason)}</p>`
-          : totals.couponCode
-          ? `<p style="font-size:12px;color:var(--mint);margin-top:5px;font-weight:700;">Applied ${escapeHtml(totals.couponCode)} (-${formatInr(totals.couponDiscountInr)})</p>`
-          : ''
-      }
-    </div>
-
-    ${
-      suggestions.length > 0 && totals.booksNeededForBundle > 0
-        ? `<div style="padding-top:8px;border-top:1px dashed var(--border);">
-            <div class="field-label" style="margin-bottom:6px;">Quick add to complete your pack</div>
-            <div style="display:flex;flex-direction:column;gap:6px;">
-              ${suggestions
-                .map(
-                  (s) => `
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:var(--r-sm);border:1px solid var(--border);background:var(--bg-elevated);">
-                  <span style="font-size:13px;font-weight:700;">${escapeHtml(s.title)} (${formatInr(s.priceInr)})</span>
-                  <button type="button" class="btn btn-sm" data-quick-add="${escapeHtml(s.id)}">+ Add</button>
-                </div>`
-                )
-                .join('')}
-            </div>
-          </div>`
-        : ''
-    }
-  `;
-
-  foot.innerHTML = `
-    <div class="summary-row"><span>Subtotal (${totals.itemCount} books)</span><span class="mono">${formatInr(totals.subtotalInr)}</span></div>
-    ${totals.bundleDiscountInr > 0 ? `<div class="summary-row" style="color:var(--mint);"><span>Pick-3 Bundle (${totals.bundlePercent}%)</span><span class="mono">-${formatInr(totals.bundleDiscountInr)}</span></div>` : ''}
-    ${totals.couponDiscountInr > 0 ? `<div class="summary-row" style="color:var(--mint);"><span>Coupon (${escapeHtml(totals.couponCode)})</span><span class="mono">-${formatInr(totals.couponDiscountInr)}</span></div>` : ''}
-    <div class="summary-row is-total"><span>Total Payable</span><span class="mono">${formatInr(totals.totalInr)}</span></div>
-    <button type="button" class="btn btn-primary" id="proceedCheckoutBtn">Checkout via UPI QR →</button>
-  `;
-
-  body.querySelectorAll('[data-remove-cart]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      removeFromCart(btn.dataset.removeCart);
-      renderCartContents();
-    });
-  });
-
-  body.querySelectorAll('[data-quick-add]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      addToCart(btn.dataset.quickAdd);
-      renderCartContents();
-    });
-  });
-
-  document.getElementById('applyCouponBtn')?.addEventListener('click', async () => {
-    const input = document.getElementById('cartCouponInput');
-    const code = (input?.value || '').trim().toUpperCase();
-    state.couponCode = code;
-    if (!code) {
-      state.couponValidation = null;
-      renderCartContents();
-      return;
-    }
-    const baseTotals = calculateOrderTotals(cartBooks, '', null);
-    const afterBundle = Math.max(0, baseTotals.subtotalInr - baseTotals.bundleDiscountInr);
-    state.couponValidation = await validateCouponRemote(code, afterBundle);
-    renderCartContents();
-  });
-
-  document.getElementById('proceedCheckoutBtn')?.addEventListener('click', () => {
-    openCheckoutModal();
-  });
+  return { msg, tgUrl, mailUrl, igUrl };
 }
 
-// 3. Wishlist Drawer
-export function openWishlistDrawer() {
-  renderWishlistPage();
-  navigate('wishlist');
-}
-
-export function renderWishlistPage() {
-  const body = document.getElementById('wishlistPageBody');
-  if (!body) return;
-  const saved = getWishlistBooks();
-
-  if (saved.length === 0) {
-    body.innerHTML = `
-      <div class="empty-state">
-        <h3>No saved books yet</h3>
-        <p style="color:var(--ink-muted);margin-top:6px;">Tap the heart icon on any e-book to bookmark it here for later.</p>
-      </div>
-    `;
-  } else {
-    body.innerHTML = saved
-      .map(
-        (book) => `
-      <div class="cart-item">
-        <div class="cart-thumb">${renderBookCoverSvg(book)}</div>
-        <div style="min-width:0;">
-          <div style="font-weight:800;font-size:14px;">${escapeHtml(book.title)}</div>
-          <div style="font-size:12px;color:var(--ink-muted);">${formatInr(book.priceInr)} • ${escapeHtml(formatLanguageLabel(book.language))}</div>
-        </div>
-        <div style="display:flex;gap:6px;">
-          <button type="button" class="btn btn-primary btn-sm" data-move-cart="${escapeHtml(book.id)}">Add</button>
-          <button type="button" class="btn btn-ghost btn-sm" data-unwish="${escapeHtml(book.id)}">✕</button>
-        </div>
-      </div>`
-      )
-      .join('');
-
-    body.querySelectorAll('[data-move-cart]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        addToCart(btn.dataset.moveCart);
-        showToast('Moved to bag', 'success');
-      });
-    });
-
-    body.querySelectorAll('[data-unwish]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        toggleWishlist(btn.dataset.unwish);
-        renderWishlistPage();
-      });
-    });
-  }
-
-}
-
-// 4. UPI QR Checkout Modal
-export function openCheckoutModal(existingOrder = null) {
+export function openCheckoutModal({ books = null, existingOrder = null, fromBag = true } = {}) {
   const body = document.getElementById('checkoutModalBody');
+  const titleEl = document.getElementById('checkoutModalTitle');
   if (!body) return;
 
   if (existingOrder) {
-    renderCheckoutPaymentStep(body, existingOrder);
+    if (titleEl) titleEl.textContent = 'Complete Payment';
+    renderStep2Payment(body, { existingOrder });
     openOverlay('checkoutOverlay');
     return;
   }
 
-  const cartBooks = getCartBooks();
-  if (cartBooks.length === 0) {
-    showToast('Add at least one e-book to checkout', 'warn');
+  const checkoutBooks = Array.isArray(books) && books.length > 0 ? books : getCartBooks();
+  if (checkoutBooks.length === 0) {
+    showToast('Add at least one e-book to your bag first', 'warn');
     return;
   }
 
-  const totals = calculateOrderTotals(cartBooks, state.couponCode, state.couponValidation);
+  const totals = calculateOrderTotals(checkoutBooks, fromBag ? state.couponCode : '', fromBag ? state.couponValidation : null);
+  const savedCust = readJson(STORAGE_KEYS.customerDetails, { name: '', contact: '', note: '' });
 
-  body.innerHTML = `
-    <div style="padding:12px 14px;border-radius:var(--r-md);border:1.5px solid var(--border-strong);background:var(--bg-elevated);">
-      <div style="font-size:13px;font-weight:800;">Order Summary (${totals.itemCount} item${totals.itemCount > 1 ? 's' : ''})</div>
-      <div style="font-size:12.5px;color:var(--ink-muted);margin-top:4px;">
-        ${cartBooks.map((b) => escapeHtml(b.title)).join(' + ')}
-      </div>
-      <div style="margin-top:8px;font-family:var(--font-mono);font-size:18px;font-weight:800;">
-        Payable: ${formatInr(totals.totalInr)}
-      </div>
-    </div>
-
-    <form id="checkoutForm" style="display:flex;flex-direction:column;gap:12px;">
-      <div class="field-group">
-        <label class="field-label" for="coName">Your Name *</label>
-        <input id="coName" class="input-control" type="text" required placeholder="e.g. Aarav Sharma" />
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-        <div class="field-group">
-          <label class="field-label" for="coWhatsapp">WhatsApp Number</label>
-          <input id="coWhatsapp" class="input-control" type="tel" placeholder="10-digit number" />
-        </div>
-        <div class="field-group">
-          <label class="field-label" for="coTelegram">Telegram Username</label>
-          <input id="coTelegram" class="input-control" type="text" placeholder="@username" />
-        </div>
-      </div>
-      <p style="font-size:12px;color:var(--ink-muted);">Provide at least WhatsApp OR Telegram so order updates & support reach you cleanly.</p>
-      <p id="coError" style="font-size:12.5px;color:var(--danger);font-weight:700;" hidden></p>
-      <button type="submit" class="btn btn-primary" id="coSubmitBtn">
-        Generate Order & UPI QR →
-      </button>
-    </form>
-  `;
-
-  document.getElementById('checkoutForm')?.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const name = document.getElementById('coName')?.value.trim() || '';
-    const whatsapp = document.getElementById('coWhatsapp')?.value.trim() || '';
-    const telegram = document.getElementById('coTelegram')?.value.trim() || '';
-    const errEl = document.getElementById('coError');
-
-    if (!name || (!whatsapp && !telegram)) {
-      if (errEl) {
-        errEl.textContent = 'Please enter your name and at least one contact (WhatsApp or Telegram).';
-        errEl.hidden = false;
-      }
-      return;
-    }
-
-    const submitBtn = document.getElementById('coSubmitBtn');
-    if (submitBtn) submitBtn.disabled = true;
-
-    try {
-      const order = await createOrder({
-        books: cartBooks,
-        customerName: name,
-        whatsapp,
-        telegram,
-        couponCode: totals.couponCode,
-        totals
-      });
-      clearCart();
-      renderCheckoutPaymentStep(body, order);
-      showToast(`Order ${order.purchaseCode} created!`, 'success');
-    } catch (err) {
-      if (errEl) {
-        errEl.textContent = err.message || 'Could not create order.';
-        errEl.hidden = false;
-      }
-      if (submitBtn) submitBtn.disabled = false;
-    }
-  });
-
+  if (titleEl) titleEl.textContent = 'Checkout — Step 1 of 3';
+  renderStep1Details(body, { checkoutBooks, totals, fromBag, savedCust });
   openOverlay('checkoutOverlay');
 }
 
-function renderCheckoutPaymentStep(container, order) {
-  const upiId = state.settings.upiId || HATKE_CONFIG.upiId;
-  const isUpiPlaceholder = isPlaceholderValue(upiId);
-  const upiUri = buildUpiUri({
-    upiId: isUpiPlaceholder ? 'demo-placeholder@upi' : upiId,
-    payeeName: state.settings.upiPayeeName || 'Hatke E-books',
-    amountInr: order.totalInr,
-    orderCode: order.purchaseCode
-  });
+function renderStep1Details(body, ctx) {
+  const titleEl = document.getElementById('checkoutModalTitle');
+  if (titleEl) titleEl.textContent = 'Checkout — Step 1 of 3';
 
-  const unlocked = order.paymentStatus === 'paid' && order.approvalStatus === 'approved';
+  body.innerHTML = `
+    <div class="checkout-steps-bar">
+      <span class="step-pill is-active">1. Your Details</span>
+      <span class="step-pill">2. UPI Payment</span>
+      <span class="step-pill">3. Order Created</span>
+    </div>
 
-  // Online payment is not live yet: show a clean "payments open soon" step instead of a dummy QR.
-  if (isUpiPlaceholder) {
-    container.innerHTML = `
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-        <div>
-          <span class="tag tag-marigold">PAYMENTS OPEN SOON</span>
-          <h3 style="margin-top:6px;font-family:var(--font-mono);">${escapeHtml(order.purchaseCode)}</h3>
-        </div>
-        <div style="text-align:right;">
-          <div style="font-size:12px;color:var(--ink-muted);">Order total</div>
-          <div class="mono" style="font-size:22px;font-weight:800;">${formatInr(order.totalInr)}</div>
-        </div>
+    <div style="padding:12px 14px;border-radius:var(--r-md);border:1.5px solid var(--border-strong);background:var(--bg-elevated);">
+      <div style="font-size:13px;font-weight:800;">Order Summary (${ctx.totals.itemCount} item${ctx.totals.itemCount > 1 ? 's' : ''})</div>
+      <div style="font-size:12.5px;color:var(--ink-muted);margin-top:4px;">
+        ${ctx.checkoutBooks.map((b) => escapeHtml(b.title)).join(' + ')}
       </div>
-
-      <div class="set-block" style="margin-top:4px;">
-        <p style="font-size:13.5px;line-height:1.55;margin:0;">
-          Your bag is saved. Online checkout is not live yet, so we are not taking money here.
-          Send us this order ID and we will share a payment link and unlock the books in your library.
-        </p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
-          <a class="btn btn-primary btn-sm" href="https://t.me/hatkeebooks" target="_blank" rel="noopener">Message on Telegram</a>
-          <a class="btn btn-sm" href="mailto:hatkeebooks@gmail.com?subject=Order%20${encodeURIComponent(order.purchaseCode)}">Email us</a>
-          <a class="btn btn-sm" href="https://www.instagram.com/hatke_ebooks" target="_blank" rel="noopener">Instagram</a>
-        </div>
-        <p class="set-hint">Order ID ${escapeHtml(order.purchaseCode)} is saved in this browser, so it appears in My Library.</p>
-      </div>
-
-      <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:4px;">
-        <button type="button" class="btn btn-sm" id="goToLibraryBtn">Open My Library</button>
-      </div>
-    `;
-    document.getElementById('goToLibraryBtn')?.addEventListener('click', () => {
-      closeAllOverlays();
-      openLibraryModal();
-    });
-    return;
-  }
-
-  container.innerHTML = `
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-      <div>
-        <span class="tag ${unlocked ? 'tag-mint' : 'tag-marigold'}">
-          ${unlocked ? 'PAID & UNLOCKED' : 'PENDING PAYMENT VERIFICATION'}
-        </span>
-        <h3 style="margin-top:6px;font-family:var(--font-mono);">${escapeHtml(order.purchaseCode)}</h3>
-      </div>
-      <div style="text-align:right;">
-        <div style="font-size:12px;color:var(--ink-muted);">Amount</div>
-        <div class="mono" style="font-size:22px;font-weight:800;">${formatInr(order.totalInr)}</div>
+      <div style="margin-top:8px;font-family:var(--font-mono);font-size:18px;font-weight:800;">
+        Payable: ${ctx.totals.totalInr <= 0 ? 'Free' : formatInr(ctx.totals.totalInr)}
       </div>
     </div>
 
-    ${
-      isUpiPlaceholder
-        ? `<div style="padding:10px 12px;border-radius:var(--r-md);border:1.5px dashed var(--border-strong);background:var(--bg-tint);font-size:12.5px;">
-            <strong>[PLACEHOLDER UPI ID]</strong>: Using a demo UPI string for QR preview until you add your real UPI ID in <code>js/config.js</code> or Admin Settings.
-          </div>`
-        : ''
+    <form id="checkoutStep1Form" style="display:flex;flex-direction:column;gap:12px;">
+      <div class="field-group">
+        <label class="field-label" for="coName">Your Name *</label>
+        <input id="coName" class="input-control" type="text" required placeholder="e.g. Aarav Sharma" value="${escapeHtml(ctx.savedCust.name || '')}" />
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="coContact">Phone / Email / Telegram *</label>
+        <input id="coContact" class="input-control" type="text" required placeholder="10-digit WhatsApp, email, or @telegram" value="${escapeHtml(ctx.savedCust.contact || '')}" />
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="coNote">Optional Note</label>
+        <input id="coNote" class="input-control" type="text" maxlength="200" placeholder="Any note for your order (optional)" value="${escapeHtml(ctx.savedCust.note || '')}" />
+      </div>
+      <p id="coStep1Error" style="font-size:12.5px;color:var(--danger);font-weight:700;" hidden></p>
+      <button type="submit" class="btn btn-primary">Continue to Payment →</button>
+    </form>
+  `;
+
+  document.getElementById('checkoutStep1Form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = document.getElementById('coName')?.value.trim() || '';
+    const contact = document.getElementById('coContact')?.value.trim() || '';
+    const note = document.getElementById('coNote')?.value.trim() || '';
+    const errEl = document.getElementById('coStep1Error');
+
+    const digits = contact.replace(/\D/g, '');
+    const validContact = contact.includes('@') || digits.length >= 10;
+    if (!name || name.length < 2 || !validContact) {
+      if (errEl) {
+        errEl.textContent = 'Enter your name and a valid 10-digit phone number, email, or @telegram handle.';
+        errEl.hidden = false;
+      }
+      return;
     }
 
+    writeJson(STORAGE_KEYS.customerDetails, { name, contact, note });
+
+    // Free-only orders complete straight to Step 3
+    if (ctx.totals.totalInr <= 0) {
+      const order = await createOrder({
+        books: ctx.checkoutBooks,
+        customerName: name,
+        contact,
+        note,
+        couponCode: ctx.totals.couponCode,
+        totals: ctx.totals
+      });
+      if (ctx.fromBag) clearCart();
+      renderStep3Created(body, order);
+      return;
+    }
+
+    renderStep2Payment(body, {
+      ...ctx,
+      customerName: name,
+      contact,
+      note,
+      tempRef: `HTK-${Math.floor(1000 + Math.random() * 9000)}`
+    });
+  });
+}
+
+function renderStep2Payment(body, ctx) {
+  const titleEl = document.getElementById('checkoutModalTitle');
+  if (titleEl) titleEl.textContent = 'Checkout — Step 2 of 3';
+
+  const existing = ctx.existingOrder || null;
+  const amountInr = existing ? existing.totalInr : ctx.totals.totalInr;
+  const itemsList = existing ? existing.items : ctx.checkoutBooks;
+  const orderRef = existing ? existing.purchaseCode : ctx.tempRef;
+  const upiId = state.settings.upiId || HATKE_CONFIG.upiId || 'hatkeebooks@upi';
+  const payeeName = state.settings.brandName || HATKE_CONFIG.upiPayeeName || 'Hatke E-books';
+
+  const upiUri = buildUpiUri({
+    upiId,
+    payeeName,
+    amountInr,
+    orderCode: orderRef
+  });
+
+  body.innerHTML = `
+    <div class="checkout-steps-bar">
+      <span class="step-pill">1. Your Details</span>
+      <span class="step-pill is-active">2. UPI Payment</span>
+      <span class="step-pill">3. Order Created</span>
+    </div>
+
+    <div style="padding:12px 14px;border-radius:var(--r-md);border:1.5px solid var(--border-strong);background:var(--bg-elevated);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+      <div>
+        <div style="font-size:12.5px;font-weight:800;">${itemsList.length} E-Book${itemsList.length > 1 ? 's' : ''}</div>
+        <div style="font-size:12px;color:var(--ink-muted);">${itemsList.map((b) => escapeHtml(b.bookTitle || b.title)).join(', ')}</div>
+      </div>
+      <div class="mono" style="font-size:22px;font-weight:800;">${formatInr(amountInr)}</div>
+    </div>
+
     <div class="qr-checkout-box">
-      <div class="qr-frame">${renderQrSvg(upiUri, `UPI QR for ${order.purchaseCode}`)}</div>
-      <div style="display:flex;flex-direction:column;gap:9px;">
-        <div style="font-size:13px;font-weight:700;">Scan with GPay, PhonePe, Paytm or BHIM</div>
+      <div class="qr-frame">${renderQrSvg(upiUri, `UPI QR for ${formatInr(amountInr)}`)}</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="font-size:13.5px;font-weight:800;">Scan QR with any UPI App</div>
         <div style="font-size:12.5px;color:var(--ink-muted);">
-          UPI ID: <code class="mono">${escapeHtml(upiId)}</code>
+          UPI ID: <code class="mono" style="font-weight:700;color:var(--ink);">${escapeHtml(upiId)}</code>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a class="btn btn-primary btn-sm" href="${escapeHtml(upiUri)}">Pay via UPI App</a>
-          <button type="button" class="btn btn-sm" id="copyUpiBtn">Copy UPI ID</button>
+          <button type="button" class="btn btn-sm" id="coCopyUpiBtn">Copy UPI ID</button>
+          <a class="btn btn-marigold btn-sm" id="coPayNowBtn" href="${escapeHtml(upiUri)}">Pay now →</a>
         </div>
-        <div style="font-size:11.5px;color:var(--ink-muted);">
-          Access Token saved to this browser automatically. Keep Order ID <code>${escapeHtml(order.purchaseCode)}</code> handy.
-        </div>
+        <p style="font-size:11.5px;color:var(--ink-muted);line-height:1.45;">
+          Pay the exact amount <strong>${formatInr(amountInr)}</strong>, then tap <strong>I have paid</strong> below to generate your Order ID and unlock instructions.
+        </p>
       </div>
     </div>
 
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:8px;">
-      <button type="button" class="btn btn-sm" id="refreshOrderBtn">Check Approval Status</button>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        ${
-          state.mode === 'preview' && !unlocked
-            ? `<button type="button" class="btn btn-marigold btn-sm" id="simApproveBtn">
-                Demo: Simulate Admin Approval
-              </button>`
-            : ''
-        }
-        <button type="button" class="btn btn-cobalt btn-sm" id="goToLibraryBtn">Open My Library →</button>
-      </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;">
+      ${!existing ? `<button type="button" class="btn btn-sm btn-ghost" id="coBackStep1Btn">← Back</button>` : '<span></span>'}
+      <button type="button" class="btn btn-primary" id="coConfirmPaidBtn">I have paid ✓</button>
     </div>
   `;
 
-  document.getElementById('copyUpiBtn')?.addEventListener('click', () => {
+  document.getElementById('coCopyUpiBtn')?.addEventListener('click', () => {
     copyText(upiId, 'UPI ID copied!');
   });
 
-  document.getElementById('refreshOrderBtn')?.addEventListener('click', async () => {
-    const fresh = await refreshOrderStatus(order.purchaseCode, order.accessToken);
-    if (fresh) renderCheckoutPaymentStep(container, fresh);
-    showToast(fresh?.approvalStatus === 'approved' ? 'Order unlocked!' : 'Still pending admin approval');
+  document.getElementById('coBackStep1Btn')?.addEventListener('click', () => {
+    renderStep1Details(body, {
+      ...ctx,
+      savedCust: { name: ctx.customerName, contact: ctx.contact, note: ctx.note }
+    });
   });
 
-  document.getElementById('simApproveBtn')?.addEventListener('click', () => {
-    approveOrderInLocalSandbox(order.purchaseCode);
-    const fresh = state.orders.find((o) => o.purchaseCode === order.purchaseCode);
-    if (fresh) renderCheckoutPaymentStep(container, fresh);
-    showToast('Simulated admin approval — unlocked in My Library!', 'success');
-  });
-
-  document.getElementById('goToLibraryBtn')?.addEventListener('click', () => {
-    openLibraryModal();
-  });
-}
-
-// 5. My Library Modal
-export function openLibraryModal() {
-  renderLibraryPage();
-  navigate('library');
-}
-
-export function renderLibraryPage() {
-  const body = document.getElementById('libraryPageBody');
-  if (!body) return;
-
-  body.innerHTML = `
-    <div style="padding:12px 14px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--bg-elevated);">
-      <div style="font-size:13px;font-weight:800;margin-bottom:8px;">Restore Purchase on Another Device</div>
-      <form id="restoreOrderForm" style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;">
-        <input id="restoreCodeInput" class="input-control" type="text" placeholder="Order ID (HTK-...)" required />
-        <input id="restoreTokenInput" class="input-control" type="text" placeholder="Access Token" required />
-        <button type="submit" class="btn btn-sm">Restore</button>
-      </form>
-    </div>
-
-    <div id="libraryOrdersList" style="display:flex;flex-direction:column;gap:12px;">
-      ${
-        state.orders.length === 0
-          ? `<div class="empty-state">
-              <h3>Your library shelf is empty</h3>
-              <p style="color:var(--ink-muted);margin-top:6px;">Purchases saved in this browser appear here automatically. Once approved, read online or download PDFs anytime.</p>
-            </div>`
-          : state.orders
-              .map((order) => {
-                const unlocked = order.paymentStatus === 'paid' && order.approvalStatus === 'approved';
-                return `
-                  <div class="library-order-card">
-                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-                      <div>
-                        <span class="mono" style="font-weight:800;">${escapeHtml(order.purchaseCode)}</span>
-                        <span style="font-size:12px;color:var(--ink-muted);margin-left:8px;">${formatInr(order.totalInr)}</span>
-                      </div>
-                      <span class="tag ${unlocked ? 'tag-mint' : order.approvalStatus === 'rejected' ? 'tag-accent' : 'tag-marigold'}">
-                        ${unlocked ? 'UNLOCKED' : order.approvalStatus.toUpperCase()}
-                      </span>
-                    </div>
-
-                    ${(order.items || [])
-                      .map(
-                        (it) => `
-                      <div class="library-book-row">
-                        <div>
-                          <div style="font-weight:700;font-size:14px;">${escapeHtml(it.bookTitle)}</div>
-                          <div style="font-size:11.5px;color:var(--ink-muted);">${escapeHtml(formatLanguageLabel(it.language))}</div>
-                        </div>
-                        ${
-                          unlocked
-                            ? `<div style="display:flex;gap:6px;flex-wrap:wrap;">
-                                <a class="btn btn-primary btn-sm" href="reader.html?book=${encodeURIComponent(it.bookId)}&mode=full&order=${encodeURIComponent(order.purchaseCode)}">Read Now</a>
-                                <button type="button" class="btn btn-sm" data-open-review="${escapeHtml(order.purchaseCode)}" data-review-book="${escapeHtml(it.bookId)}">Review</button>
-                              </div>`
-                            : `<button type="button" class="btn btn-sm" data-view-qr="${escapeHtml(order.purchaseCode)}">View UPI QR</button>`
-                        }
-                      </div>`
-                      )
-                      .join('')}
-                  </div>
-                `;
-              })
-              .join('')
+  document.getElementById('coConfirmPaidBtn')?.addEventListener('click', async () => {
+    const btn = document.getElementById('coConfirmPaidBtn');
+    if (btn) btn.disabled = true;
+    try {
+      let order = existing;
+      if (!order) {
+        order = await createOrder({
+          books: ctx.checkoutBooks,
+          customerName: ctx.customerName,
+          contact: ctx.contact,
+          note: ctx.note,
+          couponCode: ctx.totals.couponCode,
+          totals: ctx.totals
+        });
+        if (ctx.fromBag) clearCart();
       }
-    </div>
-  `;
-
-  document.getElementById('restoreOrderForm')?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const code = document.getElementById('restoreCodeInput')?.value.trim() || '';
-    const token = document.getElementById('restoreTokenInput')?.value.trim() || '';
-    const restored = await refreshOrderStatus(code, token);
-    if (!restored) {
-      showToast('Order ID & token did not match', 'warn');
-      return;
+      markCustomerPaidLocal(order.purchaseCode);
+      const updated = state.orders.find((o) => o.purchaseCode === order.purchaseCode) || order;
+      showToast(`Order ${updated.purchaseCode} saved!`, 'success');
+      renderStep3Created(body, updated);
+    } catch (err) {
+      showToast(err.message || 'Could not save order', 'warn');
+      if (btn) btn.disabled = false;
     }
-    showToast(`Restored ${restored.purchaseCode}`, 'success');
-    openLibraryModal();
   });
-
-  body.querySelectorAll('[data-view-qr]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const order = state.orders.find((o) => o.purchaseCode === btn.dataset.viewQr);
-      if (order) openCheckoutModal(order);
-    });
-  });
-
-  body.querySelectorAll('[data-open-review]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const event = new CustomEvent('hatke:open-review', {
-        detail: { purchaseCode: btn.dataset.openReview, bookId: btn.dataset.reviewBook }
-      });
-      window.dispatchEvent(event);
-    });
-  });
-
 }
 
-// 6. Quick Settings Modal (opened from bottom taskbar)
-export function openSettingsModal() {
-  renderSettingsPage();
-  navigate('settings');
-}
+function renderStep3Created(body, order) {
+  const titleEl = document.getElementById('checkoutModalTitle');
+  if (titleEl) titleEl.textContent = 'Checkout — Step 3 of 3';
 
-export function renderSettingsPage() {
-  const body = document.getElementById('settingsPageBody');
-  if (!body) return;
-
-  const prefs = getPrefs();
-  const isPaper = state.theme === 'paper';
-  const accents = [
-    { id: 'vermilion', label: 'Vermilion', hex: '#E23B1D' },
-    { id: 'marigold', label: 'Marigold', hex: '#FFD13B' },
-    { id: 'ink', label: 'Ink', hex: '#181412' }
-  ];
+  const unlocked = order.paymentStatus === 'paid' && order.approvalStatus === 'approved';
+  const handoff = buildHandoffLinks(order);
 
   body.innerHTML = `
-    <div class="set-block">
-      <div class="set-block-head">
-        <span class="set-block-title">Reading theme</span>
-        <span class="set-block-value">${isPaper ? 'Zine Paper' : 'Hostel Ink'}</span>
-      </div>
-      <div class="seg-row">
-        <button type="button" class="seg-btn ${isPaper ? 'is-on' : ''}" id="setThemePaperBtn">Paper</button>
-        <button type="button" class="seg-btn ${!isPaper ? 'is-on' : ''}" id="setThemeInkBtn">Ink</button>
-      </div>
-      <p class="set-hint">Paper is the cream zine look; Ink is the late-night hostel study look.</p>
+    <div class="checkout-steps-bar">
+      <span class="step-pill">1. Your Details</span>
+      <span class="step-pill">2. UPI Payment</span>
+      <span class="step-pill is-active">3. Order Created</span>
     </div>
 
-    <div class="set-block">
-      <div class="set-block-head">
-        <span class="set-block-title">Accent colour</span>
-        <span class="set-block-value">${accents.find((a) => a.id === prefs.accent)?.label || 'Vermilion'}</span>
+    <div style="padding:16px;border-radius:var(--r-lg);border:1.5px solid var(--border-strong);background:var(--bg-elevated);">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div>
+          <span class="tag ${unlocked ? 'tag-mint' : 'tag-marigold'}">${unlocked ? 'APPROVED & UNLOCKED' : 'ORDER SAVED • PENDING APPROVAL'}</span>
+          <h3 class="mono" style="font-size:24px;margin-top:6px;">${escapeHtml(order.purchaseCode)}</h3>
+        </div>
+        <button type="button" class="btn btn-sm" id="coCopyOrderBtn">Copy Order ID</button>
       </div>
-      <div class="swatch-row">
-        ${accents
-          .map(
-            (a) => `<button type="button" class="swatch ${prefs.accent === a.id ? 'is-on' : ''}" data-accent-set="${a.id}">
-              <i style="background:${a.hex};"></i>${a.label}
-            </button>`
-          )
-          .join('')}
-      </div>
-    </div>
 
-    <div class="set-block">
-      <div class="set-block-head">
-        <span class="set-block-title">Text size</span>
-        <span class="set-block-value" id="setFontScaleLabel">${prefs.fontScale}%</span>
-      </div>
-      <input class="set-range" id="setFontScaleRange" type="range" min="90" max="120" step="10" value="${prefs.fontScale}" aria-label="Text size" />
-      <p class="set-hint">Applies to book cards, panels and the reader.</p>
-    </div>
+      <p style="font-size:13px;color:var(--ink-muted);margin-top:10px;line-height:1.5;">
+        ${
+          unlocked
+            ? 'Your e-book is unlocked and ready inside My Library.'
+            : 'Your order is saved to this browser. Send your payment proof below so we can approve it and unlock your books in My Library.'
+        }
+      </p>
 
-    <div class="set-block">
-      <div class="set-block-head">
-        <span class="set-block-title">Motion</span>
-        <span class="set-block-value">${prefs.motion === 'on' ? 'On' : 'Reduced'}</span>
-      </div>
-      <div class="seg-row">
-        <button type="button" class="seg-btn ${prefs.motion === 'on' ? 'is-on' : ''}" data-motion-set="on">Animations on</button>
-        <button type="button" class="seg-btn ${prefs.motion === 'off' ? 'is-on' : ''}" data-motion-set="off">Reduced motion</button>
+      <div style="margin-top:10px;padding:10px;border-radius:var(--r-sm);border:1px dashed var(--border);background:var(--bg);font-size:12px;">
+        <div><strong>Restore Token:</strong> <code class="mono" style="word-break:break-all;">${escapeHtml(order.accessToken)}</code></div>
+        <button type="button" class="btn btn-sm btn-ghost" id="coCopyTokenBtn" style="margin-top:6px;">Copy Access Token</button>
       </div>
     </div>
 
-    <div class="set-block">
-      <div class="set-block-head">
-        <span class="set-block-title">Sound</span>
-        <span class="set-block-value">${prefs.sound === 'on' ? 'On' : 'Off'}</span>
+    <div style="padding:14px;border-radius:var(--r-md);border:1.5px solid var(--border);background:var(--bg-elevated);">
+      <div style="font-size:13px;font-weight:800;margin-bottom:6px;">Send Payment Proof (Prefilled Message)</div>
+      <p style="font-size:12px;color:var(--ink-muted);margin-bottom:10px;background:var(--bg);padding:8px;border-radius:var(--r-sm);border:1px solid var(--border);">${escapeHtml(handoff.msg)}</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn-primary btn-sm" href="${escapeHtml(handoff.tgUrl)}" target="_blank" rel="noopener">Telegram</a>
+        <a class="btn btn-sm" href="${escapeHtml(handoff.mailUrl)}">Email</a>
+        <a class="btn btn-sm" href="${escapeHtml(handoff.igUrl)}" target="_blank" rel="noopener">Instagram</a>
+        <button type="button" class="btn btn-sm btn-ghost" id="coCopyHandoffBtn">Copy Message</button>
       </div>
-      <div class="seg-row">
-        <button type="button" class="seg-btn ${prefs.sound === 'on' ? 'is-on' : ''}" data-sound-set="on">Paper taps on</button>
-        <button type="button" class="seg-btn ${prefs.sound === 'off' ? 'is-on' : ''}" data-sound-set="off">Muted</button>
-      </div>
-      <p class="set-hint">A soft tap on buttons, only when you turn it on.</p>
     </div>
 
-    <div class="set-block">
-      <div class="set-block-head">
-        <span class="set-block-title">Your shelf</span>
-        <span class="set-block-value">${state.wishlistIds.length} saved / ${state.orders.length} orders</span>
-      </div>
-      <div class="seg-row">
-        <button type="button" class="seg-btn" id="setOpenWishBtn">Saved books</button>
-        <button type="button" class="seg-btn" id="setOpenLibBtn">My Library</button>
-        <button type="button" class="seg-btn" id="setOpenBotBtn">Ask</button>
-      </div>
-      <p class="set-hint">Support: hatkeebooks@gmail.com / Telegram @hatkeebooks / Instagram @hatke_ebooks</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;">
+      <button type="button" class="btn btn-marigold" id="coOpenLibraryBtn">Open My Library →</button>
     </div>
   `;
 
-  document.getElementById('setThemePaperBtn')?.addEventListener('click', () => {
-    applyTheme('paper');
-    openSettingsModal();
+  document.getElementById('coCopyOrderBtn')?.addEventListener('click', () => {
+    copyText(order.purchaseCode, `Copied ${order.purchaseCode}`);
   });
-  document.getElementById('setThemeInkBtn')?.addEventListener('click', () => {
-    applyTheme('ink');
-    openSettingsModal();
+  document.getElementById('coCopyTokenBtn')?.addEventListener('click', () => {
+    copyText(order.accessToken, 'Access token copied');
   });
-  body.querySelectorAll('[data-accent-set]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      setPref('accent', btn.dataset.accentSet);
-      openSettingsModal();
-    });
+  document.getElementById('coCopyHandoffBtn')?.addEventListener('click', () => {
+    copyText(handoff.msg, 'Message copied for Instagram / Telegram!');
   });
-  body.querySelectorAll('[data-motion-set]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      setPref('motion', btn.dataset.motionSet);
-      openSettingsModal();
-    });
-  });
-  body.querySelectorAll('[data-sound-set]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      setPref('sound', btn.dataset.soundSet);
-      if (btn.dataset.soundSet === 'on') playTap('success');
-      openSettingsModal();
-    });
-  });
-  const range = document.getElementById('setFontScaleRange');
-  range?.addEventListener('input', () => {
-    const label = document.getElementById('setFontScaleLabel');
-    if (label) label.textContent = `${range.value}%`;
-    setPref('fontScale', Number(range.value));
-  });
-
-  document.getElementById('setOpenWishBtn')?.addEventListener('click', openWishlistDrawer);
-  document.getElementById('setOpenLibBtn')?.addEventListener('click', openLibraryModal);
-  document.getElementById('setOpenBotBtn')?.addEventListener('click', () => {
-    window.dispatchEvent(new CustomEvent('hatke:open-bot'));
+  document.getElementById('coOpenLibraryBtn')?.addEventListener('click', () => {
+    closeAllOverlays();
+    onNavigateRoute?.('library');
   });
 }

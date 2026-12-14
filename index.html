@@ -12,6 +12,10 @@
         localStorage.setItem('hatke-theme-v1', urlTheme);
       }
       var savedTheme = localStorage.getItem('hatke-theme-v1');
+      if (savedTheme !== 'ink' && savedTheme !== 'paper') {
+        var cfg = JSON.parse(localStorage.getItem('hatke-site-config-v1') || 'null');
+        savedTheme = cfg && cfg.defaultTheme === 'ink' ? 'ink' : 'paper';
+      }
       document.documentElement.dataset.theme = savedTheme === 'ink' ? 'ink' : 'paper';
     } catch (e) {
       document.documentElement.dataset.theme = 'paper';
@@ -19,7 +23,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@600;700;800&family=Merriweather:wght@400;700&family=Nunito:wght@500;700;800&family=Playfair+Display:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="icon" href="assets/icon-192.png" sizes="192x192" type="image/png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
@@ -33,16 +37,18 @@
   <link rel="stylesheet" href="styles/base.css" />
   <link rel="stylesheet" href="styles/storefront.css" />
   <link rel="stylesheet" href="styles/extras.css" />
+  <link rel="stylesheet" href="styles/admin.css" />
+  <link rel="stylesheet" href="styles/parity.css" />
 </head>
 <body>
   <!-- Top Campus Ticker -->
-  <div class="promo-ribbon">
+  <div class="promo-ribbon" id="promoRibbon">
     <div class="container promo-ribbon-inner">
       <div class="promo-ribbon-text">
         <span class="promo-code-chip">PICK-3 BUNDLE</span>
         <span>Any 3 e-books = <strong>25% OFF</strong> automatically</span>
         <span>•</span>
-        <span>Try demo code <span class="promo-code-chip">HATKE20</span></span>
+        <span>Use code <span class="promo-code-chip">HATKE20</span></span>
       </div>
       <span class="mono" style="font-size:11px;opacity:0.85;">EN + HI EDITIONS</span>
     </div>
@@ -51,113 +57,119 @@
   <!-- Sticky Navigation -->
   <header class="site-header">
     <div class="container nav-inner">
-      <a href="#home" class="brand-link" data-nav-view="home" aria-label="Hatke E-books Home">
+      <a href="#home" class="brand-link" aria-label="Hatke E-books Home">
         <span class="brand-mark" aria-hidden="true">
-          <img src="assets/hatke-logo.png" alt="" width="44" height="44" decoding="async" />
+          <img src="assets/hatke-logo.png" alt="" width="40" height="40" decoding="async" />
         </span>
         <span class="brand-text">
-          <span class="brand-name">hatke e-books</span>
+          <span class="brand-name" id="headerBrandName">hatke e-books</span>
           <span class="brand-sub">Student Indie Press</span>
         </span>
       </a>
 
       <nav class="nav-links" aria-label="Primary">
-        <a class="nav-link" href="#books" data-nav-view="books">Books</a>
-        <a class="nav-link" href="#collections" data-nav-view="collections">Collections</a>
-        <a class="nav-link" href="#offers" data-nav-view="offers">Offers</a>
-        <a class="nav-link" href="#library" data-nav-view="library" id="navLibraryLink">
-          My Library <span class="count-pill" id="navLibCount">0</span>
+        <a class="nav-link" href="#home" data-route-link="home">Home</a>
+        <a class="nav-link" href="#books" data-route-link="books">Books</a>
+        <a class="nav-link" href="#collections" data-route-link="collections">Collections</a>
+        <a class="nav-link" href="#offers" data-route-link="offers">Offers</a>
+        <a class="nav-link" href="#library" data-route-link="library" id="navLibraryLink">
+          Library <span class="count-pill" id="navLibCount">0</span>
         </a>
+        <a class="nav-link" href="#settings" data-route-link="settings">Settings</a>
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="btn btn-sm btn-ghost bot-ask-btn" id="openBotBtn" data-open-bot>
+        <button type="button" class="btn btn-sm btn-ghost bot-ask-btn" id="openBotBtn" data-open-bot aria-label="Ask Hatke Bot">
           <img src="assets/bot-icon.png" alt="" width="18" height="18" class="bot-ask-ico" />Ask
         </button>
         <button type="button" class="btn btn-sm btn-ghost" id="themeToggleBtn">☾ Ink</button>
-        <button type="button" class="btn btn-sm" id="openWishlistBtn" data-nav-view="wishlist" aria-label="Saved books">
+        <a href="#saved" class="btn btn-sm" id="openSavedBtn" data-route-link="saved" aria-label="Saved books">
           ♡ <span class="count-pill" id="navWishCount">0</span>
-        </button>
-        <button type="button" class="btn btn-sm btn-primary" id="openCartBtn" data-nav-view="bag" aria-label="Open bag">
+        </a>
+        <a href="#bag" class="btn btn-sm btn-primary" id="openCartBtn" data-route-link="bag" aria-label="Open bag">
           Bag <span class="count-pill" id="navCartCount">0</span>
           <span class="mono" id="navCartSubtotal" style="font-size:12px;"></span>
-        </button>
+        </a>
       </div>
     </div>
   </header>
 
-  <main id="top">
-    <!-- PAGE: HOME -->
-    <div class="page" data-page="home">
-    <!-- Hero Showcase -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="hero-eyebrow">STUDENT PRESS • FROM ₹9 • FREE SAMPLE INSIDE</span>
-          <h1 class="hero-title">
-            Study guides &amp; comics that <span class="hero-highlight">don't</span> put you to sleep.
-          </h1>
-          <p class="hero-copy">
-            Pocket-sized coding zines, 30-day sprint trackers, and desi campus comics in English &amp; Hindi.
-            Read free sample chapters in your browser before you spend a rupee.
-          </p>
-          <div class="hero-cta-row">
-            <a href="#books" class="btn btn-primary" data-nav-view="books">Explore the Shelf →</a>
-            <a href="reader.html?book=htk-dsa-chai&mode=sample" class="btn">Try Browser Reader</a>
-            <button type="button" class="btn btn-ghost" id="openLibraryBtn" data-nav-view="library">My Library</button>
-          </div>
-          <div class="hero-metrics">
-            <div class="metric-card">
-              <span class="metric-value">₹9+</span>
-              <span class="metric-label">Hostel-budget pricing</span>
+  <!-- Page Title Bar (visible on every page) -->
+  <div class="page-titlebar" id="pageTitleBar">
+    <div class="container page-titlebar-inner">
+      <div>
+        <h2 id="pageTitleHeading">Home</h2>
+        <p id="pageTitleDesc">Offbeat student guides, comics &amp; 30-day sprints — from ₹9.</p>
+      </div>
+    </div>
+  </div>
+
+  <main id="appMain">
+    <!-- PAGE 1: HOME (Hero + Trust Strip + Featured Book only) -->
+    <section class="page-view" id="view-home" data-page="home">
+      <div class="container">
+        <div class="hero" style="padding:14px 0 10px;">
+          <div class="hero-grid">
+            <div>
+              <span class="hero-eyebrow">STUDENT PRESS • FROM ₹9 • FREE SAMPLE INSIDE</span>
+              <h1 class="hero-title" id="heroTitleText">
+                Study guides &amp; comics that don't put you to sleep.
+              </h1>
+              <p class="hero-copy">
+                Pocket-sized coding zines, 30-day sprint trackers, and desi campus comics in English &amp; Hindi.
+                Read free sample chapters in your browser before you spend a rupee.
+              </p>
+              <div class="hero-cta-row">
+                <a href="#books" class="btn btn-primary" data-route-link="books">Explore Books →</a>
+                <a href="reader.html?book=htk-dsa-chai&mode=sample" class="btn">Try Browser Reader</a>
+                <a href="#library" class="btn btn-ghost" data-route-link="library">My Library</a>
+              </div>
+              <div class="hero-metrics" aria-label="Why Hatke E-books">
+                <div class="metric-card">
+                  <span class="metric-value" id="metricBooksCount">—</span>
+                  <span class="metric-label">E-books in the store</span>
+                </div>
+                <div class="metric-card">
+                  <span class="metric-value" id="metricFromPrice">—</span>
+                  <span class="metric-label">Cheapest e-book</span>
+                </div>
+                <div class="metric-card">
+                  <span class="metric-value" id="metricSampleCount">—</span>
+                  <span class="metric-label">Free sample chapters</span>
+                </div>
+                <div class="metric-card">
+                  <span class="metric-value" id="metricBundlePct">—</span>
+                  <span class="metric-label">Pick any 3 e-books</span>
+                </div>
+              </div>
             </div>
-            <div class="metric-card">
-              <span class="metric-value">EN + HI</span>
-              <span class="metric-label">Dual language picks</span>
-            </div>
-            <div class="metric-card">
-              <span class="metric-value">25% OFF</span>
-              <span class="metric-label">Pick any 3 e-books</span>
-            </div>
-            <div class="metric-card">
-              <span class="metric-value">FREE</span>
-              <span class="metric-label">Sample chapters in-browser</span>
-            </div>
+
+            <aside class="hero-deck-panel" id="heroDeckPanel" aria-label="Featured Hatke pick"></aside>
           </div>
         </div>
 
-        <aside class="hero-deck-panel" id="heroDeckPanel" aria-label="Featured Hatke picks"></aside>
-      </div>
-    </section>
-    </div>
+        <div class="home-trending" id="homeTrending"></div>
+        <div class="home-why" id="homeWhy"></div>
 
-    <!-- PAGE: COLLECTIONS -->
-    <div class="page" data-page="collections" hidden>
-    <section class="section" id="collectionsSection">
-      <div class="container">
-        <div class="section-head">
+        <div class="pwa-install-banner" id="pwaInstallBanner" hidden>
           <div>
-            <div class="section-kicker">Curated Shelves</div>
-            <h2 class="section-title">Pick your mood, not a 600-page textbook.</h2>
+            <strong>Install Hatke E-books App</strong>
+            <p style="font-size:12.5px;color:var(--ink-muted);">Add to Home Screen for offline reading &amp; instant access.</p>
           </div>
-          <span class="tag tag-demo">Click a collection to filter</span>
+          <button type="button" class="btn btn-primary btn-sm" id="pwaInstallBtn">Add to Home Screen</button>
         </div>
-        <div class="collections-grid" id="collectionsGrid"></div>
-        <div class="bundle-banner" id="bundleBanner"></div>
       </div>
     </section>
-    </div>
 
-    <!-- PAGE: BOOKS -->
-    <div class="page" data-page="books" hidden>
-    <section class="section" id="catalogSection">
+    <!-- PAGE 2: BOOKS (Catalogue + Search + Filters + Sort) -->
+    <section class="page-view" id="view-books" data-page="books" hidden>
       <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="section-kicker">Full Storefront Shelf</div>
-            <h2 class="section-title">Browse Hatke E-books</h2>
-          </div>
+        <div class="catalog-head-row">
           <span class="mono" id="catalogResultCount" style="font-size:13px;color:var(--ink-muted);">Loading...</span>
+          <div class="view-toggle" role="group" aria-label="Catalogue layout">
+            <button type="button" class="view-toggle-btn is-active" data-view-mode="grid" aria-pressed="true">Grid</button>
+            <button type="button" class="view-toggle-btn" data-view-mode="slider" aria-pressed="false">Slider</button>
+          </div>
         </div>
 
         <div class="catalog-toolbar">
@@ -169,12 +181,20 @@
               </svg>
               <input id="catalogSearchInput" type="search" placeholder="Search DSA, Hindi, comics, 30-day plan... (Press /)" aria-label="Search e-books" />
             </div>
-            <select id="catalogSortSelect" class="select-pill" aria-label="Sort e-books">
-              <option value="featured">Sort: Hatke Featured</option>
-              <option value="price-asc">Price: Low to High</option>
-              <option value="price-desc">Price: High to Low</option>
-              <option value="rating">Top Student Rated</option>
-            </select>
+            <div class="toolbar-actions">
+              <button type="button" class="toolbar-ico" id="catalogWishBtn" aria-label="Open saved books" title="Saved books">
+                ♡ <span class="toolbar-ico-count" id="catalogWishCount">0</span>
+              </button>
+              <button type="button" class="toolbar-ico" id="catalogBagBtn" aria-label="Open bag" title="Bag">
+                Bag <span class="toolbar-ico-count" id="catalogBagCount">0</span>
+              </button>
+              <select id="catalogSortSelect" class="select-pill" aria-label="Sort e-books">
+                <option value="featured">Sort: Hatke Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating">Top Student Rated</option>
+              </select>
+            </div>
           </div>
           <div class="toolbar-pills">
             <div class="pill-group" id="categoryPills" role="group" aria-label="Category filters"></div>
@@ -185,105 +205,63 @@
         <div class="book-grid" id="bookGrid"></div>
       </div>
     </section>
-    </div>
 
-    <!-- PAGE: OFFERS -->
-    <div class="page" data-page="offers" hidden>
-    <section class="section" id="offersSection">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="section-kicker">Student Offers</div>
-            <h2 class="section-title">Cheaper than a chai run.</h2>
+    <!-- PAGE 3: COLLECTIONS -->
+    <section class="page-view" id="view-collections" data-page="collections" hidden>
+      <div class="container" id="collectionsContainer"></div>
+    </section>
+
+    <!-- PAGE 4: OFFERS (Bundle + Offer Cards + Reviews) -->
+    <section class="page-view" id="view-offers" data-page="offers" hidden>
+      <div class="container" style="display:flex;flex-direction:column;gap:34px;">
+        <div class="bundle-banner" id="bundleBanner" style="margin-top:0;"></div>
+
+        <section>
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Student Offers</div>
+              <h2 class="section-title">Cheaper than a chai run.</h2>
+            </div>
+            <span class="tag tag-marigold">Stack a bundle + a coupon</span>
           </div>
-          <span class="tag tag-marigold">Stack a bundle + a coupon</span>
-        </div>
-        <div class="offers-grid" id="offersGrid"></div>
+          <div class="offers-grid" id="offersGrid"></div>
+        </section>
+
+        <section id="reviewsSection">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Student Proof</div>
+              <h2 class="section-title">Verified Reader Notes</h2>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="tag tag-mint" id="reviewsCountTag">Reader Notes</span>
+              <button type="button" class="btn btn-sm" id="writeReviewBtn">Write Verified Review</button>
+            </div>
+          </div>
+          <div class="reviews-grid" id="reviewsGrid"></div>
+        </section>
       </div>
     </section>
 
-    <!-- Verified Student Reviews -->
-    <section class="section" id="reviewsSection">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="section-kicker">Student Proof</div>
-            <h2 class="section-title">Verified Reader Notes</h2>
-          </div>
-          <div style="display:flex;align-items:center;gap:10px;">
-            <span class="tag tag-mint" id="reviewsCountTag">Verified Voices</span>
-            <button type="button" class="btn btn-sm" id="writeReviewBtn">Write Verified Review</button>
-          </div>
-        </div>
-        <div class="reviews-grid" id="reviewsGrid"></div>
-      </div>
+    <!-- PAGE 5: BAG (Full Page) -->
+    <section class="page-view" id="view-bag" data-page="bag" hidden>
+      <div class="container" id="bagPageContainer"></div>
     </section>
-    </div>
 
-    <!-- PAGE: BAG -->
-    <div class="page" data-page="bag" hidden>
-      <section class="section page-section">
-        <div class="container">
-          <div class="page-head">
-            <div>
-              <div class="section-kicker">Checkout</div>
-              <h1 class="page-title">Your Bag</h1>
-            </div>
-            <a href="#books" class="btn btn-sm btn-ghost" data-nav-view="books">← Keep browsing</a>
-          </div>
-          <div id="bagPageBody"></div>
-          <div id="bagPageFoot" class="page-foot"></div>
-        </div>
-      </section>
-    </div>
+    <!-- PAGE 6: LIBRARY (Full Page) -->
+    <section class="page-view" id="view-library" data-page="library" hidden>
+      <div class="container" id="libraryPageContainer"></div>
+    </section>
 
-    <!-- PAGE: LIBRARY -->
-    <div class="page" data-page="library" hidden>
-      <section class="section page-section">
-        <div class="container">
-          <div class="page-head">
-            <div>
-              <div class="section-kicker">Your Shelf</div>
-              <h1 class="page-title">My Library</h1>
-            </div>
-            <a href="#books" class="btn btn-sm btn-ghost" data-nav-view="books">← Browse books</a>
-          </div>
-          <div id="libraryPageBody"></div>
-        </div>
-      </section>
-    </div>
+    <!-- PAGE 7: SAVED BOOKS (Full Page) -->
+    <section class="page-view" id="view-saved" data-page="saved" hidden>
+      <div class="container" id="savedPageContainer"></div>
+    </section>
 
-    <!-- PAGE: SAVED BOOKS -->
-    <div class="page" data-page="wishlist" hidden>
-      <section class="section page-section">
-        <div class="container">
-          <div class="page-head">
-            <div>
-              <div class="section-kicker">Saved</div>
-              <h1 class="page-title">Saved Books</h1>
-            </div>
-            <a href="#books" class="btn btn-sm btn-ghost" data-nav-view="books">← Browse books</a>
-          </div>
-          <div id="wishlistPageBody"></div>
-        </div>
-      </section>
-    </div>
-
-    <!-- PAGE: SETTINGS -->
-    <div class="page" data-page="settings" hidden>
-      <section class="section page-section">
-        <div class="container">
-          <div class="page-head">
-            <div>
-              <div class="section-kicker">Preferences</div>
-              <h1 class="page-title">Settings</h1>
-            </div>
-            <a href="#home" class="btn btn-sm btn-ghost" data-nav-view="home">← Back home</a>
-          </div>
-          <div id="settingsPageBody"></div>
-        </div>
-      </section>
-    </div>
+    <!-- PAGE 8: SETTINGS (Full Page) -->
+    <section class="page-view" id="view-settings" data-page="settings" hidden>
+      <div class="container" id="settingsPageContainer"></div>
+    </section>
   </main>
 
   <!-- Footer -->
@@ -291,7 +269,7 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <h3 style="font-size:20px;">Hatke E-books</h3>
+          <h3 id="footerBrand" style="font-size:20px;">Hatke E-books</h3>
           <p style="font-size:13.5px;color:var(--ink-muted);margin-top:6px;max-width:44ch;">
             Independent student-friendly e-books, comics &amp; focused playbooks — coding zines, 30-day sprint trackers and desi campus comics in English &amp; Hindi.
           </p>
@@ -302,10 +280,10 @@
         <div>
           <h4 style="font-size:14px;">Quick Jump</h4>
           <ul class="footer-list">
-            <li><a href="#books" data-nav-view="books">Browse Books</a></li>
-            <li><a href="#collections" data-nav-view="collections">Collections</a></li>
-            <li><a href="#offers" data-nav-view="offers">Offers &amp; Coupons</a></li>
-            <li><a href="#library" data-nav-view="library">My Library</a></li>
+            <li><a href="#books" data-route-link="books">Browse Books</a></li>
+            <li><a href="#collections" data-route-link="collections">Collections</a></li>
+            <li><a href="#offers" data-route-link="offers">Offers &amp; Coupons</a></li>
+            <li><a href="#library" data-route-link="library">My Library</a></li>
             <li><a href="reader.html?book=htk-dsa-chai&mode=sample">Sample Browser Reader</a></li>
           </ul>
         </div>
@@ -319,7 +297,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 Hatke E-books • Student Indie Press</span>
+        <span>© 2026 <span id="footerCopyrightBrand">Hatke E-books</span> • Student Indie Press</span>
         <span>Made in India • English &amp; Hindi editions</span>
       </div>
     </div>
@@ -336,7 +314,7 @@
     </div>
   </div>
 
-  <!-- Checkout Modal -->
+  <!-- 3-Step UPI Checkout Modal -->
   <div class="overlay-backdrop" id="checkoutOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
     <div class="modal-panel">
       <div class="panel-head">
@@ -358,64 +336,70 @@
     </div>
   </div>
 
-  <!-- Crazy E-Book Style Bottom Taskbar -->
+  <!-- Bottom Taskbar (visible on all screen sizes) -->
   <nav class="hatke-bottom-nav" id="hatkeBottomNav" aria-label="Primary navigation">
-    <a href="#home" class="hatke-bn-item is-active" data-nav-view="home">
+    <a href="#home" class="hatke-bn-item is-active" data-route-link="home">
       <span aria-hidden="true" class="hatke-bn-ico">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
       </span>
       <span>Home</span>
     </a>
-    <a href="#books" class="hatke-bn-item" data-nav-view="books">
+    <a href="#books" class="hatke-bn-item" data-route-link="books">
       <span aria-hidden="true" class="hatke-bn-ico">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
       </span>
       <span>Books</span>
     </a>
-    <a href="#collections" class="hatke-bn-item" data-nav-view="collections">
+    <a href="#collections" class="hatke-bn-item" data-route-link="collections">
       <span aria-hidden="true" class="hatke-bn-ico">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="13" height="17" rx="2"/><path d="M8 7h5M20 7v13a1 1 0 0 1-1 1H7"/></svg>
       </span>
       <span>Collections</span>
     </a>
-    <a href="#offers" class="hatke-bn-item" data-nav-view="offers">
+    <a href="#offers" class="hatke-bn-item" data-route-link="offers">
       <span aria-hidden="true" class="hatke-bn-ico">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8 8a2 2 0 0 0 2.828 0l7.172-7.172a2 2 0 0 0 0-2.828z"/><circle cx="7.5" cy="7.5" r="1.5" fill="currentColor" stroke="none"/></svg>
       </span>
       <span>Offers</span>
     </a>
-    <button id="tbCartBtn" type="button" class="hatke-bn-item" data-nav-view="bag" aria-label="Open bag">
+    <a href="#bag" class="hatke-bn-item" data-route-link="bag" aria-label="Open bag">
       <span aria-hidden="true" class="hatke-bn-ico">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
       </span>
       <span>Bag (<span id="tbCartCount">0</span>)</span>
-    </button>
-    <button id="tbLibraryBtn" type="button" class="hatke-bn-item" data-nav-view="library" aria-label="Open My Library">
+    </a>
+    <a href="#library" class="hatke-bn-item" data-route-link="library" aria-label="Open My Library">
       <span aria-hidden="true" class="hatke-bn-ico">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
       </span>
       <span>Library</span>
-    </button>
-    <button id="tbAskBtn" type="button" class="hatke-bn-item" data-bn-action="ask" aria-label="Ask Hatke Bot">
+    </a>
+    <button id="tbAskBtn" type="button" class="hatke-bn-item" aria-label="Ask">
       <span aria-hidden="true" class="hatke-bn-ico">
         <img src="assets/bot-icon.png" alt="" width="20" height="20" class="bot-nav-ico" />
       </span>
       <span>Ask</span>
     </button>
-    <button id="tbSettingsBtn" type="button" class="hatke-bn-item" data-nav-view="settings" aria-label="Open settings">
+    <a href="#settings" class="hatke-bn-item" data-route-link="settings" aria-label="Open settings">
       <span aria-hidden="true" class="hatke-bn-ico">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
       </span>
       <span>Settings</span>
-    </button>
+    </a>
   </nav>
 
+  <!-- Ask Bot Floating Trigger & Panel -->
+  <button type="button" class="bot-fab" id="hatkeBotFab" aria-label="Ask">
+    <img src="assets/bot-icon.png" alt="" width="24" height="24" class="bot-fab-ico" />
+    Ask
+  </button>
 
   <section class="bot-panel" id="hatkeBotPanel" hidden aria-label="Ask Hatke Bot chat">
     <div class="bot-head">
-      <span class="bot-avatar" aria-hidden="true"><img src="assets/bot-icon.png" alt="" width="32" height="32" /></span>
+      <span class="bot-avatar" aria-hidden="true"><img src="assets/bot-icon.png" alt="" width="34" height="34" /></span>
       <span class="bot-head-text">
-        <strong>Ask</strong>
+        <strong>Hatke Bot</strong>
+        <span>Books, bundles &amp; order help</span>
       </span>
       <button type="button" class="btn btn-sm btn-ghost" id="hatkeBotClose" aria-label="Close chat">✕</button>
     </div>

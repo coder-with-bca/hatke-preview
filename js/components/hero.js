@@ -1,29 +1,45 @@
 // ============================================================================
-// HATKE E-BOOKS — INTERACTIVE HERO FEATURED DECK
+// HATKE E-BOOKS — HOME HERO & INTERACTIVE FEATURED DECK
 // ============================================================================
 
+import { HATKE_CONFIG } from '../config.js';
 import { formatInr } from '../services/pricing.js';
-import { addToCart, state } from '../services/store.js';
+import { addToCart, getActiveBooks, getBookRatingStats, state } from '../services/store.js';
 import { renderBookCoverSvg } from '../utils/cover-art.js';
 import { escapeHtml, formatLanguageLabel, showToast } from '../utils/dom.js';
 
-export function renderHeroDeck({ onOpenDetail, onOpenCart }) {
+export function renderHeroDeck({ onOpenDetail, onOpenBag, onBuyNow }) {
+  const titleEl = document.getElementById('heroTitleText');
+  if (titleEl) {
+    titleEl.textContent = state.settings.heroTitle || HATKE_CONFIG.heroTitle;
+  }
+
   const container = document.getElementById('heroDeckPanel');
   if (!container) return;
 
-  const featured = state.books.filter((b) => b.isFeatured);
-  const picks = featured.length > 0 ? featured.slice(0, 3) : state.books.slice(0, 3);
-  if (picks.length === 0) return;
+  const active = getActiveBooks();
+  const featuredId = state.settings.featuredBookId;
+  const primary = featuredId ? active.find((b) => String(b.id) === String(featuredId)) : null;
+  const others = active.filter((b) => b.isFeatured && (!primary || String(b.id) !== String(primary.id)));
+  const picks = [...(primary ? [primary] : []), ...others];
+  if (picks.length === 0) picks.push(...active.slice(0, 3));
+  const finalPicks = picks.slice(0, 3);
 
-  const activeIdx = Math.min(state.heroIndex, picks.length - 1);
-  const book = picks[activeIdx];
-  const inCart = state.cartIds.includes(book.id);
+  if (finalPicks.length === 0) {
+    container.innerHTML = `<div class="empty-state"><h3>No books available yet</h3></div>`;
+    return;
+  }
+
+  const activeIdx = Math.min(state.heroIndex, finalPicks.length - 1);
+  const book = finalPicks[activeIdx];
+  const inCart = state.cartIds.some((id) => String(id) === String(book.id));
+  const stats = getBookRatingStats(book.id);
 
   container.innerHTML = `
     <div class="deck-header">
-      <span class="tag tag-marigold">HATKE PICK #${activeIdx + 1}</span>
-      <div class="deck-tabs" role="tablist" aria-label="Featured ebooks">
-        ${picks
+      <span class="tag tag-marigold">HATKE FEATURED #${activeIdx + 1}</span>
+      <div class="deck-tabs" role="tablist" aria-label="Featured e-books">
+        ${finalPicks
           .map(
             (b, i) => `
           <button
@@ -32,6 +48,7 @@ export function renderHeroDeck({ onOpenDetail, onOpenCart }) {
             data-hero-tab="${i}"
             role="tab"
             aria-selected="${i === activeIdx}"
+            aria-label="Featured pick ${i + 1}: ${escapeHtml(b.title)}"
           >0${i + 1}</button>`
           )
           .join('')}
@@ -39,20 +56,20 @@ export function renderHeroDeck({ onOpenDetail, onOpenCart }) {
     </div>
 
     <div class="deck-stage">
-      <div class="deck-cover-wrap">
+      <button type="button" class="deck-cover-wrap" data-hero-detail="${escapeHtml(book.id)}" aria-label="Open ${escapeHtml(book.title)} details" style="padding:0;cursor:pointer;">
         ${renderBookCoverSvg(book)}
-      </div>
+      </button>
       <div class="deck-meta">
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <span class="tag tag-cobalt">${escapeHtml(formatLanguageLabel(book.language))}</span>
+          <span class="tag tag-accent-soft">${escapeHtml(formatLanguageLabel(book.language))}</span>
           <span class="tag">${book.pageCount || 32}p</span>
         </div>
         <h3 class="deck-title">${escapeHtml(book.title)}</h3>
-        <p class="deck-desc">${escapeHtml(book.subtitle)}</p>
+        <p class="deck-desc">${escapeHtml(book.subtitle || book.description)}</p>
         <div class="deck-price-line">
-          <span class="price-now">${formatInr(book.priceInr)}</span>
-          <span class="price-mrp">${formatInr(book.mrpInr)}</span>
-          <span class="tag tag-mint">★ ${book.rating || '4.9'}</span>
+          <span class="price-now">${book.free || Number(book.priceInr) <= 0 ? 'Free' : formatInr(book.priceInr)}</span>
+          ${Number(book.mrpInr) > Number(book.priceInr) ? `<span class="price-mrp">${formatInr(book.mrpInr)}</span>` : ''}
+          <span class="tag tag-mint">★ ${stats.rating} (${stats.reviewCount})</span>
         </div>
         <div class="deck-actions">
           <button type="button" class="btn btn-primary btn-sm" data-hero-add="${escapeHtml(book.id)}">
@@ -61,6 +78,9 @@ export function renderHeroDeck({ onOpenDetail, onOpenCart }) {
           <a class="btn btn-sm" href="reader.html?book=${encodeURIComponent(book.id)}&mode=sample">
             Free Sample
           </a>
+          <button type="button" class="btn btn-marigold btn-sm" data-hero-buy="${escapeHtml(book.id)}">
+            Buy Now
+          </button>
           <button type="button" class="btn btn-ghost btn-sm" data-hero-detail="${escapeHtml(book.id)}">
             Details
           </button>
@@ -72,21 +92,29 @@ export function renderHeroDeck({ onOpenDetail, onOpenCart }) {
   container.querySelectorAll('[data-hero-tab]').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.heroIndex = Number(btn.dataset.heroTab);
-      renderHeroDeck({ onOpenDetail, onOpenCart });
+      renderHeroDeck({ onOpenDetail, onOpenBag, onBuyNow });
+    });
+  });
+
+  container.querySelectorAll('[data-hero-buy]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const pick = finalPicks.find((b) => String(b.id) === String(btn.dataset.heroBuy));
+      if (pick) onBuyNow?.(pick);
     });
   });
 
   const addBtn = container.querySelector('[data-hero-add]');
   addBtn?.addEventListener('click', () => {
     const id = addBtn.dataset.heroAdd;
-    if (state.cartIds.includes(id)) {
-      onOpenCart();
+    if (state.cartIds.some((cid) => String(cid) === String(id))) {
+      onOpenBag?.();
       return;
     }
     addToCart(id);
     showToast(`Added "${book.title}" to your bag`, 'success');
   });
 
-  const detailBtn = container.querySelector('[data-hero-detail]');
-  detailBtn?.addEventListener('click', () => onOpenDetail(detailBtn.dataset.heroDetail));
+  container.querySelectorAll('[data-hero-detail]').forEach((btn) => {
+    btn.addEventListener('click', () => onOpenDetail(btn.dataset.heroDetail));
+  });
 }

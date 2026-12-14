@@ -7,10 +7,11 @@
   <title>Admin Portal | Hatke E-books</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles/tokens.css" />
   <link rel="stylesheet" href="styles/base.css" />
   <link rel="stylesheet" href="styles/storefront.css" />
+  <link rel="stylesheet" href="styles/extras.css" />
   <link rel="stylesheet" href="styles/admin.css" />
 </head>
 <body class="admin-shell">
@@ -18,48 +19,14 @@
     <div class="container admin-header-inner">
       <div style="display:flex;align-items:center;gap:12px;">
         <a class="btn btn-sm" href="index.html">← Storefront</a>
-        <div>
-          <strong style="font-family:var(--font-display);font-size:18px;">Hatke Admin Portal</strong>
-          <span class="tag tag-marigold" id="adminModeTag" style="margin-left:8px;">SANDBOX</span>
-        </div>
+        <strong style="font-family:var(--font-display);font-size:18px;">Hatke Admin Portal</strong>
       </div>
-      <div style="display:flex;gap:8px;">
-        <button type="button" class="btn btn-sm btn-ghost" id="adminThemeBtn">☾ Ink</button>
-        <button type="button" class="btn btn-sm btn-ghost" id="adminLogoutBtn">Sign Out</button>
-      </div>
+      <button type="button" class="btn btn-sm btn-ghost" id="adminThemeBtn">☾ Ink</button>
     </div>
   </header>
 
   <main class="container admin-main">
-    <section class="admin-panel" id="adminAuthCard" hidden style="max-width:440px;margin:40px auto;">
-      <h2 style="font-size:22px;margin-bottom:6px;">Admin Sign In</h2>
-      <p style="font-size:13.5px;color:var(--ink-muted);margin-bottom:16px;">
-        Sign in with your Supabase Admin email configured in <code>public.admin_users</code>.
-      </p>
-      <form id="adminLoginForm" style="display:flex;flex-direction:column;gap:12px;">
-        <div class="field-group">
-          <label class="field-label" for="adminEmailInput">Admin Email</label>
-          <input id="adminEmailInput" class="input-control" type="email" required />
-        </div>
-        <div class="field-group">
-          <label class="field-label" for="adminPasswordInput">Password</label>
-          <input id="adminPasswordInput" class="input-control" type="password" required />
-        </div>
-        <button type="submit" class="btn btn-primary">Sign In →</button>
-      </form>
-    </section>
-
-    <section id="adminWorkspace" hidden>
-      <div class="admin-stats" id="adminStats"></div>
-
-      <div class="admin-tabs" role="tablist">
-        <button type="button" class="filter-pill is-active" data-admin-tab="orders">Orders Queue</button>
-        <button type="button" class="filter-pill" data-admin-tab="catalog">Catalog &amp; Storage</button>
-        <button type="button" class="filter-pill" data-admin-tab="setup">Launch Placeholders</button>
-      </div>
-
-      <div class="admin-panel" id="adminPanel"></div>
-    </section>
+    <div class="admin-panel" id="adminStandaloneRoot"></div>
   </main>
 
   <script type="module" src="js/admin.js"></script>

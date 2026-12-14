@@ -6,12 +6,12 @@
 :root {
   /* Typography */
   --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: var(--font-sans-active, 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif);
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* Zine Paper Palette (Default Light Mode) */
-  --bg: #FAF6EE;
-  --bg-elevated: #FFFDF9;
+  --bg: var(--bg-custom, #FAF6EE);
+  --bg-elevated: var(--bg-elevated-custom, #FFFDF9);
   --bg-muted: #F1E9DA;
   --bg-tint: #FFF5E2;
 
@@ -20,14 +20,10 @@
   --ink-subtle: #786D62;
 
   /* Distinct Hatke Brand Accents */
-  --accent: #E23B1D;        /* Electric Vermilion (AA contrast w/ #fff) */
+  --accent: #E23B1D;        /* Electric Vermilion */
   --accent-hover: #C82E13;
   --accent-ink: #FFFFFF;
   --accent-soft: rgba(226, 59, 29, 0.11);
-
-  --cobalt: #E23B1D;        /* Hatke vermilion (legacy alias) */
-  --cobalt-ink: #FFFFFF;
-  --cobalt-soft: rgba(226, 59, 29, 0.11);
 
   --marigold: #FFD13B;      /* Haldi Sticker Highlight */
   --marigold-ink: #181412;
@@ -59,8 +55,8 @@
 
 html[data-theme='ink'] {
   /* Late-Night Hostel Study Palette (Dark Mode) */
-  --bg: #12100E;
-  --bg-elevated: #1C1815;
+  --bg: var(--bg-custom, #12100E);
+  --bg-elevated: var(--bg-elevated-custom, #1C1815);
   --bg-muted: #26201C;
   --bg-tint: #231C16;
 
@@ -72,10 +68,6 @@ html[data-theme='ink'] {
   --accent-hover: #FF7B60;
   --accent-ink: #12100E;
   --accent-soft: rgba(255, 98, 66, 0.16);
-
-  --cobalt: #FF6242;
-  --cobalt-ink: #12100E;
-  --cobalt-soft: rgba(255, 98, 66, 0.16);
 
   --marigold: #FFD859;
   --marigold-ink: #12100E;

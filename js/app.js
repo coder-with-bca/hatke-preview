@@ -1,30 +1,165 @@
 // ============================================================================
-// HATKE E-BOOKS — STOREFRONT ENTRYPOINT
+// HATKE E-BOOKS — HASH-ROUTED MULTI-PAGE STOREFRONT ENTRYPOINT
 // ============================================================================
 
-import { getPendingSetupItems, isPlaceholderValue } from './config.js';
+import { HATKE_CONFIG } from './config.js';
+import { openAdminPortalModal } from './components/admin-portal.js';
+import { renderBagPage, renderSavedPage } from './components/bag.js';
 import { renderBundleBanner, renderCatalog, renderCollections } from './components/catalog.js';
-import { renderHeroDeck } from './components/hero.js';
-import { renderOffers } from './components/offers.js';
 import { mountChatbot } from './components/chatbot.js';
-import { applyPrefs, playTap } from './services/prefs.js';
+import { renderHeroDeck } from './components/hero.js';
+import { fillLiveHeroMetrics, renderTrendingStrip, renderWhyCards } from './components/home-extras.js';
+import { renderLibraryPage } from './components/library.js';
 import {
   bindBackdropClicks,
   closeAllOverlays,
   openBookDetailModal,
-  openCartDrawer,
-  openLibraryModal,
-  renderCartContents,
-  renderLibraryPage,
-  renderSettingsPage,
-  renderWishlistPage
+  openCheckoutModal,
+  setModalNavigator
 } from './components/modals.js';
-import { currentView, initRouter, navigate } from './services/router.js';
+import { renderOffers } from './components/offers.js';
 import { openReviewModal, renderReviews } from './components/reviews.js';
-import { formatInr, calculateOrderTotals } from './services/pricing.js';
-import { applyTheme, getCartBooks, setFilter, state, subscribe, toggleTheme } from './services/store.js';
+import { renderSettingsPage } from './components/settings-page.js';
+import { applyPrefs, getPrefs, playTap, setPref } from './services/prefs.js';
+import { calculateOrderTotals, formatInr } from './services/pricing.js';
+import {
+  applyTheme,
+  getCartBooks,
+  recordSiteVisit,
+  setFilter,
+  state,
+  subscribe,
+  toggleTheme
+} from './services/store.js';
 import { loadStorefrontData } from './services/supabase-client.js';
 import { escapeHtml } from './utils/dom.js';
+
+const PAGES = {
+  home: {
+    title: 'Home',
+    desc: 'Offbeat student guides, comics & 30-day sprints — from ₹9.',
+    tag: 'HATKE STORE'
+  },
+  books: {
+    title: 'Books',
+    desc: 'Browse, search and filter the full Hatke shelf.',
+    tag: 'CATALOGUE'
+  },
+  collections: {
+    title: 'Collections',
+    desc: 'Curated shelves grouped by subject & mood.',
+    tag: 'SHELVES'
+  },
+  offers: {
+    title: 'Offers & Reviews',
+    desc: 'Pick-3 bundle savings, coupon codes & verified reader notes.',
+    tag: 'DEALS'
+  },
+  bag: {
+    title: 'Your Bag',
+    desc: 'Review selected e-books, apply coupons & pay directly by UPI.',
+    tag: 'CHECKOUT'
+  },
+  library: {
+    title: 'My Library',
+    desc: 'Read online, download unlocked editions & restore purchases.',
+    tag: 'MY BOOKS'
+  },
+  saved: {
+    title: 'Saved Books',
+    desc: 'Books you bookmarked for later.',
+    tag: 'WISHLIST'
+  },
+  settings: {
+    title: 'Settings',
+    desc: 'Themes, colours, typography, effects, sound & support.',
+    tag: 'PREFERENCES'
+  }
+};
+
+const HASH_ALIASES = {
+  '#home': 'home',
+  '#top': 'home',
+  '#books': 'books',
+  '#search': 'books',
+  '#catalogsection': 'books',
+  '#collections': 'collections',
+  '#collectionssection': 'collections',
+  '#offers': 'offers',
+  '#offerssection': 'offers',
+  '#deepoffer': 'offers',
+  '#bag': 'bag',
+  '#cart': 'bag',
+  '#library': 'library',
+  '#saved': 'saved',
+  '#wishlist': 'saved',
+  '#settings': 'settings'
+};
+
+let currentRoute = 'home';
+
+function resolveRouteFromHash(hash = location.hash) {
+  const clean = String(hash || '').toLowerCase().trim();
+  return HASH_ALIASES[clean] || 'home';
+}
+
+export function navigateTo(routeName, { push = true } = {}) {
+  const target = PAGES[routeName] ? routeName : 'home';
+  const changed = target !== currentRoute;
+  currentRoute = target;
+
+  document.documentElement.setAttribute('data-ce-view', target);
+
+  document.querySelectorAll('.page-view').forEach((sec) => {
+    sec.hidden = sec.dataset.page !== target;
+  });
+
+  // Page Title Bar
+  const meta = PAGES[target];
+  const titleHeading = document.getElementById('pageTitleHeading');
+  const titleDesc = document.getElementById('pageTitleDesc');
+  const routeTag = document.getElementById('pageRouteTag');
+  if (titleHeading) titleHeading.textContent = meta.title;
+  if (titleDesc) titleDesc.textContent = meta.desc;
+  if (routeTag) routeTag.textContent = meta.tag;
+
+  // Highlight active route in desktop top nav and bottom taskbar
+  document.querySelectorAll('[data-route-link]').forEach((el) => {
+    el.classList.toggle('is-active', el.dataset.routeLink === target);
+  });
+
+  // Update URL & browser history
+  const nextHash = `#${target}`;
+  if (push && location.hash.toLowerCase() !== nextHash) {
+    try {
+      history.pushState({ hatkeRoute: target }, '', nextHash);
+    } catch {
+      location.hash = nextHash;
+    }
+  } else if (!location.hash) {
+    try {
+      history.replaceState({ hatkeRoute: target }, '', nextHash);
+    } catch {
+      // Ignore
+    }
+  }
+
+  // Instant scroll to top so title bar & top of page are always visible
+  try {
+    const prevBehavior = document.documentElement.style.scrollBehavior;
+    document.documentElement.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    document.documentElement.style.scrollBehavior = prevBehavior;
+  } catch {
+    window.scrollTo(0, 0);
+  }
+
+  if (changed) {
+    recordSiteVisit(nextHash);
+  }
+
+  renderActiveRoute();
+}
 
 function syncNavCounters() {
   const cartBooks = getCartBooks();
@@ -46,66 +181,149 @@ function syncNavCounters() {
   }
   if (themeBtn) {
     themeBtn.textContent = state.theme === 'ink' ? '☀ Paper' : '☾ Ink';
-    themeBtn.setAttribute('aria-label', state.theme === 'ink' ? 'Switch to Paper Light mode' : 'Switch to Ink Dark mode');
+    themeBtn.setAttribute(
+      'aria-label',
+      state.theme === 'ink' ? 'Switch to Paper Light mode' : 'Switch to Ink Dark mode'
+    );
   }
 }
 
-function renderDynamicPlaceholders() {
+function syncBusinessSettings() {
+  const s = state.settings;
+  const headerBrand = document.getElementById('headerBrandName');
+  const footerBrand = document.getElementById('footerBrand');
+  const footerCopyBrand = document.getElementById('footerCopyrightBrand');
   const creatorsEl = document.getElementById('footerCreators');
   const emailEl = document.getElementById('footerEmail');
   const tgEl = document.getElementById('footerTelegram');
   const igEl = document.getElementById('footerInstagram');
-  const stripEl = document.getElementById('placeholderNoticeStrip');
+  const ribbon = document.getElementById('promoRibbon');
 
-  if (creatorsEl) creatorsEl.textContent = state.settings.creators;
-  if (emailEl) emailEl.textContent = state.settings.supportEmail;
-  if (tgEl) tgEl.textContent = state.settings.telegramSupport;
-  if (igEl) igEl.textContent = state.settings.instagramHandle;
+  const brand = s.brandName || HATKE_CONFIG.brandName;
+  if (headerBrand) headerBrand.textContent = brand.toLowerCase();
+  if (footerBrand) footerBrand.textContent = brand;
+  if (footerCopyBrand) footerCopyBrand.textContent = brand;
+  if (creatorsEl) creatorsEl.textContent = s.creators || HATKE_CONFIG.creators;
 
-  if (stripEl) {
-    stripEl.hidden = true;
-    stripEl.innerHTML = '';
+  if (emailEl) {
+    const email = s.supportEmail || HATKE_CONFIG.supportEmail;
+    emailEl.textContent = email;
+    emailEl.setAttribute('href', `mailto:${email}`);
+  }
+  if (tgEl) {
+    tgEl.textContent = s.telegramSupport || HATKE_CONFIG.telegramSupport;
+    tgEl.setAttribute('href', s.telegramLink || HATKE_CONFIG.telegramLink);
+  }
+  if (igEl) {
+    igEl.textContent = s.instagramHandle || HATKE_CONFIG.instagramHandle;
+    igEl.setAttribute('href', s.instagramLink || HATKE_CONFIG.instagramLink);
+  }
+  if (ribbon) {
+    const enabled = s.themeSettings?.festiveRibbon?.enabled !== false;
+    ribbon.hidden = !enabled;
+  }
+}
+
+function renderActiveRoute() {
+  const callbacks = {
+    onOpenDetail: openBookDetailModal,
+    onOpenBag: () => navigateTo('bag'),
+    onBrowseBooks: () => navigateTo('books'),
+    onOpenCheckout: (opts) => openCheckoutModal(opts),
+    onBuyNow: (book) => openCheckoutModal({ books: [book], fromBag: false }),
+    onOpenPayment: (opts) => openCheckoutModal(opts),
+    onOpenReview: (opts) => openReviewModal(opts)
+  };
+
+  if (currentRoute === 'home') {
+    renderHeroDeck(callbacks);
+    renderTrendingStrip(callbacks);
+    renderWhyCards();
+    fillLiveHeroMetrics();
+  } else if (currentRoute === 'books') {
+    renderCatalog(callbacks);
+  } else if (currentRoute === 'collections') {
+    renderCollections(callbacks);
+  } else if (currentRoute === 'offers') {
+    renderBundleBanner(callbacks);
+    renderOffers(callbacks);
+    renderReviews();
+  } else if (currentRoute === 'bag') {
+    renderBagPage(callbacks);
+  } else if (currentRoute === 'library') {
+    renderLibraryPage(callbacks);
+  } else if (currentRoute === 'saved') {
+    renderSavedPage(callbacks);
+  } else if (currentRoute === 'settings') {
+    renderSettingsPage();
   }
 }
 
 function renderAll() {
-  const callbacks = {
-    onOpenDetail: openBookDetailModal,
-    onOpenCart: openCartDrawer
-  };
-  renderHeroDeck(callbacks);
-  renderCollections();
-  renderBundleBanner({ onOpenCart: openCartDrawer });
-  renderCatalog(callbacks);
-  renderOffers({ onOpenCart: openCartDrawer });
-  renderReviews();
   syncNavCounters();
-  renderDynamicPlaceholders();
+  syncBusinessSettings();
+  renderActiveRoute();
+}
+
+function setupPwaInstall() {
+  let deferredPrompt = null;
+  const banner = document.getElementById('pwaInstallBanner');
+  const btn = document.getElementById('pwaInstallBtn');
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (banner) banner.hidden = false;
+  });
+
+  btn?.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice.catch(() => null);
+    deferredPrompt = null;
+    if (banner) banner.hidden = true;
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    if (banner) banner.hidden = true;
+  });
 }
 
 async function init() {
-  applyTheme(state.theme);
+  applyTheme(state.theme, false);
+  applyPrefs();
   bindBackdropClicks();
+  setModalNavigator((r) => navigateTo(r));
 
-  // Pages: one screen per route, with its own URL hash and back-button support.
-  initRouter();
-  window.addEventListener('hatke:view', (event) => {
-    const view = event.detail.view;
-    if (view === 'bag') renderCartContents();
-    if (view === 'library') renderLibraryPage();
-    if (view === 'settings') renderSettingsPage();
-    if (view === 'wishlist') renderWishlistPage();
+  document.getElementById('themeToggleBtn')?.addEventListener('click', () => {
+    toggleTheme();
+    setPref('bgTone', getPrefs().bgTone);
   });
 
-  // Header & utility triggers
-  document.getElementById('themeToggleBtn')?.addEventListener('click', toggleTheme);
   document.getElementById('writeReviewBtn')?.addEventListener('click', () => openReviewModal());
+  document.getElementById('closeReviewModalBtn')?.addEventListener('click', () => {
+    const revOverlay = document.getElementById('reviewOverlay');
+    if (revOverlay) revOverlay.hidden = true;
+  });
 
-  // Ask Hatke Bot (button, nav item and any [data-open-bot] trigger)
-  mountChatbot();
-  applyPrefs();
+  // Intercept route links for instant hash switching & browser history
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[data-route-link]');
+    if (!link) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    navigateTo(link.dataset.routeLink);
+  });
 
-  // Triple-tap the Hatke logo to open the admin portal, exactly like the Crazy E-book store.
+  window.addEventListener('popstate', () => {
+    navigateTo(resolveRouteFromHash(location.hash), { push: false });
+  });
+  window.addEventListener('hashchange', () => {
+    navigateTo(resolveRouteFromHash(location.hash), { push: false });
+  });
+
+  // Triple-tap the Hatke logo to open the hidden Admin Portal
   const brandLink = document.querySelector('.brand-link');
   if (brandLink) {
     let taps = 0;
@@ -116,7 +334,7 @@ async function init() {
       if (taps >= 3) {
         taps = 0;
         event.preventDefault();
-        window.location.href = 'admin.html';
+        openAdminPortalModal();
         return;
       }
       tapTimer = setTimeout(() => {
@@ -125,18 +343,18 @@ async function init() {
     });
   }
 
-  // Soft paper tap when sound is enabled in Settings.
-  document.addEventListener('click', (event) => {
-    if (event.target.closest('button, .btn, .filter-pill, .seg-btn, .swatch, .hatke-bn-item, .bot-chip')) {
-      playTap();
-    }
-  }, { passive: true });
-  document.getElementById('closeReviewModalBtn')?.addEventListener('click', () => {
-    const revOverlay = document.getElementById('reviewOverlay');
-    if (revOverlay) revOverlay.hidden = true;
-  });
+  // Tap sound when enabled in Settings
+  document.addEventListener(
+    'click',
+    (event) => {
+      if (event.target.closest('button, .btn, .filter-pill, .seg-btn, .swatch, .hatke-bn-item, .bot-chip')) {
+        playTap();
+      }
+    },
+    { passive: true }
+  );
 
-  // Search & Sort controls
+  // Search & Sort controls on Books page
   const searchInput = document.getElementById('catalogSearchInput');
   searchInput?.addEventListener('input', (e) => {
     setFilter({ search: e.target.value || '' });
@@ -146,11 +364,17 @@ async function init() {
     setFilter({ sort: e.target.value });
   });
 
-  // Keyboard "/" shortcut focuses catalog search
+  // Keyboard "/" shortcut focuses catalog search (switches to Books if needed)
   window.addEventListener('keydown', (e) => {
-    if (e.key === '/' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
+    if (
+      e.key === '/' &&
+      document.activeElement?.tagName !== 'INPUT' &&
+      document.activeElement?.tagName !== 'TEXTAREA' &&
+      document.activeElement?.tagName !== 'SELECT'
+    ) {
       e.preventDefault();
-      searchInput?.focus();
+      if (currentRoute !== 'books') navigateTo('books');
+      setTimeout(() => searchInput?.focus(), 40);
     }
   });
 
@@ -159,52 +383,59 @@ async function init() {
     openReviewModal(e.detail || {});
   });
 
+  mountChatbot({ onNavigate: (r) => navigateTo(r) });
+  setupPwaInstall();
+
   subscribe((_st, reason) => {
     if (reason === 'theme') {
       syncNavCounters();
+      applyPrefs();
+      if (currentRoute === 'settings') renderSettingsPage();
       return;
     }
     renderAll();
-    if (currentView() === 'bag') renderCartContents();
-    if (currentView() === 'wishlist') renderWishlistPage();
-    if (currentView() === 'library') renderLibraryPage();
   });
 
   await loadStorefrontData();
-  renderAll();
 
-  // Render whichever page the URL asked for (router already picked it).
-  const startView = currentView();
-  if (startView === 'bag') renderCartContents();
-  if (startView === 'library') renderLibraryPage();
-  if (startView === 'settings') renderSettingsPage();
-  if (startView === 'wishlist') renderWishlistPage();
+  const initialRoute = resolveRouteFromHash(location.hash);
+  navigateTo(initialRoute, { push: false });
+  recordSiteVisit(`#${initialRoute}`);
+  syncNavCounters();
+  syncBusinessSettings();
 
-  if (new URLSearchParams(location.search).get('bot') === '1') {
+  const urlParams = new URLSearchParams(location.search);
+  const bookParam = urlParams.get('book');
+  if (bookParam) {
+    openBookDetailModal(bookParam);
+  }
+  if (urlParams.get('bot') === '1') {
     window.dispatchEvent(new CustomEvent('hatke:open-bot'));
   }
 }
 
-// PWA: register the offline shell and keep the browser chrome colour in sync.
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => {
-      /* offline shell is a bonus, never a blocker */
-    });
+    navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => undefined);
   });
 }
 
 function syncThemeColor() {
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', document.documentElement.dataset.theme === 'ink' ? '#12100E' : '#FAF6EE');
+  if (meta) {
+    meta.setAttribute('content', document.documentElement.dataset.theme === 'ink' ? '#12100E' : '#FAF6EE');
+  }
 }
 syncThemeColor();
-new MutationObserver(syncThemeColor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+new MutationObserver(syncThemeColor).observe(document.documentElement, {
+  attributes: true,
+  attributeFilter: ['data-theme']
+});
 
 init().catch((err) => {
   console.error('Failed to boot Hatke E-books storefront:', err);
-  const grid = document.getElementById('bookGrid');
-  if (grid) {
-    grid.innerHTML = `<div class="empty-state"><h3>Startup Error</h3><p>${escapeHtml(err.message)}</p></div>`;
+  const main = document.getElementById('appMain');
+  if (main) {
+    main.innerHTML = `<div class="container" style="padding:36px 20px;"><div class="empty-state"><h3>Startup Error</h3><p>${escapeHtml(err.message)}</p></div></div>`;
   }
 });
