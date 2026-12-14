@@ -102,8 +102,8 @@ html,body,.cecb-panel,.cecb-msgs,.cecb-chips,.ce-bn-item,.ce-bottom-nav{touch-ac
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Nunito:wght@400;700;800&family=Quicksand:wght@500;700&family=Merriweather:wght@400;700;900&family=Caveat:wght@600;700&family=Noto+Color+Emoji&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Nunito:wght@400;700;800&family=Quicksand:wght@500;700&family=Merriweather:wght@400;700;900&family=Caveat:wght@600;700&family=Noto+Color+Emoji&display=swap" rel="stylesheet" /></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Nunito:wght@400;700;800&family=Quicksand:wght@500;700&family=Merriweather:wght@400;700;900&family=Caveat:wght@600;700&family=Baloo+2:wght@700;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Nunito:wght@400;700;800&family=Quicksand:wght@500;700&family=Merriweather:wght@400;700;900&family=Caveat:wght@600;700&family=Baloo+2:wght@700;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet" /></noscript>
   <title>BookyFy | Student ebooks from ₹9: coding, comics and self-improvement</title>
 
   <!-- Tailwind CSS CDN -->
@@ -4388,14 +4388,65 @@ html[data-theme="dark"]{--ac-lt:var(--pal-primary,#1B3C8C);--ac-lt-rgb:var(--pal
 .ce-ps-tri .ce-ps-dot{width:13px;height:13px;border-width:1px;border-color:rgba(0,0,0,.15)}
 </style>
 <style id="ce-brand-lockup">
-.ce-brand-lockup{display:flex;align-items:center;gap:8px;min-height:56px;line-height:0}
-.ce-brand-img{height:56px;width:auto;max-width:100%;display:block}
-.ce-brand-dark{display:none}
-html[data-theme="dark"] .ce-brand-light{display:none}
-html[data-theme="dark"] .ce-brand-dark{display:block}
-.ce-footer-lockup{display:flex;align-items:center;gap:10px;line-height:0}
-.ce-footer-lockup img{height:34px;width:auto;display:block}
-@media (max-width:640px){.ce-brand-img{height:44px}.ce-brand-lockup{min-height:44px}.ce-footer-lockup img{height:30px}}
+/* v301: header = small sticker mark + plain Baloo wordmark. Full sticker lockup is only for large surfaces (share card, banner). */
+.ce-brand-lockup{display:flex;align-items:center;gap:9px;min-height:44px;line-height:1}
+.ce-brand-mark{height:34px;width:34px;flex:none;display:block;object-fit:contain}
+.ce-brand-word{font-family:"Baloo 2","Poppins",system-ui,sans-serif;font-weight:800;font-size:22px;letter-spacing:-.01em;color:#0B1E45;white-space:nowrap;text-transform:none;text-shadow:none}
+html[data-theme="dark"] .ce-brand-word{color:#FBF3E4}
+.ce-footer-lockup{display:flex;align-items:center;gap:8px;line-height:1}
+.ce-footer-mark{height:26px;width:26px;flex:none;display:block;object-fit:contain}
+.ce-footer-word{font-family:"Baloo 2","Poppins",system-ui,sans-serif;font-weight:800;font-size:18px;letter-spacing:-.01em;color:#FBF3E4;text-transform:none;text-shadow:none}
+@media (max-width:640px){.ce-brand-mark{height:30px;width:30px}.ce-brand-word{font-size:20px}.ce-brand-lockup{min-height:40px}.ce-footer-mark{height:24px;width:24px}.ce-footer-word{font-size:17px}}
+</style>
+<style id="ceBentoHero">
+/* v300: Home first screen = warm paper, one promise line, cover-wall bento. Marquee + stat cards retired. */
+#ceMarquee,#ceHeroArt,.ce-stats,.hero-intro .ce-type{display:none !important}
+#heroSection{background:radial-gradient(120% 100% at 88% -20%, rgb(var(--ac-rgb,27,60,140),.10) 0%, rgba(0,0,0,0) 60%), linear-gradient(180deg,#FBF5E9 0%,#FFFCF5 70%,#FFFDF8 100%) !important;transition:none}
+html[data-theme="dark"] #heroSection{background:radial-gradient(120% 100% at 88% -20%, rgb(var(--ac-rgb,27,60,140),.35) 0%, rgba(0,0,0,0) 60%), linear-gradient(180deg,#0A1220 0%,#0B1524 100%) !important}
+.ce-promise{margin-top:8px;max-width:34rem;font-size:15px;line-height:1.55;font-weight:700;color:#3F3A32}
+.ce-promise b{color:var(--pal-primary,#1B3C8C);font-weight:900}
+html[data-theme="dark"] .ce-promise{color:#D8DEE9}
+html[data-theme="dark"] .ce-promise b{color:#fff}
+.ce-cta{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:13px 22px;border-radius:14px;background:var(--pal-primary,#1B3C8C);color:#fff;font-size:14px;font-weight:800;letter-spacing:.01em;box-shadow:0 8px 20px rgb(var(--pal-dark-rgb,11,30,69),.18);transition:transform .18s cubic-bezier(.2,.8,.25,1),box-shadow .18s cubic-bezier(.2,.8,.25,1)}
+.ce-cta:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgb(var(--pal-dark-rgb,11,30,69),.24)}
+.ce-cta:active{transform:translateY(0)}
+
+.ce-bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px;align-items:start}
+.ce-bento-main{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:14px;align-items:center}
+.ce-bento-tile,.ce-bento-main{position:relative;text-align:left;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit}
+.ce-bento-tile{display:flex;flex-direction:column;gap:8px;transition:transform .2s cubic-bezier(.2,.8,.25,1)}
+.ce-bento-shot{position:relative;width:100%;aspect-ratio:3/4;overflow:hidden;border-radius:14px;background:linear-gradient(160deg,var(--pal-dark,#0B1E45),var(--pal-primary,#1B3C8C));box-shadow:0 10px 22px rgba(45,35,20,.16),0 1px 0 rgba(255,255,255,.5) inset}
+.ce-bento-shot img{display:block;width:100%;height:100%;object-fit:cover}
+.ce-bento-main .ce-bento-shot{aspect-ratio:3/4;border-radius:18px;box-shadow:0 18px 38px rgba(45,35,20,.22)}
+.ce-bento-name{font-size:13px;font-weight:800;line-height:1.3;color:#241F17;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ce-bento-main .ce-bento-name{font-size:19px;line-height:1.25;-webkit-line-clamp:3}
+.ce-bento-tag{display:inline-block;padding:3px 8px;border-radius:999px;background:rgb(var(--ac-rgb,27,60,140),.12);color:var(--pal-primary,#1B3C8C);font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.ce-bento-sub{margin-top:6px;font-size:12.5px;line-height:1.5;font-weight:600;color:#6B6355}
+.ce-bento-main .ce-bento-sub{font-size:13px}
+.ce-bento-row{display:flex;align-items:center;gap:10px;margin-top:auto}
+.ce-bento-price{font-size:15px;font-weight:900;color:#241F17;font-variant-numeric:tabular-nums}
+.ce-bento-main .ce-bento-price{font-size:22px}
+.ce-bento-price s{margin-left:4px;font-size:11px;font-weight:700;color:#8C8375}
+.ce-bento-buy{padding:7px 12px;border-radius:10px;background:var(--pal-primary,#1B3C8C);color:#fff;font-size:11.5px;font-weight:900;letter-spacing:.02em}
+.ce-bento-main .ce-bento-buy{padding:10px 16px;border-radius:12px;font-size:13px}
+html[data-theme="dark"] .ce-bento-name,html[data-theme="dark"] .ce-bento-price{color:#F2F5FA}
+html[data-theme="dark"] .ce-bento-sub{color:#9FB0C6}
+html[data-theme="dark"] .ce-bento-shot{box-shadow:0 12px 26px rgba(0,0,0,.45)}
+html:not([data-anim="off"]) .ce-bento-tile:hover{transform:translateY(-4px) rotate(-1.4deg)}
+html:not([data-anim="off"]) .ce-bento-main:hover{transform:translateY(-3px)}
+.ce-bento-main{transition:transform .2s cubic-bezier(.2,.8,.25,1)}
+html:not([data-anim="off"]) .ce-bento-tile:hover .ce-bento-shot{box-shadow:0 16px 30px rgba(45,35,20,.22)}
+@media (min-width:900px){
+  .ce-bento{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
+  .ce-bento-main{grid-column:span 2;grid-row:span 2;grid-template-columns:1fr;gap:12px;align-items:start}
+  .ce-bento-main .ce-bento-shot{aspect-ratio:3/4;max-height:360px}
+  .ce-bento-main .ce-bento-name{font-size:22px}
+  .ce-bento-main .ce-bento-sub{font-size:13.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ce-bento-tile,.ce-bento-main,.ce-cta{transition:none !important}
+  html:not([data-anim="off"]) .ce-bento-tile:hover,html:not([data-anim="off"]) .ce-bento-main:hover{transform:none}
+}
 </style>
 </head>
 
@@ -4418,8 +4469,8 @@ html[data-theme="dark"] .ce-brand-dark{display:block}
     <div class="ce-banner-inner mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="ce-banner-copy">
         <div id="siteBrand" class="ce-banner-title ce-brand-lockup">
-          <img id="siteBrandLogo" class="ce-brand-img ce-brand-light" src="uploads/images/lockup-light.png" alt="BookyFy" height="56" fetchpriority="high" decoding="async" />
-          <img class="ce-brand-img ce-brand-dark" src="uploads/images/lockup-dark.png" alt="" aria-hidden="true" height="44" decoding="async" />
+          <img id="siteBrandLogo" class="ce-brand-mark" src="uploads/images/mark-1024.png" alt="" width="34" height="34" fetchpriority="high" decoding="async" />
+          <span class="ce-brand-word">BookyFy</span>
         </div>
         <div class="ce-banner-details">
           <div class="ce-banner-tag">Ebooks for Students - from just &#8377;9</div>
@@ -4460,11 +4511,12 @@ html[data-theme="dark"] .ce-brand-dark{display:block}
       <div class="relative mx-auto max-w-7xl px-4 pb-4 pt-6 sm:px-6 lg:px-8">
         <div class="hero-intro reveal">
           <p class="text-[11px] font-black uppercase tracking-[0.2em] opacity-60">Original ebooks by Akki &amp; Aadi</p>
-          <h1 class="mt-1 text-2xl font-black tracking-tight sm:text-3xl">Ebooks made for students.</h1>
+          <h1 class="mt-1 text-2xl font-black tracking-tight sm:text-4xl">Ebooks made for students.</h1>
           <p class="ce-type" aria-label="Coding. Comics. Self-improvement."><span class="ce-type-ghost" aria-hidden="true">Coding. Comics. Self-improvement.</span><span class="ce-type-live" aria-hidden="true"></span></p>
-          <p class="mt-2 max-w-xl text-sm font-semibold opacity-70">Coding guides, comics and self-improvement books in Hindi &amp; English - from just <span class="ce-glow9">&#8377;9</span>. Read a free sample before you buy.</p>
-          <a href="#books" class="mt-4 inline-block rounded-xl bg-amber-400 px-6 py-3 text-sm font-extrabold text-slate-950">Browse books</a>
+          <p class="ce-promise">Student ebooks from <b>&#8377;9</b>. Instant PDF download. Pay by UPI.</p>
+          <a href="#books" class="ce-cta">Browse books</a>
         </div>
+        <div id="ceBento" class="ce-bento" aria-label="Featured books"></div>
         <div id="ceHeroArt" aria-hidden="true"></div>
         <div id="ceMarquee" class="ce-mqb" aria-hidden="true"><div class="ce-mqb-track"></div></div>
 
@@ -5267,7 +5319,7 @@ html[data-theme="dark"] .ce-brand-dark{display:block}
     <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
       <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <div id="footerBrand" class="ce-footer-lockup"><img src="uploads/images/lockup-dark.png" alt="BookyFy" height="34" loading="lazy" decoding="async" /></div>
+          <div id="footerBrand" class="ce-footer-lockup"><img class="ce-footer-mark" src="uploads/images/mark-1024.png" alt="" width="26" height="26" loading="lazy" decoding="async" /><span class="ce-footer-word">BookyFy</span></div>
           <p class="mt-2 text-xs leading-5 text-slate-400">Digital learning material for students and curious learners.</p>
           <p class="mt-2 text-xs leading-5 text-slate-400">BookyFy sells original ebooks written by Akki &amp; Aadi: DSA and Python debugging zines, Git and Linux guides, 30-day placement plans, campus comics and focus playbooks, in English and Hindi, starting at Rs 9. Pay by UPI and the ebook unlocks on this website after the payment is verified.</p>
           <p id="footerCreators" class="mt-2 text-xs font-semibold text-slate-500">by Akki &amp; Aadi</p>
@@ -11643,6 +11695,52 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
     paint();
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',wire); else wire();
+})();
+</script>
+<script id="ceBentoRender">
+(function(){
+  var PICK=[{id:"htk-dsa-chai",tag:"Bestseller",sub:"30 days of DSA, one chai break at a time. English + Hindi editions."},
+            {id:"htk-placement-30",tag:"Placement",sub:"Interview prep in 30 days."},
+            {id:"htk-babu-comic",tag:"Comic",sub:"Campus life, honestly."},
+            {id:"htk-focus-en",tag:"Focus",sub:"Beat the scroll."},
+            {id:"htk-git-linux",tag:"Tools",sub:"Git and Linux, no fluff."}];
+  function esc(t){ return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function money(n){ return "\u20B9" + Number(n||0); }
+  function render(){
+    var root=document.getElementById("ceBento"); if(!root) return;
+    if(typeof STORE==="undefined" || !STORE || !Array.isArray(STORE.books) || !STORE.books.length) return;
+    var byId={}; STORE.books.forEach(function(b){ if(b&&b.id) byId[String(b.id)]=b; });
+    var picks=[]; PICK.forEach(function(p){ if(byId[p.id]) picks.push({b:byId[p.id],tag:p.tag,sub:p.sub}); });
+    if(!picks.length) return;
+    var main=picks[0], rest=picks.slice(1,5);
+    var cv=(typeof coverUrl==="function")?coverUrl:(function(x){return x;});
+    function shot(b){ var u=cv(String(b.coverImage||"")); return '<div class="ce-bento-shot">'+(u?'<img src="'+esc(u)+'" alt="'+esc(b.title)+' cover" loading="eager" decoding="async">':'<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:10px;color:#fff;font-weight:800;font-size:12px;text-align:center">'+esc(b.title)+'</div>')+'</div>'; }
+    function price(b){ var p=Number(b.price||0), m=Number(b.mrp||b.originalPrice||0);
+      return '<span class="ce-bento-price">'+money(p)+(m>p?'<s>'+money(m)+'</s>':'')+'</span>'; }
+    var html='<button type="button" class="ce-bento-main" data-book="'+esc(main.b.id)+'">'+shot(main.b)+
+      '<div><span class="ce-bento-tag">'+esc(main.tag)+'</span>'+
+      '<div class="ce-bento-name" style="margin-top:8px">'+esc(main.b.title)+'</div>'+
+      '<p class="ce-bento-sub">'+esc(main.sub)+'</p>'+
+      '<div class="ce-bento-row">'+price(main.b)+'<span class="ce-bento-buy">Buy now</span></div></div></button>';
+    rest.forEach(function(p){
+      html+='<button type="button" class="ce-bento-tile" data-book="'+esc(p.b.id)+'">'+shot(p.b)+
+        '<div class="ce-bento-name">'+esc(p.b.title)+'</div>'+
+        '<div class="ce-bento-row">'+price(p.b)+'<span class="ce-bento-buy">Buy</span></div></button>';
+    });
+    root.innerHTML=html;
+    root.querySelectorAll("[data-book]").forEach(function(el){
+      el.addEventListener("click",function(){
+        var id=el.getAttribute("data-book");
+        if(typeof openBookDetails==="function"){ try{ openBookDetails(id); return; }catch(e){} }
+        if(typeof scrollToCatalogue==="function") scrollToCatalogue();
+      });
+    });
+  }
+  window.ceRenderBento=render;
+  var orig=window.ceRenderCollectionFan;
+  window.ceRenderCollectionFan=function(){ if(orig) try{orig();}catch(e){} render(); };
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",render); else render();
+  var tries=0, t=setInterval(function(){ tries++; render(); if(tries>20 || (document.getElementById("ceBento")||{}).childElementCount) clearInterval(t); },700);
 })();
 </script>
 </body>
