@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0a1226">
+<meta name="theme-color" content="#0B1E45">
 <title>Read | Hatke E-Books</title>
-<script>try{var t=localStorage.getItem("crazyebook-theme-v1");if(t!=="dark"&&t!=="light"){var c=null;try{c=JSON.parse(localStorage.getItem("crazyebook-site-config-v1")||"null")}catch(e){}t=(c&&c.defaultTheme==="light")?"light":"dark"}document.documentElement.dataset.theme=t;var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.setAttribute("content",t==="dark"?"#070B12":"#EEF7F9")}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<script>try{var t=localStorage.getItem("crazyebook-theme-v1");if(t!=="dark"&&t!=="light"){var c=null;try{c=JSON.parse(localStorage.getItem("crazyebook-site-config-v1")||"null")}catch(e){}t=(c&&c.defaultTheme==="light")?"light":"dark"}document.documentElement.dataset.theme=t;var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.setAttribute("content",t==="dark"?"#0B1E45":"#FFFFFF")}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <style>
-:root{--ne-base:#070B12;--ne-surface:#0E1622;--ne-elevated:#131D2B;--ne-border:rgba(34,211,238,.18);--ne-border-strong:rgba(34,211,238,.44);--ne-border-subtle:rgba(148,163,184,.18);--ne-text:#E6EDF7;--ne-muted:#94A3B8;--ne-ink:#070B12;--ne-paper:#FFFFFF;--ne-primary:#22D3EE;--ne-amber:#F59E0B;--ne-r-md:12px;--ne-r-pill:9999px;--ne-sp-2:8px;--ne-sp-3:12px;--ne-sp-4:16px;--ne-shadow-sm:0 2px 8px rgba(7,11,18,.55),0 0 10px rgba(34,211,238,.08);--ne-shadow-md:0 8px 22px rgba(7,11,18,.65),0 0 16px rgba(34,211,238,.14);--ne-ring:0 0 0 2px var(--ne-base),0 0 0 4px var(--ne-primary);--ne-tap:44px;--bg:var(--ne-base);--bar:var(--ne-surface);--ink:var(--ne-text);--mut:var(--ne-muted);--ac:var(--ne-primary);--ln:var(--ne-border);--bl:var(--ne-border-strong);--pt:var(--ne-ink);--pill:var(--ne-elevated);--sp:var(--ne-border-subtle);--bt:var(--ne-text);--be:var(--ne-primary);color-scheme:dark}
-html[data-theme=light]{--bg:#eef7f9;--bar:#ffffff;--ink:#0f2a30;--mut:#4f6870;--ac:#0e7490;--ln:rgba(15,23,42,.1);--bl:rgba(15,23,42,.18);--pt:#ffffff;--pill:#ffffff;--sp:rgba(15,23,42,.14);--bt:#0f2a30;--be:#0e7c8a;color-scheme:light}
+:root{--ne-base:#0B1E45;--ne-surface:#0B1E45;--ne-elevated:#0B1E45;--ne-border:rgb(27, 60, 140,.18);--ne-border-strong:rgb(27, 60, 140,.44);--ne-border-subtle:rgba(148,163,184,.18);--ne-text:#E9EFFA;--ne-muted:#94A3B8;--ne-ink:#0B1E45;--ne-paper:#FFFFFF;--ne-primary:#1B3C8C;--ne-amber:#F26B21;--ne-r-md:12px;--ne-r-pill:9999px;--ne-sp-2:8px;--ne-sp-3:12px;--ne-sp-4:16px;--ne-shadow-sm:0 2px 8px rgb(11, 30, 69,.55),0 0 10px rgb(27, 60, 140,.08);--ne-shadow-md:0 8px 22px rgb(11, 30, 69,.65),0 0 16px rgb(27, 60, 140,.14);--ne-ring:0 0 0 2px var(--ne-base),0 0 0 4px var(--ne-primary);--ne-tap:44px;--bg:var(--ne-base);--bar:var(--ne-surface);--ink:var(--ne-text);--mut:var(--ne-muted);--ac:var(--ne-primary);--ln:var(--ne-border);--bl:var(--ne-border-strong);--pt:var(--ne-ink);--pill:var(--ne-elevated);--sp:var(--ne-border-subtle);--bt:var(--ne-text);--be:var(--ne-primary);color-scheme:dark}
+html[data-theme=light]{--bg:#FFFFFF;--bar:#ffffff;--ink:#0B1E45;--mut:#1B3C8C;--ac:#1B3C8C;--ln:rgb(11, 30, 69,.1);--bl:rgb(11, 30, 69,.18);--pt:#ffffff;--pill:#ffffff;--sp:rgb(11, 30, 69,.14);--bt:#0B1E45;--be:#1B3C8C;color-scheme:light}
 *{box-sizing:border-box}
 html{height:100%}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
@@ -118,7 +118,7 @@ function initSlider(divs){
   var id=(q.get("id")||"").replace(/[^A-Za-z0-9_-]/g,"");
   var title=(q.get("n")||"").slice(0,120);
   if(title){document.getElementById("ttl").textContent=title;document.title=title+" | Hatke E-Books";}
-  function applyTheme(){var t=localStorage.getItem("crazyebook-theme-v1");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;var mt=document.querySelector("meta[name=theme-color]");if(mt)mt.setAttribute("content",t==="dark"?"#0a1226":"#fdecea");}}
+  function applyTheme(){var t=localStorage.getItem("crazyebook-theme-v1");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;var mt=document.querySelector("meta[name=theme-color]");if(mt)mt.setAttribute("content",t==="dark"?"#0B1E45":"#fdecea");}}
   window.addEventListener("storage",function(e){if(e.key==="crazyebook-theme-v1")applyTheme();});
   var f=document.getElementById("f"),dl=document.getElementById("dl"),m=document.getElementById("m");
   document.getElementById("back").addEventListener("click",function(e){
@@ -171,5 +171,5 @@ function initSlider(divs){
   }).catch(function(){ m.innerHTML=""; useFrame(); });
 })();
 </script>
-<style id=ce-light-header>html[data-theme=light] header{background:#ffffff!important;border-bottom-color:rgba(15,23,42,.14)!important}html[data-theme=light] #dl{background:#0e7490!important;border-color:#0e7490!important;color:#ffffff!important}html[data-theme=light] #dl:hover{background:#0b5c73!important;border-color:#0b5c73!important;color:#ffffff!important}html[data-theme=light] header .btn:not(.pri){background:#ffffff!important;color:#0f2a30!important;border-color:rgba(15,23,42,.22)!important}html[data-theme=light] .brand b{color:#0f2a30!important}html[data-theme=light] .brand span{color:#4f6870!important}html[data-theme=light] .brand em{color:#0e7490!important}</style></body>
+<style id=ce-light-header>html[data-theme=light] header{background:#ffffff!important;border-bottom-color:rgb(11, 30, 69,.14)!important}html[data-theme=light] #dl{background:#1B3C8C!important;border-color:#1B3C8C!important;color:#ffffff!important}html[data-theme=light] #dl:hover{background:#0B1E45!important;border-color:#0B1E45!important;color:#ffffff!important}html[data-theme=light] header .btn:not(.pri){background:#ffffff!important;color:#0B1E45!important;border-color:rgb(11, 30, 69,.22)!important}html[data-theme=light] .brand b{color:#0B1E45!important}html[data-theme=light] .brand span{color:#1B3C8C!important}html[data-theme=light] .brand em{color:#1B3C8C!important}</style></body>
 </html>

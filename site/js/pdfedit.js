@@ -3,10 +3,10 @@
 (function () {
   "use strict";
   var CE = window.CEEdit = {};
-  var COLORS = ["#d93025", "#f57c00", "#fbc02d", "#1e9e4a", "#1a56db", "#7b3fe4", "#e91e8c", "#111111", "#ffffff"];
+  var COLORS = ["#d93025", "#F26B21", "#F26B21", "#138808", "#1B3C8C", "#7b3fe4", "#e91e8c", "#111111", "#ffffff"];
   var HL = "rgba(255,214,0,.42)";
   var sizeK = 1; try { var _k = parseFloat(localStorage.getItem("ceSizeK")); if (_k >= 0.5 && _k <= 3) sizeK = _k; } catch (e) {}
-  var tool = "none", color = COLORS[0], TS = {pen:{c:COLORS[0],k:1},hl:{c:COLORS[2],k:1},text:{c:"#111111",k:1},tick:{c:"#1a8f3c",k:1}}, redoS = [], key = "", data = {}, hist = [], pages = [], root = null, bar = null, count = 0;
+  var tool = "none", color = COLORS[0], TS = {pen:{c:COLORS[0],k:1},hl:{c:COLORS[2],k:1},text:{c:"#111111",k:1},tick:{c:"#138808",k:1}}, redoS = [], key = "", data = {}, hist = [], pages = [], root = null, bar = null, count = 0;
 
   function load() { try { data = JSON.parse(localStorage.getItem("ceedit:" + key) || "{}") || {}; } catch (e) { data = {}; } }
   function save() { try { localStorage.setItem("ceedit:" + key, JSON.stringify(data)); } catch (e) {} }
@@ -15,7 +15,7 @@
 
   var css = document.createElement("style");
   css.textContent =
-    ":root{--ne-base:#070B12;--ne-surface:#0E1622;--ne-elevated:#131D2B;--ne-border:rgba(34,211,238,.18);--ne-border-strong:rgba(34,211,238,.44);--ne-border-subtle:rgba(148,163,184,.18);--ne-text:#E6EDF7;--ne-muted:#94A3B8;--ne-ink:#070B12;--ne-paper:#FFFFFF;--ne-primary:#22D3EE;--ne-amber:#F59E0B;--ne-success:#34D399;--ne-danger:#F87171;--ne-r-sm:8px;--ne-r-md:12px;--ne-r-lg:16px;--ne-r-xl:20px;--ne-r-pill:9999px;--ne-sp-1:4px;--ne-sp-2:8px;--ne-sp-3:12px;--ne-sp-4:16px;--ne-shadow-sm:0 2px 8px rgba(7,11,18,.55),0 0 10px rgba(34,211,238,.08);--ne-shadow-md:0 8px 22px rgba(7,11,18,.65),0 0 16px rgba(34,211,238,.14);--ne-ring:0 0 0 2px var(--ne-base),0 0 0 4px var(--ne-primary);--ne-tap:44px}" +
+    ":root{--ne-base:#0B1E45;--ne-surface:#0B1E45;--ne-elevated:#0B1E45;--ne-border:rgb(27, 60, 140,.18);--ne-border-strong:rgb(27, 60, 140,.44);--ne-border-subtle:rgba(148,163,184,.18);--ne-text:#E9EFFA;--ne-muted:#94A3B8;--ne-ink:#0B1E45;--ne-paper:#FFFFFF;--ne-primary:#1B3C8C;--ne-amber:#F26B21;--ne-success:#1B3C8C;--ne-danger:#F87171;--ne-r-sm:8px;--ne-r-md:12px;--ne-r-lg:16px;--ne-r-xl:20px;--ne-r-pill:9999px;--ne-sp-1:4px;--ne-sp-2:8px;--ne-sp-3:12px;--ne-sp-4:16px;--ne-shadow-sm:0 2px 8px rgb(11, 30, 69,.55),0 0 10px rgb(27, 60, 140,.08);--ne-shadow-md:0 8px 22px rgb(11, 30, 69,.65),0 0 16px rgb(27, 60, 140,.14);--ne-ring:0 0 0 2px var(--ne-base),0 0 0 4px var(--ne-primary);--ne-tap:44px}" +
     ".ce-pw{position:relative;line-height:0}" +
     ".ce-ov{position:absolute;left:0;top:0;right:0;bottom:0;z-index:3;pointer-events:none}" +
     ".ce-ov.on{pointer-events:auto}" +
@@ -35,7 +35,7 @@
     "#ceEditBar button[aria-pressed=true]{background:var(--ne-elevated);border-color:var(--ne-border-strong)}" +
 
     "#ceEditBar [data-ic=none]{--ic:var(--ne-muted)}#ceEditBar [data-ic=pen]{--ic:var(--ne-danger)}#ceEditBar [data-ic=hl]{--ic:var(--ne-amber)}#ceEditBar [data-ic=erase]{--ic:var(--ne-primary)}#ceEditBar [data-ic=text]{--ic:var(--ne-primary)}#ceEditBar [data-ic=tick]{--ic:var(--ne-success)}#ceEditBar [data-ic=undo],#ceEditBar [data-ic=redo]{--ic:var(--ne-primary)}#ceEditBar [data-ic=clear]{--ic:var(--ne-danger)}#ceEditBar [data-ic=eye]{--ic:var(--ne-text)}" +
-    "html[data-theme=light] #ceEditBar [data-ic=none]{--ic:#475569}html[data-theme=light] #ceEditBar [data-ic=pen]{--ic:#e11d48}html[data-theme=light] #ceEditBar [data-ic=hl]{--ic:#d97706}html[data-theme=light] #ceEditBar [data-ic=erase]{--ic:#c026d3}html[data-theme=light] #ceEditBar [data-ic=text]{--ic:#2563eb}html[data-theme=light] #ceEditBar [data-ic=tick]{--ic:#16a34a}html[data-theme=light] #ceEditBar [data-ic=undo],html[data-theme=light] #ceEditBar [data-ic=redo]{--ic:#0d9488}html[data-theme=light] #ceEditBar [data-ic=clear]{--ic:#dc2626}html[data-theme=light] #ceEditBar [data-ic=eye]{--ic:#4f46e5}" +
+    "html[data-theme=light] #ceEditBar [data-ic=none]{--ic:#475569}html[data-theme=light] #ceEditBar [data-ic=pen]{--ic:#e11d48}html[data-theme=light] #ceEditBar [data-ic=hl]{--ic:#F26B21}html[data-theme=light] #ceEditBar [data-ic=erase]{--ic:#c026d3}html[data-theme=light] #ceEditBar [data-ic=text]{--ic:#1B3C8C}html[data-theme=light] #ceEditBar [data-ic=tick]{--ic:#138808}html[data-theme=light] #ceEditBar [data-ic=undo],html[data-theme=light] #ceEditBar [data-ic=redo]{--ic:#1B3C8C}html[data-theme=light] #ceEditBar [data-ic=clear]{--ic:#dc2626}html[data-theme=light] #ceEditBar [data-ic=eye]{--ic:#1B3C8C}" +
     "#ceEditBar [data-ic=pen] svg path:first-child,#ceEditBar [data-ic=hl] svg path:first-child,#ceEditBar [data-ic=erase] svg path,#ceEditBar [data-ic=tick] svg rect,#ceEditBar [data-ic=clear] svg path:last-child,#ceEditBar [data-ic=eye] svg circle{fill:var(--ic);fill-opacity:.28}" +
     "html[data-theme] #ceEditBar button[aria-pressed=true]:not(.zz){background:var(--ne-elevated);box-shadow:inset 0 0 0 1.5px var(--ic);color:inherit}" +
     "html[data-theme] #ceEditBar button:not(.zz):active{transform:scale(.92)}" +
@@ -90,7 +90,7 @@
         var d = document.createElement("div");
         d.className = "ce-it ce-tick"; d.dataset.i = idx;
         d.style.left = it.x * 100 + "%"; d.style.top = it.y * 100 + "%";
-        d.innerHTML = TICK(it.c || "#1a8f3c"); if (it.k) d.style.width = d.style.height = "calc(var(--w,300px)*.05*" + it.k + ")";
+        d.innerHTML = TICK(it.c || "#138808"); if (it.k) d.style.width = d.style.height = "calc(var(--w,300px)*.05*" + it.k + ")";
         p.ov.appendChild(d);
       } else if (it.t === "text") {
         p.ov.appendChild(textNode(p, it, idx));
