@@ -12085,6 +12085,10 @@ html[data-theme][data-theme] body #libraryItems > *{width:100% !important;max-wi
 #ceReferBtn .ce-rpc.ra{white-space:nowrap !important;min-width:138px !important;text-align:center !important;padding:10px 16px !important}
 html[data-theme="dark"] .ce-win-title::after{background:var(--pal-primary,#1B3C8C) !important}
 </style>
+<style id="ceLibWidthFix">
+/* v331: library empty state spans the full column. */
+html[data-theme][data-theme] body #libraryItems, html[data-theme][data-theme] body #libraryItems > *, html[data-theme][data-theme] body #libraryItems p, html[data-theme][data-theme] body #libraryItems div{width:100% !important;max-width:none !important;display:block !important;box-sizing:border-box !important}
+</style>
 </body>
 </html>
 
