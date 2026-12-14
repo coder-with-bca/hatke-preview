@@ -4433,8 +4433,8 @@ html:not([data-anim="off"]) .ce-bento-main:hover{transform:translateY(-3px)}
 .ce-bento-main{transition:transform .2s cubic-bezier(.2,.8,.25,1)}
 html:not([data-anim="off"]) .ce-bento-tile:hover .ce-bento-shot{box-shadow:0 16px 30px rgba(45,35,20,.22)}
 @media (min-width:900px){
-  .ce-bento{grid-template-columns:repeat(7,minmax(0,1fr));gap:16px;margin-top:28px;align-items:start}
-  .ce-bento-main{grid-column:span 3;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:16px;align-items:center}
+  .ce-bento{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px;align-items:start}
+  .ce-bento-main{grid-column:1 / -1;grid-template-columns:300px minmax(0,1fr);gap:22px;align-items:center;margin-bottom:4px}
   .ce-bento-main .ce-bento-name{font-size:19px}
   .ce-bento-main .ce-bento-sub{font-size:12.5px}
   .ce-bento-main .ce-bento-price{font-size:20px}
@@ -4443,6 +4443,19 @@ html:not([data-anim="off"]) .ce-bento-tile:hover .ce-bento-shot{box-shadow:0 16p
   .ce-bento-tile,.ce-bento-main,.ce-cta{transition:none !important}
   html:not([data-anim="off"]) .ce-bento-tile:hover,html:not([data-anim="off"]) .ce-bento-main:hover{transform:none}
 }
+</style>
+<style id="ceCardsBare">
+/* v302 step 2: catalogue cards lose the white box. Cover sits on the page, price + buy below. */
+#bookGrid .book-card,.category-book-row > .book-card{background:transparent !important;border:0 !important;box-shadow:none !important;padding:0 !important;border-radius:0 !important;transition:transform .2s cubic-bezier(.2,.8,.25,1)}
+#bookGrid .book-card:hover,.book-card:focus-within,.category-book-row > .book-card:hover{box-shadow:none !important;border:0 !important}
+.book-card .book-card-cover{max-width:100%;padding-top:0}
+.book-card .cover-shadow{border-radius:12px;box-shadow:0 10px 24px rgba(35,28,18,.16),0 1px 0 rgba(255,255,255,.5) inset}
+.book-card .book-card-content{padding:0 2px}
+html:not([data-anim="off"]) .book-card:hover{transform:translateY(-4px) rotate(-1.2deg)}
+html:not([data-anim="off"]) .book-card:hover .cover-shadow{box-shadow:0 16px 32px rgba(35,28,18,.22)}
+html[data-theme="dark"] .book-card .cover-shadow{box-shadow:0 10px 24px rgba(0,0,0,.5)}
+html[data-theme="dark"] .book-card .book-category{color:#9FB0C6 !important}
+@media (prefers-reduced-motion:reduce){html:not([data-anim="off"]) .book-card:hover{transform:none}}
 </style>
 </head>
 
