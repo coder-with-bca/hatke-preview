@@ -4810,7 +4810,6 @@ html[data-theme="dark"] #deepOffer .promo-dot[aria-current="true"]{background:#f
           <div class="promo-slide" role="group" aria-roledescription="slide" aria-label="Ask assistant help">
             <div class="deep-promo-card promo-ask-card promo-bot-card">
               <div class="promo-bot">
-                <img class="promo-bot-img" src="uploads/images/chatbot-avatar-hatke.png" width="96" height="96" loading="eager" alt="BookyFy Bot, the store's AI assistant">
                 <p class="deep-promo-kicker">Meet BookyFy Bot, our AI helper</p>
                 <h2 class="deep-promo-title">Questions? Just tap Ask</h2>
                 <ul class="promo-bot-list">
@@ -10061,7 +10060,7 @@ html[data-theme="dark"] #deepOffer .promo-dot[aria-current="true"]{background:#f
       paintText(); paintCorner(); paintSnow();
     })();
   </script>
-  <script src="site/js/chatbot.js?v=605" defer></script>
+  <script src="site/js/chatbot.js?v=606" defer></script>
 
   
 
@@ -10418,7 +10417,7 @@ html[data-theme="dark"] #deepOffer .promo-dot[aria-current="true"]{background:#f
     var nav=document.querySelector('.ce-bottom-nav');
     if(nav&&!document.getElementById('ceAskNav')){
       var b=document.createElement('button');b.type='button';b.id='ceAskNav';b.className='ce-bn-item ce-bn-ask';b.setAttribute('aria-label','Ask the BookyFy assistant');
-      b.innerHTML='<span aria-hidden="true" class="ce-bn-ico"><img src="uploads/images/chatbot-avatar-hatke.png" alt="" width="30" height="30"></span><span>Ask</span>';
+      b.innerHTML='<span>Ask</span>';
       b.addEventListener('click',function(){var f=document.getElementById('cecbFab');if(f)f.click();});
       nav.appendChild(b);
     }
@@ -13092,6 +13091,14 @@ html:not(#ceZ):not(#ceY):not(#ceX) body #ceAskNav.ce-fab-float.ce-fab-dim{opacit
   html[data-ui-theme] body #ceWinMax.ce-corner{position:static !important;margin-left:auto !important;width:36px !important;height:36px !important;min-width:36px !important;min-height:36px !important;flex:0 0 auto !important;align-self:center !important}
   html[data-ui-theme] body #ceWinMax.ce-corner:before{font-size:15px !important}
 }
+</style>
+
+<style id="ceBatch5Settings">
+/* Batch 5 (Akki): colours live in one place. The old Colors accordion is merged into
+   Appearance (Color palette + Background color rows), so the duplicate section is hidden.
+   The option lists stay in the DOM because the Appearance pickers read them. */
+#settingsWin .border-b:has(> #ceColorsPanel){display:none !important}
+#settingsWin #ceColorsPanel, #settingsWin button[data-ce-acc="ceColorsPanel"]{display:none !important}
 </style>
 </body>
 </html>

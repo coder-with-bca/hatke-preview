@@ -275,13 +275,8 @@
 
   /* ---------- avatar (image with emoji fallback) ---------- */
   function avatarNode(cls) {
-    var wrap = el("span", cls);
-    var img = new Image();
-    img.alt = "";
-    img.onerror = function () { img.remove(); wrap.textContent = CONFIG.avatarEmoji; };
-    img.src = CONFIG.avatarUrl;
-    wrap.appendChild(img);
-    return wrap;
+    /* Batch 5 (Akki): no bot images anywhere in the Ask chat. */
+    return null;
   }
 
   /* ---------- knowledge: answers from the live store + fixed site info ----------
@@ -697,14 +692,14 @@
 
     var fab = el("button", "cecb-fab"); fab.id = "cecbFab"; fab.type = "button";
     fab.setAttribute("aria-label", "Ask " + CONFIG.botName + " - open chat");
-    fab.appendChild(avatarNode("cecb-fab-ava"));
+    var fabAva = avatarNode("cecb-fab-ava"); if (fabAva) fab.appendChild(fabAva);
     fab.appendChild(el("span", "cecb-fab-label", CONFIG.buttonLabel));
 
     var panel = el("div", "cecb-panel"); panel.id = "cecbPanel"; panel.hidden = true;
     panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", CONFIG.botName + " chat");
 
     var head = el("div", "cecb-head");
-    head.appendChild(avatarNode("cecb-ava"));
+    var headAva = avatarNode("cecb-ava"); if (headAva) head.appendChild(headAva);
     var ht = el("div", "cecb-ht");
     ht.appendChild(el("b", null, CONFIG.greetingTitle));
     ht.appendChild(el("span", null, CONFIG.greetingSub));
@@ -740,7 +735,7 @@
     }
     function addMsg(text, fromUser, actions) {
       var row = el("div", "cecb-row" + (fromUser ? " cecb-user" : ""));
-      if (!fromUser) row.appendChild(avatarNode("cecb-mini"));
+      if (!fromUser) { var mAva = avatarNode("cecb-mini"); if (mAva) row.appendChild(mAva); }
       var bub = el("div", "cecb-bub", text);
       if (actions && actions.length) {
         actions.forEach(function (a) {
@@ -792,7 +787,7 @@
     }
     function botReply(userText) {
       var row = el("div", "cecb-row");
-      row.appendChild(avatarNode("cecb-mini"));
+      var bAva = avatarNode("cecb-mini"); if (bAva) row.appendChild(bAva);
       var bub = el("div", "cecb-bub");
       var dots = el("span", "cecb-typing"); dots.innerHTML = "<i></i><i></i><i></i>";
       bub.appendChild(dots); row.appendChild(bub); msgs.appendChild(row); scrollDown();
