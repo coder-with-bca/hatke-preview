@@ -12592,6 +12592,11 @@ html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .ce-detail-buttons button *{co
 html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .ce-detail-buttons button.buy-btn{background:#C8A96A !important;background-image:linear-gradient(180deg,#D6B980,#C09E5C) !important;color:#14161A !important;border:1px solid rgba(255,255,255,.2) !important}
 html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .ce-detail-buttons button.buy-btn *{color:#14161A !important}
 </style>
+<style id="ceDarkContrast8">
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .ce-detail-buttons button[class*="bg-amber"]{background:#C8A96A !important;background-image:linear-gradient(180deg,#D6B980,#C09E5C) !important;color:#14161A !important;border:1px solid rgba(255,255,255,.2) !important}
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .ce-detail-buttons button[class*="bg-amber"] *{color:#14161A !important}
+</style>
+<script id="ceBentoFix">(function(){function run(){document.querySelectorAll('.ce-bento-tile').forEach(function(t){t.style.setProperty('color','#B9B5AD','important');t.querySelectorAll('*').forEach(function(e){if(e.closest('.ce-bento-buy'))return;var c='#B9B5AD';if(e.closest('.ce-bento-name'))c='#F2EFE9';else if(e.closest('.ce-bento-price'))c='#F2EFE9';else if(e.tagName==='S'||e.tagName==='DEL')c='#8A867F';e.style.setProperty('color',c,'important');});});}run();setTimeout(run,600);setTimeout(run,1800);document.addEventListener('click',function(){setTimeout(run,300)},true);}());</script>
 </body>
 </html>
 
