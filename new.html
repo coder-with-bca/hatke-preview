@@ -13120,9 +13120,9 @@ html:not(#ceZ):not(#ceY):not(#ceX) body #ceAskNav.ce-fab-float.ce-fab-dim{opacit
 <style id="ceBatch6AskHide">
 /* Batch 6 (Akki): while the chat is open the floating Ask button gets out of the way
    (it used to sit on top of the Download chip). It comes back as soon as the chat closes. */
-html:has(#cecbPanel:not([hidden])) #ceAskNav.ce-fab-float,
-html:has(#cecbPanel:not([hidden])) .ce-bottom-nav #ceAskNav,
-html:has(#cecbPanel:not([hidden])) #cecbFab{display:none !important}
+html:not(#cA):not(#cB):not(#cC):has(#cecbPanel:not([hidden])) body #ceAskNav.ce-fab-float,
+html:not(#cA):not(#cB):not(#cC):has(#cecbPanel:not([hidden])) body .ce-bottom-nav #ceAskNav,
+html:not(#cA):not(#cB):not(#cC):has(#cecbPanel:not([hidden])) body #cecbFab{display:none !important}
 </style>
 <script id="ceAskHideJs">(function(){
   function sync(){
@@ -13138,9 +13138,9 @@ html:has(#cecbPanel:not([hidden])) #cecbFab{display:none !important}
   document.addEventListener('click',function(){ setTimeout(sync,60); },true);
 })();</script>
 <style id="ceBatch6AskHide2">
-html.ce-chat-open #ceAskNav.ce-fab-float,
-html.ce-chat-open .ce-bottom-nav #ceAskNav,
-html.ce-chat-open #cecbFab{display:none !important}
+html:not(#cA):not(#cB):not(#cC).ce-chat-open body #ceAskNav.ce-fab-float,
+html:not(#cA):not(#cB):not(#cC).ce-chat-open body .ce-bottom-nav #ceAskNav,
+html:not(#cA):not(#cB):not(#cC).ce-chat-open body #cecbFab{display:none !important}
 </style>
 </body>
 </html>
