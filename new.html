@@ -12930,18 +12930,14 @@ var IDS=['ceHelpPanel','ceHowToPanel','ceAboutPanel','ceTcPanel','ceFaqPanel'];
 function wrapOf(p){return p.closest('.border-b')||p.parentNode;}
 function fix(){
   var win=document.getElementById('settingsWin');if(!win)return;
-  var rw=win.querySelector('.ce-reset-wrap');
-  var anchor=rw?(rw.closest('.border-b')||rw):null;
+  var pane=win.querySelector('.ce-pane-card');if(!pane)return;
   IDS.forEach(function(id){
     var p=document.getElementById(id);if(!p)return;
     var w=wrapOf(p);if(!w)return;
     w.classList.remove('ce-ps-hide');w.style.removeProperty('display');
-    try{
-      if(anchor&&anchor.parentNode&&!w.contains(anchor.parentNode)&&!(anchor.compareDocumentPosition(w)&Node.DOCUMENT_POSITION_FOLLOWING)){
-        anchor.parentNode.insertBefore(w,anchor.nextSibling);
-      }
-    }catch(e){}
-    if(anchor)anchor=w;
+    /* These rows used to be nested inside another accordion; lift them to the pane root
+       so hiding that accordion can never take them with it (and nothing can throw). */
+    try{ if(w.parentNode!==pane) pane.appendChild(w); }catch(e){}
   });
 }
 fix();setTimeout(fix,400);setTimeout(fix,1200);setTimeout(fix,2600);
