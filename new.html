@@ -72,7 +72,7 @@ html,body,.cecb-panel,.cecb-msgs,.cecb-chips,.ce-bn-item,.ce-bottom-nav{touch-ac
   <meta property="og:description" content="Original student ebooks by Akki &amp; Aadi: coding guides, comics, 30-day plans and self-improvement in English and Hindi. 230+ books from ₹9, with a free sample PDF." />
   <meta property="og:site_name" content="BookyFy" />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://bookyfy.github.io/HEB/site/assets/share-card-bookyfy.png?v=602" />
+  <meta property="og:image" content="https://bookyfy.github.io/fy/site/assets/share-card-bookyfy.png?v=602" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -80,9 +80,9 @@ html,body,.cecb-panel,.cecb-msgs,.cecb-chips,.ce-bn-item,.ce-bottom-nav{touch-ac
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="BookyFy | Student ebooks from ₹9: coding, comics and self-improvement" />
   <meta name="twitter:description" content="Original student ebooks by Akki &amp; Aadi: coding guides, comics, 30-day plans and self-improvement in English and Hindi. 230+ books from ₹9, with a free sample PDF." />
-  <meta name="twitter:image" content="https://bookyfy.github.io/HEB/site/assets/share-card-bookyfy.png?v=602" />
-  <meta property="og:url" content="https://bookyfy.github.io/HEB/new.html" />
-  <link rel="canonical" href="https://bookyfy.github.io/HEB/new.html" />
+  <meta name="twitter:image" content="https://bookyfy.github.io/fy/site/assets/share-card-bookyfy.png?v=602" />
+  <meta property="og:url" content="https://bookyfy.github.io/fy/new.html" />
+  <link rel="canonical" href="https://bookyfy.github.io/fy/new.html" />
   <meta name="theme-color" content="#0B1E45" />
   <meta name="application-name" content="BookyFy" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -561,8 +561,8 @@ html,body,.cecb-panel,.cecb-msgs,.cecb-chips,.ce-bn-item,.ce-bottom-nav{touch-ac
   {
     "@context": "https://schema.org",
     "@graph": [
-      {"@type": "WebSite", "@id": "https://bookyfy.github.io/HEB/#website", "name": "BookyFy", "alternateName": ["BookyFy", "BookyFy", "BookyFy"], "url": "https://bookyfy.github.io/HEB/new.html", "description": "Original student ebooks by Akki & Aadi: coding guides, comics, 30-day plans and self-improvement in English and Hindi. 230+ books from ₹9, with a free sample PDF.", "inLanguage": "en", "publisher": {"@id": "https://bookyfy.github.io/HEB/#org"}},
-      {"@type": "Organization", "@id": "https://bookyfy.github.io/HEB/#org", "name": "BookyFy", "url": "https://bookyfy.github.io/HEB/new.html", "logo": "https://bookyfy.github.io/HEB/favicon-144.png", "founder": [{"@type": "Person", "name": "Akki"}, {"@type": "Person", "name": "Aadi"}], "sameAs": ["https://www.instagram.com/bookyfy.official"], "email": "hatkeebooks@gmail.com"}
+      {"@type": "WebSite", "@id": "https://bookyfy.github.io/fy/#website", "name": "BookyFy", "alternateName": ["BookyFy", "BookyFy", "BookyFy"], "url": "https://bookyfy.github.io/fy/new.html", "description": "Original student ebooks by Akki & Aadi: coding guides, comics, 30-day plans and self-improvement in English and Hindi. 230+ books from ₹9, with a free sample PDF.", "inLanguage": "en", "publisher": {"@id": "https://bookyfy.github.io/fy/#org"}},
+      {"@type": "Organization", "@id": "https://bookyfy.github.io/fy/#org", "name": "BookyFy", "url": "https://bookyfy.github.io/fy/new.html", "logo": "https://bookyfy.github.io/fy/favicon-144.png", "founder": [{"@type": "Person", "name": "Akki"}, {"@type": "Person", "name": "Aadi"}], "sameAs": ["https://www.instagram.com/bookyfy.official"], "email": "hatkeebooks@gmail.com"}
     ]
   }
   </script>
@@ -8810,7 +8810,7 @@ html[data-theme="dark"] #deepOffer .promo-dot[aria-current="true"]{background:#f
     }
     async function recordWebsiteVisit() {
       try {
-        if (!supabaseReady || !supabase || location.origin !== 'https://bookyfy.github.io/HEB') return;
+        if (!supabaseReady || !supabase || location.origin !== 'https://bookyfy.github.io' || !/^\/fy(\/|$)/.test(location.pathname)) return;
         if (adminAuthenticated) return; /* v123: admin browsers never count as visitors */
         try { if (localStorage.getItem('ce-admin-device') === '1') return; } catch (e) {}
         await supabase.functions.invoke('record-site-visit', { body: { session_id: getVisitSession(), device: visitDevice() } });
@@ -8840,7 +8840,7 @@ html[data-theme="dark"] #deepOffer .promo-dot[aria-current="true"]{background:#f
     const BUYER_ALERT_KEY = 'crazyebook-buyer-alert-v1';
     async function notifyBuyerVisit() {
       try {
-        if (!supabaseReady || !supabase || location.origin !== 'https://bookyfy.github.io/HEB') return;
+        if (!supabaseReady || !supabase || location.origin !== 'https://bookyfy.github.io' || !/^\/fy(\/|$)/.test(location.pathname)) return;
         const today = visitDayIST();
         let marked = null;
         try { marked = JSON.parse(localStorage.getItem(BUYER_ALERT_KEY) || 'null'); } catch {}
@@ -11237,7 +11237,7 @@ win.addEventListener('click',function(){setTimeout(refresh,120);});
     try{
       var list=(window.STORE&&STORE.books)||[];
       if(typeof STORE==="undefined"||!STORE.books||!STORE.books.length||typeof catalogueReady==="undefined"||!catalogueReady){ if(++tries<45) setTimeout(build,1000); return; }
-      var base="https://bookyfy.github.io/HEB/";
+      var base="https://bookyfy.github.io/fy/";
       var items=[],pos=0;
       STORE.books.forEach(function(b){
         if(b.status==="inactive"||b.free||!(Number(b.price)>0)) return;
@@ -11344,9 +11344,9 @@ win.addEventListener('click',function(){setTimeout(refresh,120);});
 
 
 
-<div id="ceReferModal" role="dialog" aria-modal="true" aria-labelledby="ceReferTitle"><div class="rm-card"><div class="rm-head"><h2 id="ceReferTitle">Refer a friend</h2><div class="ce-xwrap"><button id="ceReferClose" type="button" class="ce-xbtn" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button></div></div><p>Share the store with a friend who would like these ebooks.</p><div class="rm-link" id="ceReferUrl">https://bookyfy.github.io/HEB/</div><div class="rm-row"><button type="button" class="rm-share" id="ceReferShare">Share</button><button type="button" class="rm-copy" id="ceReferCopy">Copy link</button></div></div></div>
+<div id="ceReferModal" role="dialog" aria-modal="true" aria-labelledby="ceReferTitle"><div class="rm-card"><div class="rm-head"><h2 id="ceReferTitle">Refer a friend</h2><div class="ce-xwrap"><button id="ceReferClose" type="button" class="ce-xbtn" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button></div></div><p>Share the store with a friend who would like these ebooks.</p><div class="rm-link" id="ceReferUrl">https://bookyfy.github.io/fy/</div><div class="rm-row"><button type="button" class="rm-share" id="ceReferShare">Share</button><button type="button" class="rm-copy" id="ceReferCopy">Copy link</button></div></div></div>
 <div id="ceShareFb" role="dialog" aria-modal="true" aria-labelledby="ceShareFbT"><div class="rm-card"><div class="rm-head"><h2 id="ceShareFbT">Share</h2><div class="ce-xwrap"><button id="ceShareFbClose" type="button" class="ce-xbtn" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button></div></div><p>Pick where to send this link.</p><p id="ceShareFbWhy" style="margin-top:4px;font-size:11px;opacity:.7"></p><div class="rm-link" id="ceShareFbUrl"></div><div class="rm-row"><a id="ceShareWa" target="_blank" rel="noopener">WhatsApp</a><a id="ceShareTg" target="_blank" rel="noopener">Telegram</a><button type="button" id="ceShareCp">Copy link</button></div></div></div>
-<script id="ce-share-store">(function(){var URL_="https://bookyfy.github.io/HEB/";var TXT="BookyFy has original ebooks for students from just &#8377;9, with a free sample before you buy. Take a look:";
+<script id="ce-share-store">(function(){var URL_="https://bookyfy.github.io/fy/";var TXT="BookyFy has original ebooks for students from just &#8377;9, with a free sample before you buy. Take a look:";
 var m=document.getElementById('ceReferModal'),sh=document.getElementById('ceReferShare'),cp=document.getElementById('ceReferCopy');
 function note(btn,msg){if(!btn)return;var o=btn.getAttribute('data-o')||btn.textContent;btn.setAttribute('data-o',o);btn.textContent=msg;setTimeout(function(){btn.textContent=o;},2000);}
 function copy(btn){var t=TXT+" "+URL_;function fb(){try{var ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0;top:0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();note(btn,'Link copied');}catch(e){note(btn,'Copy failed');}}
@@ -12532,6 +12532,142 @@ html:not(#ceZ) .ce-bento-main .ce-bento-sub{grid-column:1 !important;}
 html:not(#ceZ) .ce-bento-main .ce-bento-tag{grid-column:1 !important;}
 html:not(#ceZ) .ce-bento-main .ce-bento-price{margin-right:8px !important;}
 </style>
+<style id="ceBatch2">
+:root{--b2-ac:#EA7A2B;--b2-line:rgba(15,23,42,.10);--b2-muted:#64748b}
+html[data-theme="dark"]{--b2-line:rgba(255,255,255,.12);--b2-muted:#9FB0C6}
+/* 26 cart */
+#cartWin .ce-pane-card{max-width:420px !important;width:100% !important}
+#cartTopBar{border-bottom:1px solid var(--b2-line) !important;padding-bottom:14px !important}
+#cartTopBar>div:first-child{font-size:20px !important;font-weight:700 !important}
+#cartTopBar .grid{display:flex !important;flex-direction:column !important;gap:8px !important;margin-top:12px !important}
+#cartCheckout{order:-1 !important;min-height:48px !important;border-radius:12px !important;background:var(--b2-ac) !important;color:#fff !important;border:0 !important;font-size:15px !important;font-weight:700 !important}
+#continueShopping{min-height:44px !important;border-radius:12px !important;background:transparent !important;border:1px solid var(--b2-line) !important;font-size:14px !important;font-weight:600 !important}
+/* 27 saved books empty */
+#wishWin #wishItems:empty{display:flex !important;flex-direction:column !important;align-items:center !important;text-align:center !important;gap:12px !important;padding:40px 20px !important}
+#wishWin #wishItems:empty::before{content:"";width:40px;height:40px;background:currentColor;opacity:.3;-webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z'/></svg>") center/contain no-repeat;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z'/></svg>") center/contain no-repeat}
+#wishWin #wishItems:empty::after{content:"No saved books yet. Tap Save on any book to keep it here.";font-size:14px;line-height:1.5;opacity:.72;max-width:32ch}
+/* 28 library tabs + skeleton */
+.ce-lib-tabs{display:inline-flex !important;gap:4px !important;padding:4px !important;border-radius:999px !important;background:rgba(15,23,42,.06) !important}
+html[data-theme="dark"] .ce-lib-tabs{background:rgba(255,255,255,.07) !important}
+.ce-lib-tab{height:36px !important;padding:0 16px !important;border-radius:999px !important;font-size:13px !important;font-weight:600 !important;border:0 !important;background:transparent !important}
+.ce-lib-tab.is-active{background:var(--pal-dark,#0B1E45) !important;color:#fff !important}
+.ce-b2-skel{height:64px;border-radius:14px;background:linear-gradient(90deg,rgba(148,163,184,.14),rgba(148,163,184,.32),rgba(148,163,184,.14));background-size:200% 100%;animation:b2sh 1.3s linear infinite}
+@keyframes b2sh{from{background-position:200% 0}to{background-position:-200% 0}}
+/* 29 restore */
+#ceRestore{border:1px solid var(--b2-line) !important;border-radius:16px !important;padding:16px !important;margin-top:16px !important}
+#ceRestore>summary{font-size:16px !important;font-weight:600 !important;cursor:pointer !important}
+#ceRestore .ce-rs-help{font-size:13px !important;color:var(--b2-muted) !important;margin-top:8px !important}
+#ceRestore .ce-rs-label{font-size:13px !important;font-weight:600 !important;margin-top:12px !important;display:block !important}
+#ceRestore .ce-rs-input{min-height:48px !important;border-radius:12px !important;border:1px solid var(--b2-line) !important;width:100% !important;padding:0 12px !important}
+#ceRestore .ce-rs-input:focus{outline:none !important;box-shadow:0 0 0 2px var(--b2-ac) !important;border-color:var(--b2-ac) !important}
+#ceRestore .ce-rs-warn{background:rgba(234,122,43,.10) !important;border-left:3px solid var(--b2-ac) !important;border-radius:8px !important;padding:10px 12px !important;font-size:12.5px !important;margin-top:12px !important}
+#ceRestore .ce-rs-btn{min-height:44px !important;width:100% !important;border-radius:12px !important;background:var(--b2-ac) !important;color:#fff !important;border:0 !important;font-weight:700 !important;margin-top:12px !important}
+/* 30 + 36 settings headings and accordions */
+#settingsWin .ce-set-row[data-ce-acc]{min-height:52px !important;display:flex !important;align-items:center !important;justify-content:space-between !important;gap:12px !important;font-size:12px !important;font-weight:700 !important;text-transform:uppercase !important;letter-spacing:.09em !important;opacity:.68 !important;margin-top:24px !important;padding:0 6px !important;border:0 !important;border-top:1px solid var(--b2-line) !important;border-radius:0 !important;background:transparent !important}
+#settingsWin .ce-set-row[data-ce-acc]:hover{background:rgba(15,23,42,.04) !important}
+#settingsWin .ce-set-row[data-ce-acc] .ce-ic{display:none !important}
+#settingsWin .ce-set-row[data-ce-acc]::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .18s ease;flex:0 0 auto;margin-right:4px}
+#settingsWin .ce-set-row[data-ce-acc][aria-expanded="true"]::after{transform:rotate(45deg)}
+#settingsWin .ce-set-row:not([data-ce-acc]){min-height:44px !important;display:flex !important;align-items:center !important;justify-content:space-between !important;gap:16px !important;font-size:14px !important}
+#settingsWin .ce-set-row select{min-width:160px !important;font-size:13px !important}
+/* 34 switch */
+.ce-b2-state{display:none !important}
+.ce-b2-sw{flex:0 0 auto;width:44px;height:24px;border-radius:999px;background:rgba(100,116,139,.38);position:relative;transition:background .18s ease}
+.ce-b2-sw::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .18s ease}
+.ce-b2-sw.on{background:var(--b2-ac)}
+.ce-b2-sw.on::after{transform:translateX(20px)}
+/* 35 sliders */
+#settingsWin input[type=range]{-webkit-appearance:none;appearance:none;height:4px !important;border-radius:999px !important;background:rgba(100,116,139,.30) !important;flex:1 !important;min-width:0 !important}
+#settingsWin input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:999px;background:#fff;border:0;box-shadow:0 2px 6px rgba(15,23,42,.28);cursor:pointer}
+/* 44 refer */
+#ceReferModal .rm-link{font-family:ui-monospace,SFMono-Regular,Menlo,monospace !important;font-size:12px !important;background:rgba(15,23,42,.06) !important;border-radius:999px !important;padding:10px 14px !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;max-width:100% !important;display:block !important}
+#ceReferModal .rm-row{display:grid !important;grid-template-columns:repeat(3,1fr) !important;gap:12px !important;margin-top:12px !important}
+#ceReferModal .rm-row button{min-height:64px !important;border-radius:14px !important;font-size:12px !important;font-weight:600 !important}
+/* 43 bottom nav */
+.ce-bottom-nav{height:64px !important}
+.ce-bn-item{display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;gap:3px !important;min-width:44px !important;min-height:44px !important;font-size:11px !important;position:relative !important}
+.ce-bn-item svg{width:22px !important;height:22px !important}
+.ce-bn-item.is-active{color:var(--b2-ac) !important}
+.ce-bn-item.is-active::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:18px;height:3px;border-radius:0 0 3px 3px;background:var(--b2-ac)}
+/* 40/41/42 footer */
+footer .mt-2.text-xs.leading-5{font-size:14px !important;line-height:1.65 !important;max-width:56ch !important}
+/* 47 stepper label */
+#checkoutStepLabel{font-size:12px !important;letter-spacing:.06em !important}
+</style>
+<script id="ceBatch2Js">(function(){
+try{
+var MAP={
+ 'Neon (default)':'Neon (recommended)',
+ 'Site default (glossy)':'Glossy',
+ 'Matte (old look)':'Matte',
+ 'My Books':'My books',
+ 'Saved Books':'Saved books',
+ 'Sound: On':'',
+ 'Sound: Off':''
+};
+var GONE=[
+ 'Applies across the whole site and is remembered on this browser.',
+ 'Digital learning material for students and curious learners.'
+];
+function eachText(fn){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null);var n,list=[];while(n=w.nextNode())list.push(n);list.forEach(fn);}
+function applyMap(){eachText(function(n){var t=n.nodeValue;if(!t)return;var k=t.trim();if(MAP.hasOwnProperty(k)){var v=MAP[k];if(v===''){if(n.parentElement)n.parentElement.style.display='none';}else{n.nodeValue=t.replace(k,v);}}else if(t.indexOf('(usually within 5-15 minutes)')>-1||t.indexOf('(usually within 5\u201315 minutes)')>-1){n.nodeValue=t.replace(/\s*\(usually within 5[-\u2013]15 minutes\)/i,'');}});}
+function killLines(){GONE.forEach(function(s){eachText(function(n){if(n.nodeValue.trim()===s&&n.parentElement){n.parentElement.style.display='none';}});});
+ var fc=document.getElementById('footerCreators');if(fc)fc.style.display='none';}
+function stepLabel(){var el=document.getElementById('checkoutStepLabel');if(el&&/Step 1 of 3/.test(el.textContent))el.textContent='Step 1 of 4 \u00b7 Your details';}
+function switches(){
+ var spans=[].slice.call(document.querySelectorAll('[id$="State"]'));
+ spans.forEach(function(sp){
+   var row=sp.closest('.ce-set-row')||sp.parentElement;if(!row)return;
+   sp.classList.add('ce-b2-state');
+   var sw=row.querySelector('.ce-b2-sw');
+   if(!sw){sw=document.createElement('span');sw.className='ce-b2-sw';row.appendChild(sw);}
+   var on=/^\s*On\b/i.test(sp.textContent||'')||/^\s*1\s*$/.test(sp.textContent||'');
+   sw.classList.toggle('on',on);
+ });
+}
+function skeletons(){
+ var host=document.getElementById('libraryItems');if(!host)return;
+ if(!host.querySelector('.ce-book-loading'))return;
+ if(host.querySelector('.ce-b2-skel'))return;
+ var f=document.createDocumentFragment();
+ for(var i=0;i<3;i++){var d=document.createElement('div');d.className='ce-b2-skel';f.appendChild(d);}
+ host.insertBefore(f,host.firstChild);
+}
+function reorder(){
+ var ORD=[
+  ['Small','Medium','Standard (default)','Large','Extra large','Huge'],
+  ['Very compact','Compact','Cosy','Comfortable (default)','Roomy','Airy'],
+  ['Tight','Normal (default)','Cosy','Relaxed','Loose','Airy','Extra airy']
+ ];
+ [].slice.call(document.querySelectorAll('#settingsWin select')).forEach(function(sel){
+   var opts=[].slice.call(sel.options);if(!opts.length)return;
+   var labels=opts.map(function(o){return o.textContent.trim();});
+   for(var i=0;i<ORD.length;i++){
+     var ord=ORD[i];var hits=labels.filter(function(l){return ord.indexOf(l)>-1;});
+     if(hits.length>=3){
+       var sorted=opts.slice().sort(function(a,b){
+         var ia=ord.indexOf(a.textContent.trim()),ib=ord.indexOf(b.textContent.trim());
+         if(ia<0)ia=99;if(ib<0)ib=99;return ia-ib;});
+       var cur=sel.value;
+       sorted.forEach(function(o){sel.appendChild(o);});
+       sel.value=cur;return;
+     }
+   }
+ });
+}
+function topNote(){
+ var card=document.querySelector('#settingsWin .ce-pane-card');if(!card)return;
+ if(card.querySelector('.ce-b2-note'))return;
+ var p=document.createElement('p');p.className='ce-b2-note';
+ p.textContent='Your choices apply across the whole site and are remembered on this browser.';
+ p.style.cssText='margin:10px 0 0;font-size:12.5px;line-height:1.5;opacity:.62;max-width:52ch';
+ var head=card.firstElementChild;if(head&&head.nextSibling)card.insertBefore(p,head.nextSibling);else card.appendChild(p);
+}
+function run(){try{applyMap();killLines();stepLabel();switches();skeletons();reorder();topNote();}catch(e){}}
+run();setTimeout(run,600);setTimeout(run,2000);setTimeout(run,5000);
+if(window.MutationObserver){var t=null;new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,180);}).observe(document.body,{childList:true,subtree:true});}
+}catch(e){}
+})();</script>
 </body>
 </html>
 
