@@ -4601,6 +4601,34 @@ html[data-theme="dark"] #deepOffer .promo-dot[aria-current="true"]{background:#f
           <a href="#books" class="ce-cta">Browse books</a>
         </div>
         <div id="ceBento" class="ce-bento" aria-label="Featured books"></div>
+        <section id="ceScrollShowcase" aria-label="Featured book showcase"><div class="ce-ss-in"><div id="heroScene" class="hero-scene" aria-label="Interactive 3D ebook model">
+            <div class="hero-scene-glow" aria-hidden="true"></div>
+            <div id="heroModelFallback" class="hero-model-fallback" aria-hidden="true"></div>
+            <span class="hero-scene-hint" aria-hidden="true">Move to explore · scroll to turn</span>
+            <div class="hero-scene-card ce-loading" aria-busy="true">
+              <div id="heroShowcaseCover" class="hero-scene-cover"></div>
+              <div class="hero-scene-copy">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="rounded-full bg-amber-50 px-2 py-1 text-[9px] font-black uppercase tracking-widest text-amber-700">Featured</span>
+                  <span id="heroShowcaseTag" class="truncate text-[10px] font-bold text-slate-400"></span>
+                </div>
+                <div id="heroShowcaseCategory" class="mt-2 truncate text-[9px] font-black uppercase tracking-[0.2em] text-indigo-600"></div>
+                <h3 id="heroShowcaseTitle" class="mt-1 font-black tracking-tight text-slate-950"></h3>
+                <p id="heroShowcaseSummary" class="hero-scene-summary mt-1 text-xs leading-4 text-slate-600"></p>
+                <div class="mt-1 flex items-center gap-1 text-xs">
+                  <span id="heroShowcaseStars" class="font-black text-amber-500"></span>
+                  <span id="heroShowcaseRating" class="font-bold text-slate-500"></span>
+                </div>
+                <div class="hero-scene-actions">
+                  <span id="heroShowcaseMrp" class="text-[10px] font-bold text-slate-400 line-through"></span>
+                  <span id="heroShowcasePrice" class="mr-auto text-sm font-black text-slate-950"></span>
+                  <a id="heroSampleBtn" href="#" target="_blank" rel="noopener noreferrer" class="hidden rounded-lg border border-slate-300 text-center text-[10px] font-extrabold text-slate-700">Free Sample</a>
+                  <button id="heroBuyBtn" type="button" class="rounded-lg bg-amber-400 text-[10px] font-extrabold text-slate-950">Buy Now</button>
+                </div>
+              </div>
+              <span id="heroShowcaseFooter" class="sr-only">BookyFy</span>
+            </div>
+          </div></div></section>
         <div id="ceHeroArt" aria-hidden="true"></div>
         <div id="ceMarquee" class="ce-mqb" aria-hidden="true"><div class="ce-mqb-track"></div></div>
 
@@ -12833,6 +12861,7 @@ polish();setTimeout(polish,700);setTimeout(polish,2000);
 })();</script>
 <style id="ceStatLine">html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .ce-stats b{display:inline-flex !important;flex-direction:row !important;align-items:baseline !important;gap:0 !important;white-space:nowrap !important}html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .ce-stats b span{display:inline !important;font-size:inherit !important;line-height:1 !important;font-weight:inherit !important;margin:0 !important;white-space:nowrap !important}html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .ce-stats>div{white-space:nowrap !important}</style>
 <style id="ceDtGridFix">html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #ceDeskTrust .ce-dt-grid{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:14px !important;align-items:stretch !important}@media (max-width:1023px){html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #ceDeskTrust .ce-dt-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}@media (max-width:639px){html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #ceDeskTrust .ce-dt-grid{grid-template-columns:1fr !important}}</style>
+<style id="ceScrollShowcaseCss">#ceScrollShowcase{margin:22px auto 8px;width:100%;max-width:1180px;padding:0 2px}#ceScrollShowcase .ce-ss-in{position:relative}#ceScrollShowcase .hero-scene{height:clamp(330px,50vw,460px)}@media (max-width:640px){#ceScrollShowcase .hero-scene{height:clamp(300px,80vw,380px)}}</style>
 </body>
 </html>
 
