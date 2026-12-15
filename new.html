@@ -12878,28 +12878,25 @@ html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .hero-intro .ce-cta{display:in
 html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .hero-intro .ce-cd{display:inline-flex !important;align-items:center !important;vertical-align:middle !important;margin:0 !important;white-space:nowrap !important}
 html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #heroSection > .relative{padding-top:14px !important}
 html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #ceSeries .cs-cta{background:var(--pal-primary,#1B3C8C) !important;color:#FFFDF8 !important;border-color:transparent !important;box-shadow:0 12px 26px rgb(var(--pal-primary-rgb,27,60,140),.28) !important}
-html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #ceSaleStrip{overflow:hidden !important}
-html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #ceSaleStrip .ce-sale-in{display:none !important}
-html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #ceSaleStrip .ce-mq-track{display:flex !important;width:max-content !important;animation:ceSaleMq 26s linear infinite !important;padding:.5rem 0 !important}
-html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #ceSaleStrip .ce-mq-half{display:inline-flex !important;align-items:center !important;gap:2.6rem !important;padding-right:2.6rem !important;white-space:nowrap !important}
-@keyframes ceSaleMq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) 
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) 
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) 
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) 
+
 </style><script id="ceBatch1Js">(function(){
 function hide(el){if(el)el.style.setProperty('display','none','important');}
 function go(){
  try{
-  /* sale strip marquee */
+  /* sale strip marquee: keep 3 copies of the group so text never runs out */
   var strip=document.getElementById('ceSaleStrip');
-  if(strip&&!strip.querySelector('.ce-mq-track')){
-    var inner=strip.querySelector('.ce-sale-in');
-    if(inner){
-      var tr=document.createElement('div');tr.className='ce-mq-track';
-      var half=document.createElement('div');half.className='ce-mq-half';half.innerHTML=inner.innerHTML;
-      tr.appendChild(half);tr.appendChild(half.cloneNode(true));strip.appendChild(tr);
-    }
+  if(strip){
+    var trk=strip.querySelector('.ce-mq-track');
+    var grp=strip.querySelector('.ce-mq-grp');
+    if(trk&&grp){var have=trk.querySelectorAll('.ce-mq-grp').length;for(var i=have;i<3;i++){trk.appendChild(grp.cloneNode(true));}}
   }
   /* hairline + spacing under sale strip */
   var hero=document.getElementById('heroSection');
-  if(hero){[].slice.call(hero.querySelectorAll('*')).forEach(function(e){var cs=getComputedStyle(e);if(e.offsetHeight<=4&&parseFloat(cs.borderTopWidth)>0&&e.offsetWidth>300)hide(e);});}
+  if(hero){[].slice.call(hero.querySelectorAll('*')).forEach(function(e){var cs=getComputedStyle(e);if(e.offsetHeight<=8&&parseFloat(cs.borderTopWidth)>0)hide(e);});}
   /* bestseller chip */
   [].slice.call(document.querySelectorAll('#home .ce-bento *, #home .ce-tile *')).forEach(function(e){if(e.children.length===0&&/^bestseller$/i.test((e.textContent||'').trim()))hide(e.parentElement||e);});
   /* collections: single small heading */
@@ -12909,6 +12906,14 @@ function go(){
 }
 go();setTimeout(go,700);setTimeout(go,1800);setTimeout(go,3200);
 })();</script>
+<style id="ceBatch2">
+@media (max-width:767px){
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .ce-bottom-nav #ceAskNav{position:fixed !important;right:14px !important;bottom:96px !important;width:56px !important;height:56px !important;padding:0 !important;border-radius:9999px !important;display:flex !important;align-items:center !important;justify-content:center !important;background:var(--pal-primary,#1B3C8C) !important;box-shadow:0 14px 30px rgba(11,30,69,.32) !important;z-index:60 !important;flex:0 0 auto !important}
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .ce-bottom-nav #ceAskNav > span:not(.ce-bn-ico){display:none !important}
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #heroSection > .relative{padding-left:18px !important;padding-right:18px !important}
+}
+@media (min-width:768px){html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .ce-bottom-nav #ceAskNav{order:99 !important}}
+</style>
 </body>
 </html>
 
