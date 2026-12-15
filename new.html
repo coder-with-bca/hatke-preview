@@ -12964,7 +12964,8 @@ function once(){
  try{
   /* offers: drop the duplicated first slide so only 3 offers remain */
   var trk=document.getElementById('promoTrack');
-  if(trk){var seen={};[].slice.call(trk.children).forEach(function(sl){var t=((sl.querySelector('.deep-promo-title')||{}).textContent||'').trim();if(t&&seen[t])hide(sl);else if(t)seen[t]=1;});}
+  var dedupe=function(){var t=document.getElementById('promoTrack');if(!t)return;var seen={};[].slice.call(t.children).forEach(function(sl){var x=((sl.querySelector('.deep-promo-title')||{}).textContent||'').trim();if(x&&seen[x])hide(sl);else if(x)seen[x]=1;});};
+  dedupe();setInterval(dedupe,800);
   /* hero: CTA and countdown on one line */
   var cta=document.querySelector('#heroSection .hero-intro .ce-cta');
   var cd=document.getElementById('ceCd');
