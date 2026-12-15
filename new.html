@@ -12448,6 +12448,51 @@ html:not(#ceZ):not(#ceY) body:not(#ceZ) .ce-bento button:not(#ceZ) *{color:inher
 html:not(#ceZ):not(#ceY) body:not(#ceZ) .ce-bento .buy-btn{background-color:#C8A96A !important;background-image:linear-gradient(180deg,#D3B57B,#BC9C57) !important;color:#14161A !important}
 html:not(#ceZ):not(#ceY) body:not(#ceZ) .ce-bento .buy-btn *{color:#14161A !important}
 </style>
+<style id="ceDarkContrast1">
+/* rule: gold surface -> dark text; dark surface -> light text (>=4.5:1) */
+/* category chips: dark pill, light text, active = gold outline */
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .category-btn{background-color:#1A1D23 !important;color:#D8D4CC !important;border:1px solid rgba(255,255,255,.12) !important;box-shadow:none !important}
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .category-btn *{color:#D8D4CC !important}
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .category-btn.active,
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .category-btn.is-active,
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .category-btn[aria-pressed="true"],
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .category-btn[data-active="true"]{background-color:rgba(200,169,106,.14) !important;color:#F0DCB4 !important;border:1px solid rgba(200,169,106,.6) !important}
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .category-btn.active *,
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .category-btn.is-active *{color:#F0DCB4 !important}
+/* view toggle (Featured order / Slider / Grid) */
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .book-view-btn{background-color:#1A1D23 !important;color:#D8D4CC !important;border:1px solid rgba(255,255,255,.12) !important}
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .book-view-btn *{color:#D8D4CC !important}
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .book-view-btn.active,
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .book-view-btn.is-active,
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .book-view-btn[aria-pressed="true"],
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .book-view-btn.ce-on{background-color:#C8A96A !important;color:#14161A !important;border:1px solid rgba(255,255,255,.18) !important}
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .book-view-btn.active *,
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .book-view-btn.is-active *{color:#14161A !important}
+/* no sample + add to cart: dark ghost with gold border, light text */
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .sample-btn,
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .add-cart-btn,
+html:not(#ceZ):not(#ceY) body:not(#ceZ) [class*="sample-btn"],
+html:not(#ceZ):not(#ceY) body:not(#ceZ) [class*="add-cart"]{background-color:#1F232A !important;background-image:none !important;color:#E4E0D8 !important;border:1px solid rgba(200,169,106,.42) !important;box-shadow:none !important;opacity:1 !important}
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .sample-btn *,
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .add-cart-btn *,
+html:not(#ceZ):not(#ceY) body:not(#ceZ) [class*="sample-btn"] *,
+html:not(#ceZ):not(#ceY) body:not(#ceZ) [class*="add-cart"] *{color:#E4E0D8 !important}
+/* language chip */
+html:not(#ceZ):not(#ceY) body:not(#ceZ) [class*="lang-chip"],
+html:not(#ceZ):not(#ceY) body:not(#ceZ) [class*="ce-lang"],
+html:not(#ceZ):not(#ceY) body:not(#ceZ) [class*="language"] button,
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .ce-edpick{background-color:#1F232A !important;color:#E4E0D8 !important;border:1px solid rgba(200,169,106,.42) !important;box-shadow:none !important}
+html:not(#ceZ):not(#ceY) body:not(#ceZ) [class*="lang-chip"] *,
+html:not(#ceZ):not(#ceY) body:not(#ceZ) [class*="ce-lang"] *,
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .ce-edpick *{color:#E4E0D8 !important}
+/* every remaining gold-filled control gets dark text */
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .buy-btn,
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .buy-btn *,
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .deep-promo-btn,
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .deep-promo-btn *{color:#14161A !important}
+/* dim text floor */
+html:not(#ceZ):not(#ceY) body:not(#ceZ) main .text-\[11px\]{color:#B4B0A8 !important}
+</style>
 </body>
 </html>
 
