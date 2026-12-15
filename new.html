@@ -12148,6 +12148,19 @@ html[data-theme][data-theme] body #libraryItems, html[data-theme][data-theme] bo
 /* Sale chip: badge, not a button - cream + hairline + palette text, content width */
 .ce-sale-chip:not(#ceZ){width:fit-content !important;max-width:100% !important;display:inline-flex !important;align-items:center !important;background:#fdfbf6 !important;border:1px solid rgba(27,60,140,.22) !important;color:rgb(27,60,140) !important;font-weight:600 !important;box-shadow:none !important}
 </style>
+<style id="ceSweep10">
+/* Book detail: every fact row spans the panel */
+.ce-detail-facts{grid-template-columns:1fr !important;display:grid !important}
+.ce-detail-fact{width:100% !important;max-width:none !important}
+/* Buy Now: one soft shadow, no dark blob */
+.buy-btn{box-shadow:0 2px 6px rgba(27,60,140,.14) !important}
+/* "No sample" needs to be readable */
+.sample-btn{color:rgb(51,65,85) !important}
+/* Bundle row: scrolls without a visible scrollbar, cards size to content */
+div.flex.gap-3.overflow-x-auto{scrollbar-width:none !important;-ms-overflow-style:none !important;padding-bottom:0 !important}
+div.flex.gap-3.overflow-x-auto::-webkit-scrollbar{display:none !important;height:0 !important}
+div.flex.gap-3.overflow-x-auto > *{align-self:flex-start !important}
+</style>
 </body>
 </html>
 
