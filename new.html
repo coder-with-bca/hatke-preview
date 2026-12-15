@@ -6504,7 +6504,7 @@ html[data-theme="dark"] #deepOffer .promo-dot[aria-current="true"]{background:#f
       document.getElementById("footerCreators").textContent = `by ${STORE.creators || "Akki & Aadi"}`;
       document.getElementById("aboutCreators").textContent = `${STORE.creators || "Akki & Aadi"} ${/&|\band\b/i.test(STORE.creators || "") ? "create" : "creates"} clearer, more useful digital learning material.`;
       document.getElementById("heroShowcaseFooter").textContent = STORE.brandName || "BookyFy";
-      document.getElementById("siteCreators").textContent = `by ${STORE.creators || "Akki & Aadi"}`;
+      var __sc = document.getElementById("siteCreators"); if (__sc) __sc.textContent = `by ${STORE.creators || "Akki & Aadi"}`;
       var promoTg = document.getElementById("promoTelegramLink"); if (promoTg) promoTg.href = safeUrl(STORE.telegramLink);
       var navTg = document.getElementById("navTelegram"); if (navTg) navTg.href = safeUrl(STORE.telegramLink);
       var ftg = document.getElementById("footerTelegram"); if (ftg) ftg.href = safeUrl(STORE.telegramLink);
