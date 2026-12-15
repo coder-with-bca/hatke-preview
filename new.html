@@ -13147,46 +13147,50 @@ html:not(#cA):not(#cB):not(#cC).ce-chat-open body #cecbFab{display:none !importa
    (1) FEATURED showcase gone: the big 3D book and the FEATURED / category / title / price / Buy now card both live inside
        #ceScrollShowcase, so hiding it leaves the sliding cover strip straight after the hero text.
    (2) "Browse books" and the "Sale ends in ..." chip: one line, same height, same top edge.
-   (3) Phone scale cut down (type, paddings, gaps, card sizes) so more fits on one screen. Desktop scale is left as it was. */
+   (3) Phone scale cut down (type, paddings, gaps, card sizes) so more fits on one screen. Desktop scale stays as it was.
+   Every rule carries a tall :not(#..) chain so it beats the older !important rules in this file. */
 #ceScrollShowcase{display:none!important}
 
-/* (2) hero action row */
-#heroSection .ce-cta,
-#heroSection .ce-cd{display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;height:44px!important;margin-top:14px!important;vertical-align:middle!important;line-height:1!important}
-#heroSection .ce-cd{margin-left:10px!important}
+/* (2) hero action row, all widths */
+html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body #heroSection .ce-cta,
+html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body #heroSection .ce-cd{display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;height:44px!important;min-height:44px!important;line-height:1!important;margin-top:14px!important;vertical-align:middle!important}
+html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body #heroSection .ce-cd{margin-left:0!important;margin-right:0!important}
 
 @media (max-width:640px){
-  /* (3) one smaller base size for every rem-sized thing */
+  /* (3) one smaller base size for every rem-sized thing on the page */
   html{font-size:14px}
-  #heroSection>div{padding:14px 12px 8px!important}
-  #heroSection h1{font-size:26px!important;line-height:1.1!important;margin-top:0!important}
-  #heroSection .hero-intro>p:first-child{font-size:10px!important;letter-spacing:.14em!important}
-  .ce-promise{font-size:13.5px!important;line-height:1.4!important;margin-top:6px!important}
-  .ce-chips{gap:4px!important;margin-top:6px!important}
-  .ce-chips span{font-size:11px!important;padding:3px 9px!important}
-  #heroSection .ce-cta,
-  #heroSection .ce-cd{height:38px!important;font-size:12.5px!important;padding:0 12px!important;margin-top:12px!important}
-  #heroSection .ce-cd{margin-left:8px!important}
+  html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body #heroSection>div{padding:14px 12px 8px!important}
+  html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body #heroSection h1{font-size:26px!important;line-height:1.1!important;margin-top:0!important}
+  html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body #heroSection .hero-intro>p:first-child{font-size:10px!important;letter-spacing:.14em!important;margin-bottom:2px!important}
+  html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body #heroSection .ce-promise{font-size:13.5px!important;line-height:1.42!important;margin-top:7px!important;max-width:100%!important}
+  html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body #heroSection .ce-chips{gap:4px!important;margin-top:6px!important}
+  html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body #heroSection .ce-chips span{font-size:11px!important;padding:3px 9px!important}
+  html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body #heroSection .ce-cta,
+  html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body #heroSection .ce-cd{height:36px!important;min-height:36px!important;font-size:12.5px!important;padding:0 12px!important;margin-top:11px!important;border-radius:10px!important}
+  html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body #heroSection .ce-cta{margin-right:8px!important}
   /* trust cards */
-  #ceDeskTrust{padding:6px 12px!important}
-  #ceDeskTrust>p{font-size:10px!important}
-  #ceDeskTrust .ce-stats{gap:6px!important;margin-top:6px!important}
-  #ceDeskTrust .ce-stat{padding:8px 10px!important}
-  #ceDeskTrust .ce-stat b{font-size:18px!important}
-  #ceDeskTrust .ce-dt-grid{gap:8px!important;margin-top:8px!important}
-  #ceDeskTrust .ce-dt-card{padding:10px 12px!important;gap:3px!important}
-  #ceDeskTrust .ce-dt-card b{font-size:12.5px!important}
-  #ceDeskTrust .ce-dt-card span{font-size:11.5px!important;line-height:1.35!important}
+  html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body #ceDeskTrust{padding:8px 12px 4px!important}
+  html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body #ceDeskTrust>p{font-size:10px!important}
+  html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body #ceDeskTrust .ce-stats{gap:6px!important;margin-top:6px!important}
+  html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body #ceDeskTrust .ce-stat{padding:8px 10px!important;border-radius:12px!important}
+  html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body #ceDeskTrust .ce-stat b{font-size:17px!important}
+  html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body #ceDeskTrust .ce-stat span{font-size:11px!important}
+  html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body #ceDeskTrust .ce-dt-grid{gap:8px!important;margin-top:8px!important}
+  html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body #ceDeskTrust .ce-dt-card{padding:10px 12px!important;gap:3px!important;border-radius:12px!important}
+  html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body #ceDeskTrust .ce-dt-card b{font-size:12.5px!important}
+  html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body #ceDeskTrust .ce-dt-card span{font-size:11.5px!important;line-height:1.35!important}
+  html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body #ceDeskTrust .ce-dt-ico{width:26px!important;height:26px!important}
   /* cover strip copy */
-  #featuredBook{padding:4px 12px!important}
-  .cs-title{font-size:19px!important;line-height:1.1!important}
-  .cs-sub{font-size:11.5px!important;line-height:1.4!important;margin-top:4px!important}
-  .cs-cta{font-size:11.5px!important;padding:9px 16px!important;margin-top:8px!important}
-  /* catalogue + sections */
-  #books{padding:12px!important}
-  #booksIntro h2{font-size:21px!important}
-  #booksIntro .text-xs{font-size:10px!important}
-  #home section{padding-top:6px!important;padding-bottom:6px!important}
+  html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body #featuredBook{padding:2px 12px!important}
+  html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body #featuredBook .cs-title{font-size:19px!important;line-height:1.12!important}
+  html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body #featuredBook .cs-sub{font-size:11.5px!important;line-height:1.4!important;margin-top:4px!important}
+  html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body #featuredBook .cs-cta{font-size:11.5px!important;padding:9px 16px!important;margin-top:8px!important;border-radius:10px!important}
+  html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body #featuredBook .cs-kicker{font-size:10px!important}
+  /* catalogue */
+  html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body #books{padding:12px 12px 16px!important}
+  html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body #booksIntro h2{font-size:21px!important}
+  /* tighter vertical rhythm everywhere on the phone */
+  html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body #home>section:not(#heroSection){padding-top:6px!important;padding-bottom:6px!important}
 }
 </style>
 </body>
