@@ -12523,6 +12523,15 @@ html:not(#ceZ) .ce-bento-price{font-size:14px !important;}
 #bookGrid .book-actions > [data-edition-sample]:empty,#bookSlider .book-actions > [data-edition-sample]:empty{display:none !important;}
 #bookGrid .book-actions:has(> [data-edition-sample]:empty),#bookSlider .book-actions:has(> [data-edition-sample]:empty){grid-template-columns:1fr !important;}
 </style>
+<style id="ceBatch1Fix10">
+/* featured main tile: stack info so price and Buy never overlap */
+html:not(#ceZ) .ce-bento-main .ce-bento-info{grid-template-columns:1fr !important;row-gap:8px !important;align-items:start !important;}
+html:not(#ceZ) .ce-bento-main .ce-bento-info > .ce-bento-row{grid-column:1 !important;grid-row:auto !important;margin-top:10px !important;align-self:start !important;}
+html:not(#ceZ) .ce-bento-main .ce-bento-name{grid-column:1 !important;}
+html:not(#ceZ) .ce-bento-main .ce-bento-sub{grid-column:1 !important;}
+html:not(#ceZ) .ce-bento-main .ce-bento-tag{grid-column:1 !important;}
+html:not(#ceZ) .ce-bento-main .ce-bento-price{margin-right:8px !important;}
+</style>
 </body>
 </html>
 
