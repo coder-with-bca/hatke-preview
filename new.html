@@ -12702,6 +12702,11 @@ html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #detailsBuy{min-height:48px !i
 html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #detailsBuy:hover{background:#D96A1E !important}
 html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #detailsCart{min-height:48px !important;height:48px !important;border-radius:12px !important;background:transparent !important;border:1px solid rgba(148,163,184,.45) !important;font-size:15px !important;font-weight:600 !important;padding:0 20px !important}
 html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #bookDetailsModal .ce-detail-fact-label,#bookDetailsModal .ce-lbl{font-size:11px !important;letter-spacing:.1em !important;text-transform:uppercase !important}
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .ce-bento-info{width:100% !important;min-width:0 !important}
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .ce-bento-row{flex-wrap:wrap !important;width:100% !important;min-width:0 !important;gap:8px !important;margin-top:10px !important}
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .ce-bento-row button{flex:1 1 100% !important;min-width:0 !important;height:36px !important;min-height:36px !important;padding:0 10px !important;font-size:13px !important;border-radius:10px !important;white-space:nowrap !important}
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .ce-bento-sub{display:-webkit-box !important;-webkit-line-clamp:2 !important;-webkit-box-orient:vertical !important;overflow:hidden !important;font-size:12.5px !important;line-height:1.45 !important}
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .ce-bento-name{font-size:19px !important;line-height:1.2 !important}
 </style>
 <script id="ceBatch2Js2">(function(){function strip(){try{var m=document.getElementById("bookDetailsModal");if(!m)return;[].slice.call(m.querySelectorAll("button,a")).forEach(function(b){var t=b.textContent;if(/Buy Now/.test(t)&&/[→↗]/.test(t)){b.textContent=t.replace(/Buy Now\s*[→↗]/,"Buy now");}else if(/Sample/.test(t)&&/[↗→]/.test(t)){b.textContent=t.replace(/Sample\s*[↗→]/,"Sample");}});}catch(e){}}strip();setTimeout(strip,800);setTimeout(strip,2500);if(window.MutationObserver){try{new MutationObserver(strip).observe(document.body,{childList:true,subtree:true});}catch(e){}}})();</script>
 </body>
