@@ -12597,6 +12597,7 @@ html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .ce-detail-buttons button[clas
 html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .ce-detail-buttons button[class*="bg-amber"] *{color:#14161A !important}
 </style>
 <script id="ceBentoFix">(function(){function run(){document.querySelectorAll('.ce-bento-tile').forEach(function(t){t.style.setProperty('color','#B9B5AD','important');t.querySelectorAll('*').forEach(function(e){if(e.closest('.ce-bento-buy'))return;var c='#B9B5AD';if(e.closest('.ce-bento-name'))c='#F2EFE9';else if(e.closest('.ce-bento-price'))c='#F2EFE9';else if(e.tagName==='S'||e.tagName==='DEL')c='#8A867F';e.style.setProperty('color',c,'important');});});}run();setTimeout(run,600);setTimeout(run,1800);document.addEventListener('click',function(){setTimeout(run,300)},true);}());</script>
+<script id="ceBentoFixObs">(function(){var t=null;new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=null;try{document.querySelectorAll('.ce-bento-tile').forEach(function(tl){tl.style.setProperty('color','#B9B5AD','important');tl.querySelectorAll('*').forEach(function(e){if(e.closest('.ce-bento-buy'))return;var c='#B9B5AD';if(e.closest('.ce-bento-name')||e.closest('.ce-bento-price'))c='#F2EFE9';else if(e.tagName==='S'||e.tagName==='DEL')c='#8A867F';if(e.style.getPropertyValue('color')!==c||!e.style.getPropertyPriority('color'))e.style.setProperty('color',c,'important');});});}catch(x){}},120);}).observe(document.documentElement,{childList:true,subtree:true});}());</script>
 </body>
 </html>
 
