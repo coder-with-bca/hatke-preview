@@ -12947,6 +12947,38 @@ html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #deepOffer .deep-promo-title{f
 html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #deepOffer .deep-promo-text{font-size:12px !important;line-height:1.45 !important}
 }
 </style>
+<script id="ceBatch3Js">(function(){
+function hide(el){if(el)el.style.setProperty('display','none','important');}
+function once(){
+ try{
+  /* offers: drop the duplicated first slide so only 3 offers remain */
+  var trk=document.getElementById('promoTrack');
+  if(trk){var sl=[].slice.call(trk.children);if(sl.length>3){var t0=(sl[0].querySelector('.deep-promo-title')||{}).textContent,t1=(sl[1].querySelector('.deep-promo-title')||{}).textContent;if(t0&&t0===t1)hide(sl[1]);}}
+  /* hero: CTA and countdown on one line */
+  var cta=document.querySelector('#heroSection .hero-intro .ce-cta');
+  var cd=document.getElementById('ceCd');
+  if(cta&&cd&&!document.getElementById('ceCtaRow')){
+    var row=document.createElement('div');row.id='ceCtaRow';row.className='ce-cta-row';
+    cta.parentNode.insertBefore(row,cta);row.appendChild(cta);row.appendChild(cd);
+  }
+  /* showcase hint overlaps the card on phones */
+  if(window.matchMedia('(max-width:767px)').matches){[].slice.call(document.querySelectorAll('.hero-scene-hint')).forEach(hide);}
+ }catch(e){}
+}
+once();setTimeout(once,600);setTimeout(once,1600);setTimeout(once,3200);
+})();</script>
+<style id="ceBatch3Css">
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .ce-cta-row{display:flex !important;flex-wrap:wrap !important;align-items:center !important;gap:10px !important;margin-top:6px !important}
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .ce-cta-row .ce-cta{margin-right:0 !important}
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #ceSetSheet .pn{position:relative !important}
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #ceSetSheet .pn > .tt{color:#0B1E45 !important;opacity:1 !important;filter:none !important;font-weight:800 !important;font-size:17px !important;line-height:1.3 !important;padding-right:92px !important;margin-top:8px !important;position:relative !important;z-index:1}
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #ceSetSheet .pn > .cl{position:absolute !important;top:8px !important;right:12px !important;margin:0 !important;height:30px !important;min-height:30px !important;display:inline-flex !important;align-items:center !important}
+html[data-theme="dark"]:not(#ceZ) body:not(#ceZ) #ceSetSheet .pn > .tt{color:#FFFFFF !important}
+@media (max-width:767px){
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .ce-cta-row .ce-cta{min-height:46px !important;padding:0 18px !important;font-size:15px !important}
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .ce-cta-row .ce-cd{font-size:13px !important;padding:0 12px !important;min-height:44px !important}
+}
+</style>
 </body>
 </html>
 
