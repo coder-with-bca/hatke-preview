@@ -12777,6 +12777,11 @@ html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .ce-ps-opt{min-height:44px !im
 html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .ce-ps-opt.on{font-weight:700 !important}
 html[data-theme="light"]:not(#ceZ) body:not(#ceZ) .ce-ps-opt.on{background:rgba(200,169,106,.18) !important}
 </style>
+<script id="cePickerContrast">(function(){
+function isDark(){try{var a=document.documentElement.getAttribute('data-theme');if(a)return a==='dark';var bg=getComputedStyle(document.body).backgroundColor||'';var m=bg.match(/\d+/g);if(!m)return false;var l=(+m[0]*299+ +m[1]*587+ +m[2]*114)/1000;return l<128;}catch(e){return false;}}
+function fix(){try{var dark=isDark();var col=dark?'#F7F4EC':'#1F2430';var els=document.querySelectorAll('.ce-ps-opt,.pn .cl,.pn h3,.ce-ps-sheet-title');for(var i=0;i<els.length;i++){var e=els[i];e.style.setProperty('color',col,'important');var kids=e.querySelectorAll('span,strong,em,b');for(var j=0;j<kids.length;j++){kids[j].style.setProperty('color',col,'important');}}}catch(err){}}
+fix();setInterval(fix,900);
+})();</script>
 </body>
 </html>
 
