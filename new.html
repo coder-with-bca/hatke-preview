@@ -12509,6 +12509,20 @@ html[data-theme="dark"] #bookGrid .ce-edpick-label,html[data-theme="dark"] #book
 html[data-theme="dark"] #bookGrid .ce-edpick-list,html[data-theme="dark"] #bookSlider .ce-edpick-list{background:#1B2130 !important;border:1px solid rgba(255,255,255,.2) !important;}
 html[data-theme="dark"] #bookGrid .ce-edpick-opt,html[data-theme="dark"] #bookSlider .ce-edpick-opt{color:#E6EDFA !important;}
 </style>
+<style id="ceBatch1Fix9">
+/* bento tiles: full titles, breathing space */
+html:not(#ceZ) .ce-bento-name{-webkit-line-clamp:3 !important;overflow:visible !important;font-size:12.5px !important;line-height:1.32 !important;}
+html:not(#ceZ) .ce-bento-main .ce-bento-name{font-size:18px !important;}
+html:not(#ceZ) .ce-bento-tile{gap:10px !important;}
+html:not(#ceZ) .ce-bento-tile .ce-bento-info{gap:7px !important;}
+html:not(#ceZ) .ce-bento-tile .ce-bento-row{margin-top:10px !important;gap:8px !important;flex-wrap:wrap !important;}
+html:not(#ceZ) .ce-bento-main .ce-bento-info{row-gap:10px !important;}
+html:not(#ceZ) .ce-bento-price{font-size:14px !important;}
+#heroSection{padding-bottom:64px !important;}
+/* card actions: when the sample cell is empty, Add to Cart takes the full width */
+#bookGrid .book-actions > [data-edition-sample]:empty,#bookSlider .book-actions > [data-edition-sample]:empty{display:none !important;}
+#bookGrid .book-actions:has(> [data-edition-sample]:empty),#bookSlider .book-actions:has(> [data-edition-sample]:empty){grid-template-columns:1fr !important;}
+</style>
 </body>
 </html>
 
