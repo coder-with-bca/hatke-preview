@@ -12551,6 +12551,7 @@ html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .ce-bento-buy{background:#C8A9
     for(var i=0;i<els.length;i++){
       var e=els[i];
       if(e.children.length)continue;
+      if(e.closest&&e.closest('.book-price-line'))continue;
       var t=(e.textContent||'').trim();if(t.length<1)continue;
       var r=e.getBoundingClientRect();if(r.width<4||r.height<4)continue;
       var cs=getComputedStyle(e);if(cs.visibility==='hidden'||cs.display==='none')continue;
@@ -12570,6 +12571,15 @@ html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .ce-bento-buy{background:#C8A9
   window.addEventListener('hashchange',function(){setTimeout(fix,120);setTimeout(fix,600);});
 })();
 </script>
+<style id="ceDarkContrast6">
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .book-price-line,html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .book-price-line *,html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .ce-bento .book-price-line *{color:#F2EFE9 !important}
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .book-price-line del,html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .book-price-line s,html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .ce-bento .book-price-line del,html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .ce-bento .book-price-line s{color:#8A867F !important}
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) del,html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) s{color:#8A867F !important}
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #ceWin button,html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) [id*="ceWin"] button,html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) [class*="ce-win"] button:not(.buy-btn){background:#1F232A !important;background-image:none !important;color:#E9E5DD !important;border:1px solid rgba(255,255,255,.18) !important;box-shadow:none !important}
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #ceWin button *,html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) [class*="ce-win"] button *{color:#E9E5DD !important}
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #ceWin button.buy-btn,html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) [class*="ce-win"] button.buy-btn{background:#C8A96A !important;background-image:linear-gradient(180deg,#D6B980,#C09E5C) !important;color:#14161A !important}
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #ceWin button.buy-btn *{color:#14161A !important}
+</style>
 </body>
 </html>
 
