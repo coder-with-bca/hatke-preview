@@ -12698,6 +12698,10 @@ html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #bookDetailsModal .ce-detail-p
 html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #bookDetailsModal .book-mrp,#bookDetailsModal del{font-size:15px !important}
 html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #bookDetailsModal a[href="#library"],#bookDetailsModal #ceViewSaved{font-size:13px !important;text-decoration:underline !important}
 html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #bookDetailsModal .ce-detail-fact-label{font-size:11px !important;letter-spacing:.1em !important;text-transform:uppercase !important;opacity:.6 !important}
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #detailsBuy{min-height:48px !important;height:48px !important;border-radius:12px !important;background:#EA7A2B !important;color:#fff !important;border:0 !important;font-size:15px !important;font-weight:700 !important;padding:0 24px !important}
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #detailsBuy:hover{background:#D96A1E !important}
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #detailsCart{min-height:48px !important;height:48px !important;border-radius:12px !important;background:transparent !important;border:1px solid rgba(148,163,184,.45) !important;font-size:15px !important;font-weight:600 !important;padding:0 20px !important}
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #bookDetailsModal .ce-detail-fact-label,#bookDetailsModal .ce-lbl{font-size:11px !important;letter-spacing:.1em !important;text-transform:uppercase !important}
 </style>
 <script id="ceBatch2Js2">(function(){function strip(){try{var m=document.getElementById("bookDetailsModal");if(!m)return;[].slice.call(m.querySelectorAll("button,a")).forEach(function(b){var t=b.textContent;if(/Buy Now/.test(t)&&/[→↗]/.test(t)){b.textContent=t.replace(/Buy Now\s*[→↗]/,"Buy now");}else if(/Sample/.test(t)&&/[↗→]/.test(t)){b.textContent=t.replace(/Sample\s*[↗→]/,"Sample");}});}catch(e){}}strip();setTimeout(strip,800);setTimeout(strip,2500);if(window.MutationObserver){try{new MutationObserver(strip).observe(document.body,{childList:true,subtree:true});}catch(e){}}})();</script>
 </body>
