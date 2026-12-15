@@ -4781,28 +4781,28 @@ html[data-theme="dark"] #deepOffer .promo-dot[aria-current="true"]{background:#f
     <section id="deepOffer" class="deep-promo promo-carousel" aria-label="Offers and new books" aria-roledescription="carousel" hidden>
       <div class="promo-viewport" id="promoViewport">
         <div class="promo-track" id="promoTrack">
-          <div class="promo-slide active" id="promoSampleSlide" role="group" aria-roledescription="slide" aria-label="Free samples">
+          <div class="promo-slide active" id="promoSampleSlide" role="group" aria-roledescription="slide" aria-label="Winter sale">
             <div class="deep-promo-card promo-poster-card">
-              <img src="uploads/images/promo-sample.webp" width="1080" height="1350" loading="eager" alt="Poster: Read the book before you buy - free sample PDF with every book">
+              <img src="uploads/images/promo-sample.webp" width="1080" height="1350" loading="eager" alt="Poster: Winter sale, 20% off every book">
               <div class="promo-poster-text">
-                <p class="deep-promo-kicker">Try before you buy</p>
-                <h2 class="deep-promo-title">Free sample of every book</h2>
-                <p class="deep-promo-text">Every book comes with a free sample PDF. Read the first pages, then decide.</p>
+                <p class="deep-promo-kicker">Winter sale</p>
+                <h2 class="deep-promo-title">20% off every book</h2>
+                <p class="deep-promo-text">The winter sale runs from 1 Dec to 28 Feb. No code needed - the 20% is already off every book.</p>
                 <div class="deep-promo-row">
-                  <a class="deep-promo-btn" href="#books">Browse free samples</a>
+                  <a class="deep-promo-btn" href="#books">Shop the winter sale</a>
                 </div>
               </div>
             </div>
           </div>
-          <div class="promo-slide" role="group" aria-roledescription="slide" aria-label="Hindi and English editions">
+          <div class="promo-slide" role="group" aria-roledescription="slide" aria-label="Pick 3 books">
             <div class="deep-promo-card promo-poster-card">
-              <img src="uploads/images/promo-bilingual.webp" width="1080" height="1350" loading="eager" alt="Poster: Hindi and English editions of the same book, side by side">
+              <img src="uploads/images/promo-bilingual.webp" width="1080" height="1350" loading="eager" alt="Poster: Pick any 3 books and save">
               <div class="promo-poster-text">
-                <p class="deep-promo-kicker">Your language, your book</p>
-                <h2 class="deep-promo-title">Hindi + English editions</h2>
-                <p class="deep-promo-text">Many books come in both Hindi and English. Pick your language on the book card, or take both together.</p>
+                <p class="deep-promo-kicker">Bundle offer</p>
+                <h2 class="deep-promo-title">Pick 3 books, get 25% off</h2>
+                <p class="deep-promo-text">Add any 3 books and use code CHAI10 at checkout for 10% off. The winter 20% sale runs on top of it.</p>
                 <div class="deep-promo-row">
-                  <a class="deep-promo-btn" href="#books">See bilingual books</a>
+                  <a class="deep-promo-btn" href="#books">Pick 3 books</a>
                 </div>
               </div>
             </div>
@@ -12931,6 +12931,22 @@ function fix(){
 }
 fix();setTimeout(fix,400);setTimeout(fix,1200);setTimeout(fix,2600);
 })();</script>
+<style id="ceOffersFix">
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #bundleSection{display:none !important}
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #ceOffersExtra .ce-oe-card{display:none !important}
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #ceShareFb .rm-share,html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #ceReferModal .rm-share{background-image:linear-gradient(135deg,#E1306C,#F58529 55%,#FEDA77) !important;color:#fff !important;border:0 !important;box-shadow:0 10px 24px rgba(225,48,108,.32) !important}
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #ceShareFb .rm-copy,html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #ceReferModal .rm-copy{background-image:linear-gradient(135deg,#1B3C8C,#2F7DD1) !important;color:#fff !important;border:0 !important;box-shadow:0 10px 24px rgba(27,60,140,.28) !important}
+@media (max-width:640px){
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #deepOffer .promo-viewport{height:auto !important;overflow:visible !important;padding:0 !important}
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #deepOffer .promo-track{display:grid !important;grid-template-columns:1fr 1fr !important;gap:12px !important;transform:none !important;width:100% !important}
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #deepOffer .promo-slide{width:100% !important;flex:none !important;display:block !important;opacity:1 !important;transform:none !important;min-height:0 !important}
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #deepOffer .promo-slide:last-child{grid-column:1 / -1}
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #deepOffer .promo-arrow,html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #deepOffer .promo-dots{display:none !important}
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #deepOffer .promo-poster-card img{height:150px !important;object-fit:cover !important}
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #deepOffer .deep-promo-title{font-size:17px !important;line-height:1.2 !important}
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #deepOffer .deep-promo-text{font-size:12px !important;line-height:1.45 !important}
+}
+</style>
 </body>
 </html>
 
