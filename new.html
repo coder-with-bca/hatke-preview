@@ -12617,8 +12617,7 @@ function fixRow(){
     var lab=rows[i].querySelector('.ce-ps-lab');if(!lab||lab.textContent.replace(/\s+/g,' ').trim()!=='Color palette')continue;
     var val=rows[i].querySelector('.ce-ps-val');if(!val)continue;
     var dots=opt.querySelector('.ce-pal-dots'),nm=opt.querySelector('.ce-pal-name');
-    if(dots){var d=val.querySelector('.ce-pal-dots');if(d)d.outerHTML=dots.outerHTML;else val.insertAdjacentHTML('afterbegin',dots.outerHTML);}
-    if(nm){var sp=val.querySelector('span:not(.ce-pal-dots)');if(sp)sp.textContent=nm.textContent;}
+    if(dots&&nm){val.innerHTML=dots.outerHTML+'<span>'+nm.textContent+'</span>'+'<svg class="ce-ps-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>';}
   }
 }
 function paint(){
