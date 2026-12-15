@@ -12172,6 +12172,71 @@ div.flex.gap-3.overflow-x-auto > *{align-self:flex-start !important}
 .promo-slide .deep-promo-card{height:auto !important;min-height:0 !important}
 .promo-viewport{height:auto !important;min-height:0 !important}
 </style>
+<style id="ceDarkPremium">
+/* ============ BookyFy dark premium skin (UI only) ============ */
+:root, html[data-theme="light"], html[data-theme="dark"]{
+  --dk-bg:#0E1013; --dk-bg2:#12151A; --dk-card:#171A1F; --dk-card2:#1C2026;
+  --dk-line:rgba(255,255,255,.09); --dk-line2:rgba(255,255,255,.16);
+  --dk-text:#ECE9E3; --dk-muted:#9C9A94;
+  --dk-accent:#C8A96A; --dk-accent-2:#B2934F; --dk-accent-soft:rgba(200,169,106,.13);
+  --pal-primary:#C8A96A; --pal-accent:#C8A96A; --pal-tint:#1C2026; --pal-dark:#0E1013;
+  --pal-primary-rgb:200,169,106; --pal-accent-rgb:200,169,106; --pal-tint-rgb:28,32,38; --pal-dark-rgb:14,16,19;
+  --ac:#C8A96A; --ac-lt:#1C2026; --ac-rgb:200,169,106; --ac-lt-rgb:28,32,38; --ac-sp:200 169 106; --ac-lt-sp:28 32 38;
+  --store-paper:#0E1013; --store-ink:#ECE9E3; --store-teal:#C8A96A; --store-yellow:#C8A96A;
+  --dw-cream:#171A1F; --dw-navy:#0E1013; --dw-indigo:#171A1F; --dw-marigold:#C8A96A; --dw-gold:#C8A96A;
+  --dw-rani:#8C6F7A; --ce-teal:#C8A96A; --ce-teal-ink:#0E1013; --ce-teal-soft:rgba(200,169,106,.12); --ce-cyan:#C8A96A;
+  --ce-acc-a:#C8A96A; --ce-acc-b:#B2934F; --ce-teal-grad:linear-gradient(135deg,#C8A96A 0%,#8A713C 100%);
+  --ne-paper:#171A1F; --ne-ink:#ECE9E3; --ne-text:#ECE9E3; --ne-muted:#9C9A94;
+  --ne-base:#0E1013; --ne-surface:#171A1F; --ne-surface-alt:#1C2026; --ne-elevated:#1C2026; --ne-elevated-hi:#22262D;
+  --ne-primary:#C8A96A; --ne-primary-dim:rgba(200,169,106,.14); --ne-primary-mid:rgba(200,169,106,.26);
+  --ne-amber:#C8A96A; --ne-amber-dim:rgba(200,169,106,.14); --ne-border-amber:rgba(200,169,106,.34);
+  --ne-border:rgba(255,255,255,.10); --ne-border-subtle:rgba(255,255,255,.07); --ne-border-strong:rgba(255,255,255,.20);
+  --ne-shadow-sm:0 1px 2px rgba(0,0,0,.55); --ne-shadow-md:0 10px 30px rgba(0,0,0,.45);
+  --ne-shadow-lg:0 18px 46px rgba(0,0,0,.58); --ne-shadow-amber:0 8px 24px rgba(200,169,106,.16);
+  --ce-shadow-1:0 1px 2px rgba(0,0,0,.6); --ce-shadow-2:0 6px 18px rgba(0,0,0,.5); --ce-shadow-3:0 16px 44px rgba(0,0,0,.62);
+  --ne-backdrop:rgba(10,12,15,.86); --diwali-sky:none;
+}
+html,body{background:#0E1013 !important;color:#ECE9E3 !important}
+body{background-image:none !important}
+body *{border-color:var(--dk-line)}
+/* kill every cream/white gradient plate */
+section,main,header,footer,div[class*="bg-gradient"],div[class*="bg-white"],div[class*="bg-slate-50"],div[class*="bg-\[#f"],div[class*="bg-\[#F"]{background-image:none !important}
+section,main,header,footer{background-color:transparent !important}
+/* text */
+h1,h2,h3,h4,h5,.deep-promo-title,.book-title{color:#ECE9E3 !important;letter-spacing:-.015em}
+p,li,span,div{color:inherit}
+[class*="text-slate-500"],[class*="text-slate-600"],[class*="text-slate-700"],[class*="text-gray-5"],[class*="text-gray-6"]{color:#9C9A94 !important}
+[class*="text-slate-900"],[class*="text-slate-800"]{color:#ECE9E3 !important}
+/* surfaces */
+.book-card,.ce-pane-card,.ce-ps-card,.deep-promo-card,.promo-poster-card,.cs-card,.ce-detail-fact,#cartItems>div,#libraryItems>div,.ce-set-row,.rounded-2xl.bg-white,.rounded-xl.bg-white{
+  background:#171A1F !important;border:1px solid var(--dk-line) !important;
+  box-shadow:0 12px 34px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.04) !important}
+.book-card:hover{box-shadow:0 18px 44px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.06) !important}
+/* cover frame */
+.book-card img,.cs-card img,#featuredBook img{border-radius:10px !important;border:1px solid rgba(255,255,255,.10) !important;box-shadow:0 10px 26px rgba(0,0,0,.55) !important;background:#0E1013}
+/* badges: muted, one accent */
+.ce-bento-tag,.ce-sale-chip,.ce-off-pct,[class*="bg-amber-100"],[class*="bg-amber-50"],[class*="bg-orange"],[class*="bg-red-1"],[class*="bg-rose"]{
+  background:var(--dk-accent-soft) !important;color:#DCC08A !important;border:1px solid rgba(200,169,106,.28) !important;box-shadow:none !important;letter-spacing:.08em !important}
+/* primary buttons */
+.buy-btn,.deep-promo-btn,#cartCheckout,.ce-refer-box button,.add-cart-btn{
+  background:linear-gradient(180deg,#CDAE72,#B2934F) !important;color:#14161A !important;border:none !important;
+  box-shadow:0 8px 22px rgba(200,169,106,.18) !important;letter-spacing:.02em !important}
+.add-cart-btn{background:transparent !important;color:#DCC08A !important;border:1px solid rgba(200,169,106,.34) !important;box-shadow:none !important}
+/* nav + ticker */
+.ce-bottom-nav, .ce-bn{background:rgba(18,20,24,.86) !important;backdrop-filter:blur(16px) !important;border:1px solid var(--dk-line) !important;box-shadow:0 12px 34px rgba(0,0,0,.6) !important}
+header{background:rgba(14,16,19,.9) !important;backdrop-filter:blur(14px);border-bottom:1px solid var(--dk-line) !important}
+/* type details */
+.deep-promo-kicker,[class*="uppercase"]{letter-spacing:.18em !important;font-weight:600 !important;color:#B9B4AA !important}
+.deep-promo-kicker{color:#C8A96A !important}
+/* spacing: generous */
+.book-card{padding:14px !important}
+.ce-detail-facts{gap:12px !important}
+/* inputs */
+input,select,textarea{background:#12151A !important;border:1px solid var(--dk-line) !important;color:#ECE9E3 !important}
+input::placeholder{color:#6E6B66 !important}
+/* scrollbar */
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#2A2E35;border-radius:8px}
+</style>
 </body>
 </html>
 
