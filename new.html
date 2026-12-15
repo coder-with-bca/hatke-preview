@@ -13208,38 +13208,39 @@ html[data-theme="dark"]:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body:not(#c
 /* the Ask (AI) panel: pinned to its own opaque colour in both themes, whatever the palette does */
 html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body:not(#cF) #cecbPanel{background:#F0F3F8!important;background-image:none!important}
 html[data-theme="dark"]:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body:not(#cF) #cecbPanel{background:#0E1013!important;background-image:none!important}
-/* (6) the winter-sale strip never stops */
-html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body:not(#cF) #ceSaleStrip .ce-mq-track{animation-play-state:running!important}
+/* (6) the winter-sale strip never stops.
+   An older batch killed it with "#ceSaleStrip .ce-mq-track{animation:none !important;transform:none !important}".
+   !important beats a CSS animation, so the scroll runs on a fresh inner row (.ce-mq-roll) that no old rule touches. */
+@keyframes ceMarqHalf{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body:not(#cF) #ceSaleStrip .ce-mq-track{justify-content:flex-start!important}
+html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body:not(#cF) #ceSaleStrip .ce-mq-roll{display:flex!important;align-items:center!important;width:max-content!important;flex:0 0 auto!important;animation:ceMarqHalf 40s linear infinite!important;will-change:transform}
 </style>
-<script id="ceSaleMarqueeJs">/* (6) one marquee group cannot loop smoothly (the old keyframes move 16.6% of a single group). Clone the group until the
-   track is at least two screens wide, copy the whole set once, then slide exactly half the track: a seamless endless scroll. */
+<script id="ceSaleMarqueeJs">/* (6) endless, seamless scroll for the winter-sale strip: fill the roll until it is two screens wide, copy the whole
+   set once, then slide exactly half of it in a loop. Restarts on resize so the loop never shows a gap. */
 (function(){
   var strip=document.getElementById('ceSaleStrip'); if(!strip) return;
   var track=strip.querySelector('.ce-mq-track'); if(!track) return;
-  var first=track.querySelector('.ce-mq-grp'); if(!first) return;
-  if(!document.getElementById('ceMarqHalfKf')){
-    var st=document.createElement('style'); st.id='ceMarqHalfKf';
-    st.textContent='@keyframes ceMarqHalf{from{transform:translateX(0)}to{transform:translateX(-50%)}}';
-    document.head.appendChild(st);
+  var roll=track.querySelector('.ce-mq-roll');
+  if(!roll){
+    roll=document.createElement('div'); roll.className='ce-mq-roll';
+    while(track.firstChild) roll.appendChild(track.firstChild);
+    track.appendChild(roll);
   }
+  var first=roll.querySelector('.ce-mq-grp'); if(!first) return;
   function build(){
-    while(track.children.length>1) track.removeChild(track.lastElementChild);
-    var box=track.parentElement;
-    var w=(box&&box.clientWidth)||window.innerWidth||360;
-    var guard=0;
-    while(track.scrollWidth < w*2 && guard++ < 60) track.appendChild(first.cloneNode(true));
-    var kids=[].slice.call(track.children);
-    kids.forEach(function(k){ track.appendChild(k.cloneNode(true)); });
-    var dur=Math.max(18, Math.round(track.scrollWidth/2/55));
-    track.style.animation='none';
-    track.style.transform='translateX(0)';
-    void track.offsetWidth;
-    track.style.animation='ceMarqHalf '+dur+'s linear infinite';
-    track.style.animationPlayState='running';
+    while(roll.children.length>1) roll.removeChild(roll.lastElementChild);
+    var w=strip.clientWidth||window.innerWidth||360, guard=0;
+    while(roll.scrollWidth < w*2 && guard++ < 60) roll.appendChild(first.cloneNode(true));
+    [].slice.call(roll.children).forEach(function(k){ roll.appendChild(k.cloneNode(true)); });
+    var dur=Math.max(16, Math.round(roll.scrollWidth/2/55));
+    roll.style.animation='none';
+    roll.style.transform='translateX(0)';
+    void roll.offsetWidth;
+    roll.style.animation='ceMarqHalf '+dur+'s linear infinite';
+    roll.style.animationPlayState='running';
   }
   build();
   var t; window.addEventListener('resize',function(){ clearTimeout(t); t=setTimeout(build,300); });
-  setInterval(function(){ if(getComputedStyle(track).animationPlayState!=='running') track.style.animationPlayState='running'; },2000);
 })();</script>
 
 </body>
