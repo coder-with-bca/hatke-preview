@@ -12934,6 +12934,10 @@ function fix(){
   IDS.forEach(function(id){
     var p=document.getElementById(id);if(!p)return;
     var w=wrapOf(p);if(!w)return;
+    if(w!==pane&&w.querySelector&&w.querySelector('#ceColorsPanel')){
+      /* this row is nested inside the Colors accordion: give it its own wrapper */
+      var nb=document.createElement('div');nb.className='border-b border-slate-400/20';nb.appendChild(p);w=nb;
+    }
     w.classList.remove('ce-ps-hide');w.style.removeProperty('display');
     /* These rows used to be nested inside another accordion; lift them to the pane root
        so hiding that accordion can never take them with it (and nothing can throw). */
