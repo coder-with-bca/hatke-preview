@@ -12609,6 +12609,18 @@ html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .ce-bento-buy *{color:var(--bk
 <script id="cePaletteDerive">(function(){
 var VALID=['cream','ivory','mint','powder'];
 function pal(){try{var v=localStorage.getItem('ce-palette-v1');return VALID.indexOf(v)>=0?v:'ivory';}catch(e){return 'ivory';}}
+function fixRow(){
+  var p=pal(),box=document.getElementById('ceAccentOptions');if(!box)return;
+  var opt=box.querySelector('[data-pal="'+p+'"]');if(!opt)return;
+  var rows=document.querySelectorAll('#ceSetList .ce-ps-row');
+  for(var i=0;i<rows.length;i++){
+    var lab=rows[i].querySelector('.ce-ps-lab');if(!lab||lab.textContent.replace(/\s+/g,' ').trim()!=='Color palette')continue;
+    var val=rows[i].querySelector('.ce-ps-val');if(!val)continue;
+    var dots=opt.querySelector('.ce-pal-dots'),nm=opt.querySelector('.ce-pal-name');
+    if(dots){var d=val.querySelector('.ce-pal-dots');if(d)d.outerHTML=dots.outerHTML;else val.insertAdjacentHTML('afterbegin',dots.outerHTML);}
+    if(nm){var sp=val.querySelector('span:not(.ce-pal-dots)');if(sp)sp.textContent=nm.textContent;}
+  }
+}
 function paint(){
   var p=pal();
   try{document.documentElement.dataset.palette=p;}catch(e){}
@@ -12617,6 +12629,7 @@ function paint(){
   var h=document.documentElement,b=document.body;
   if(h){h.style.setProperty('background-color',bg,'important');h.style.setProperty('background',bg,'important');}
   if(b){b.style.setProperty('background-color',bg,'important');b.style.setProperty('background-image','none','important');}
+  fixRow();
 }
 paint();
 setTimeout(paint,400);setTimeout(paint,1200);setTimeout(paint,2600);
