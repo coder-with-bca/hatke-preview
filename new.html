@@ -12788,7 +12788,14 @@ html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #ceHeroArt{display:block !impo
 html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .ce-stats{display:flex !important;margin-top:24px !important}
 </style>
 <script id="ceRestoreOrder">(function(){
+function art(){try{
+ var a=document.getElementById('ceHeroArt'); if(!a) return;
+ if(window.innerWidth>1024){a.style.setProperty('position','absolute','important');a.style.setProperty('right','8px','important');a.style.setProperty('top','52px','important');a.style.setProperty('width','380px','important');a.style.setProperty('height','auto','important');a.style.setProperty('pointer-events','none','important');
+  var h=document.querySelector('h1'); var box=h?h.parentElement:null; if(box) box.style.setProperty('padding-right','400px','important');
+ } else {a.style.setProperty('position','static','important');a.style.setProperty('width','100%','important');}
+}catch(e){}}
 function go(){try{
+ art();
  var b=document.getElementById('ceBento'); var m=document.getElementById('ceMarquee');
  if(b&&m&&b.parentElement===m.parentElement&&b.nextElementSibling!==m){m.parentElement.insertBefore(b,m);}
 }catch(e){}}
