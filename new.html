@@ -12327,6 +12327,62 @@ body:not(#ceZ) #cartItems>div,body:not(#ceZ) #libraryItems>div{background-color:
 /* accent washes for hero/promo bands */
 body:not(#ceZ) .relative.overflow-hidden{background-image:radial-gradient(120% 100% at 88% -20%,rgba(200,169,106,.10),transparent 60%) !important}
 </style>
+<style id="ceDarkPremium5">
+html:not(#ceZ):not(#ceY){background-color:#0E1013 !important;background-image:none !important}
+html:not(#ceZ):not(#ceY) body:not(#ceZ){background-color:#0E1013 !important;background-image:none !important;color:#ECE9E3 !important}
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .book-card,
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .ce-bento,
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .cs-card,
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .deep-promo-card,
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .promo-poster-card,
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .ce-pane-card,
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .ce-detail-fact,
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .ce-set-row,
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .ce-ps-card{background-color:#171A1F !important;border:1px solid rgba(255,255,255,.09) !important;box-shadow:0 14px 36px rgba(0,0,0,.45) !important}
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .buy-btn,
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .deep-promo-btn{background-color:#C8A96A !important;background-image:linear-gradient(180deg,#CDAE72,#B2934F) !important;color:#14161A !important}
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .ce-sale-chip,
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .ce-bento-tag{background-color:rgba(200,169,106,.13) !important;color:#DCC08A !important;border:1px solid rgba(200,169,106,.3) !important}
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .ce-glass-bar{background-color:rgba(14,16,19,.94) !important}
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .ce-bottom-nav,
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .ce-bn{background-color:rgba(18,20,24,.9) !important}
+html:not(#ceZ):not(#ceY) body:not(#ceZ) main *:not(img):not(svg):not(path):not(canvas){color:#B9B5AD !important}
+html:not(#ceZ):not(#ceY) body:not(#ceZ) main h1,
+html:not(#ceZ):not(#ceY) body:not(#ceZ) main h2,
+html:not(#ceZ):not(#ceY) body:not(#ceZ) main h3,
+html:not(#ceZ):not(#ceY) body:not(#ceZ) main h4,
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .ce-win-title,
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .book-title{color:#F2EFE9 !important}
+html:not(#ceZ):not(#ceY) body:not(#ceZ) main .book-price-line,
+html:not(#ceZ):not(#ceY) body:not(#ceZ) main .book-price-line *{color:#F2EFE9 !important}
+html:not(#ceZ):not(#ceY) body:not(#ceZ) main .book-price-line del{color:#7E7A74 !important}
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .buy-btn *,
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .deep-promo-btn *{color:#14161A !important}
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .ce-sale-chip *,
+html:not(#ceZ):not(#ceY) body:not(#ceZ) .ce-bento-tag *{color:#DCC08A !important}
+html:not(#ceZ):not(#ceY) body:not(#ceZ) footer{background-color:#0B0D10 !important}
+html:not(#ceZ):not(#ceY) body:not(#ceZ) footer *{color:#A7A39B !important}
+html:not(#ceZ):not(#ceY) body:not(#ceZ) footer h1,
+html:not(#ceZ):not(#ceY) body:not(#ceZ) footer h2,
+html:not(#ceZ):not(#ceY) body:not(#ceZ) footer a{color:#E4E0D8 !important}
+</style>
+<script id="ceDarkFix">
+(function(){
+  function paint(){
+    try{
+      document.documentElement.style.setProperty('background-color','#0E1013','important');
+      document.documentElement.style.setProperty('background-image','none','important');
+      document.body.style.setProperty('background-color','#0E1013','important');
+      document.body.style.setProperty('background-image','none','important');
+    }catch(e){}
+  }
+  paint();
+  document.addEventListener('DOMContentLoaded',paint);
+  window.addEventListener('load',paint);
+  window.addEventListener('hashchange',function(){setTimeout(paint,60)});
+  var n=0,t=setInterval(function(){paint();if(++n>40)clearInterval(t)},250);
+})();
+</script>
 </body>
 </html>
 
