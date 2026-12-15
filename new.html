@@ -12792,6 +12792,9 @@ html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) #ceMarquee{margin-top:24px !im
 html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .ce-stats > *{display:flex !important;flex-direction:row !important;align-items:baseline !important;gap:8px !important;white-space:nowrap !important;overflow:hidden !important}
 html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .ce-stats > * *{margin:0 !important;white-space:nowrap !important}
 html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .ce-stats{margin-top:16px !important;margin-bottom:8px !important}
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .ce-stats > * > *{display:inline !important;margin:0 !important;white-space:nowrap !important}
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .ce-stats > *{padding:14px 20px !important;min-height:0 !important;align-items:center !important}
+html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .ce-stats > * > *:first-child{font-weight:800 !important;margin-right:8px !important}
 </style>
 <script id="ceRestoreOrder">(function(){
 function art(){try{
@@ -12816,7 +12819,9 @@ function polish(){try{
      c.innerHTML='<span>Free</span><span>Sample PDF</span>';
      st.appendChild(c);
    }
-   var p=st.parentElement; if(p) p.style.setProperty('padding-top','6px','important');
+   var p=st.parentElement; if(p){p.style.setProperty('padding-top','0px','important');p.style.setProperty('margin-top','0px','important');}
+   var sec=st.closest('section'); if(sec){sec.style.setProperty('padding-top','0px','important');sec.style.setProperty('margin-top','0px','important');}
+   var mq=document.getElementById('ceMarquee'); if(mq&&mq.parentElement){mq.parentElement.style.setProperty('padding-bottom','0px','important');mq.style.setProperty('margin-bottom','0px','important');}
  }
  document.body.style.setProperty('padding-bottom','96px','important');
 }catch(e){}}
