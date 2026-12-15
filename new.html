@@ -12953,7 +12953,7 @@ function once(){
  try{
   /* offers: drop the duplicated first slide so only 3 offers remain */
   var trk=document.getElementById('promoTrack');
-  if(trk){var sl=[].slice.call(trk.children);if(sl.length>3){var t0=(sl[0].querySelector('.deep-promo-title')||{}).textContent,t1=(sl[1].querySelector('.deep-promo-title')||{}).textContent;if(t0&&t0===t1)hide(sl[1]);}}
+  if(trk){var seen={};[].slice.call(trk.children).forEach(function(sl){var t=((sl.querySelector('.deep-promo-title')||{}).textContent||'').trim();if(t&&seen[t])hide(sl);else if(t)seen[t]=1;});}
   /* hero: CTA and countdown on one line */
   var cta=document.querySelector('#heroSection .hero-intro .ce-cta');
   var cd=document.getElementById('ceCd');
