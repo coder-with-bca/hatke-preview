@@ -13200,8 +13200,8 @@ html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body:not(#cF) #ceColSheet,
 html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body:not(#cF) #ceColSc{background:#FFFDF8!important;background-image:none!important}
 html[data-theme="dark"]:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body:not(#cF) #ceColSheet,
 html[data-theme="dark"]:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body:not(#cF) #ceColSc{background:#0D1622!important;background-image:none!important}
-html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body:not(#cF) #ceColSheet .ce-col-grab{background:#F8FBFC!important}
-html[data-theme="dark"]:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body:not(#cF) #ceColSheet .ce-col-grab{background:#0D1622!important}
+/* the grab bar sits on top of the sheet's own heading, so it stays clear: the sheet behind it is already opaque */
+html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body:not(#cF) #ceColSheet .ce-col-grab{background:transparent!important}
 /* the other full-screen overlays: same treatment, so no page content can show through any of them */
 html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body:not(#cF) :is(#cartModal,#libraryModal,#ceSettingsSheet,#buyModal,#reviewReadModal,#reviewSubmitModal,#adminModal,#ceReferModal,#ceSortSheet){background:#FFFDF8!important;background-image:none!important}
 html[data-theme="dark"]:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body:not(#cF) :is(#cartModal,#libraryModal,#ceSettingsSheet,#buyModal,#reviewReadModal,#reviewSubmitModal,#adminModal,#ceReferModal,#ceSortSheet){background:#0D1622!important;background-image:none!important}
