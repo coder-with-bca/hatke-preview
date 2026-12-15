@@ -13046,6 +13046,12 @@ html[data-theme="dark"][data-palette="mocharose"]{--bk-bg:#1F1618;--bk-bg2:#261D
 html[data-palette="mocharose"]{--pal-primary:#BE185D;--pal-primary-rgb:190,24,93;--pal-primary-sp:190 24 93;--pal-dark:#3E2723;--pal-dark-rgb:62,39,35;--pal-dark-sp:62 39 35;--pal-accent:#BE185D;--pal-accent-rgb:190,24,93;--pal-tint:#F7E3EC;--pal-tint-rgb:247,227,236;--ac:#BE185D;--ac-rgb:190,24,93;--ac-sp:190 24 93;--ac-lt:#F7E3EC;--ac-lt-rgb:247,227,236;--ac-lt-sp:247 227 236;--ce-acc-a:#BE185D;--ce-acc-b:#BE185D}
 </style>
 <script id="ceFabGuardJs">(function(){
+function hoist(){
+  var b=document.getElementById('ceAskNav');
+  if(b&&b.parentElement&&b.parentElement!==document.body&&window.matchMedia('(max-width:767px)').matches){
+    document.body.appendChild(b);b.classList.add('ce-fab-float');
+  }
+}
 function guard(){
   var b=document.getElementById('ceAskNav');if(!b)return;
   var r=b.getBoundingClientRect();if(!r.width)return;
@@ -13058,9 +13064,17 @@ function guard(){
   }
   b.classList.toggle('ce-fab-dim',!!hit);
 }
+hoist();setTimeout(hoist,800);setTimeout(hoist,2000);
 window.addEventListener('scroll',function(){requestAnimationFrame(guard);},{passive:true});
 setInterval(guard,600);guard();setTimeout(guard,1200);setTimeout(guard,2600);
 })();</script>
+<style id="ceFabFloatCss">
+@media (max-width:767px){
+html:not(#ceZ):not(#ceY):not(#ceX) body #ceAskNav.ce-fab-float{position:fixed !important;right:12px !important;bottom:74px !important;left:auto !important;top:auto !important;width:50px !important;height:50px !important;min-width:0 !important;margin:0 !important;padding:0 !important;border-radius:9999px !important;display:flex !important;align-items:center !important;justify-content:center !important;background:var(--pal-primary,#1B3C8C) !important;box-shadow:0 12px 26px rgba(11,30,69,.3) !important;z-index:80 !important;overflow:visible !important}
+html:not(#ceZ):not(#ceY):not(#ceX) body #ceAskNav.ce-fab-float > span:not(.ce-bn-ico){display:none !important}
+html:not(#ceZ):not(#ceY):not(#ceX) body #ceAskNav.ce-fab-float.ce-fab-dim{opacity:.34 !important;pointer-events:none !important;transform:scale(.86) !important}
+}
+</style>
 </body>
 </html>
 
