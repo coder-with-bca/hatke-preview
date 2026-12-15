@@ -12637,6 +12637,12 @@ if(box){box.addEventListener('click',function(){setTimeout(paint,60);setTimeout(
 var t=null;new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=null;paint();},200);}).observe(document.documentElement,{attributes:true,attributeFilter:['data-palette','data-theme']});
 document.addEventListener('click',function(){setTimeout(paint,300);},true);
 }());</script>
+<style id="ceSetRowMobile">
+@media (max-width:560px){
+  #ceSetList .ce-ps-row[data-q="color palette"]{flex-wrap:wrap !important;row-gap:2px !important}
+  #ceSetList .ce-ps-row[data-q="color palette"] .ce-ps-val{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;max-width:100% !important;flex:1 1 100% !important}
+}
+</style>
 </body>
 </html>
 
