@@ -11749,7 +11749,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 <script>(function(){function hide(){try{var any=(typeof STORE!=='undefined'&&STORE.books)?STORE.books.some(function(b){return typeof bookSampleHref==='function'&&!!bookSampleHref(b);}):false;var s=document.getElementById('promoSampleSlide');if(s&&!any)s.style.display='none';}catch(e){}}setTimeout(hide,1200);setTimeout(hide,4000);})();</script>
 <script id="ce-palette-js">
 (function(){
-  var KEY='ce-palette-v1', DEF='ivory';
+  var KEY='ce-palette-v1', DEF='powder';
   var VALID=['cream','ivory','mint','powder'];
   function get(){try{var v=localStorage.getItem(KEY);return VALID.indexOf(v)>=0?v:DEF;}catch(e){return DEF;}}
   function apply(){var v=get();try{document.documentElement.dataset.palette=v;}catch(e){}return v;}
@@ -12290,7 +12290,7 @@ html:not(#ceZ):not(#ceY):not(#ceX) body:not(#ceZ) .ce-bento-buy *{color:var(--bk
 </style>
 <script id="cePaletteDerive">(function(){
 var VALID=['cream','ivory','mint','powder'];
-function pal(){try{var v=localStorage.getItem('ce-palette-v1');return VALID.indexOf(v)>=0?v:'ivory';}catch(e){return 'ivory';}}
+function pal(){try{var v=localStorage.getItem('ce-palette-v1');return VALID.indexOf(v)>=0?v:'powder';}catch(e){return 'powder';}}
 function fixRow(){
   var p=pal(),box=document.getElementById('ceAccentOptions');if(!box)return;
   var opt=box.querySelector('[data-pal="'+p+'"]');if(!opt)return;
