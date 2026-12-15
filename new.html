@@ -13243,6 +13243,12 @@ html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body:not(#cF) #ceSaleStrip .ce
   var t; window.addEventListener('resize',function(){ clearTimeout(t); t=setTimeout(build,300); });
 })();</script>
 
+<style id="ceBatch9P7">
+/* Point 7: the fixed taskbar was covering the last row on the scrollable pages. The body reserve now includes the
+   phone's safe-area inset, and Books / Collections / Offers / Library / Cart / Saved get extra room under their last row. */
+html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body:not(#cF){padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+html:not(#cA):not(#cB):not(#cC):not(#cD):not(#cE) body:not(#cF) :is(#books,#collections,#ceOffersExtra,#deepOffer,#libraryItems,#cartItems,#wishItems,#books .catalog-slider-view,#books .catalog-grid){padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))!important}
+</style>
 </body>
 </html>
 
